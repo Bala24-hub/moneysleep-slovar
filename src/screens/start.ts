@@ -3,7 +3,7 @@ import type { App, Screen } from '../app.ts';
 import { h, onTap } from '../ui/dom.ts';
 import { ICON } from '../ui/icons.ts';
 import { Mo } from '../ui/mo.ts';
-import { HomeScreen } from './home.ts';
+import { MapScreen } from '../meta/screens.ts';
 
 export class StartScreen implements Screen {
   el: HTMLElement;
@@ -22,7 +22,8 @@ export class StartScreen implements Screen {
       play.classList.add('pressed');
       this.mo.setMood('happy');
       await app.audio.play([app.speech.mo('mo.learn_english_with_me')]);
-      app.show(new HomeScreen(app));
+      // после запуска открывается карта «My Journey»
+      app.show(new MapScreen(app));
     };
     onTap(play, go);
     onTap(this.mo.el, go);

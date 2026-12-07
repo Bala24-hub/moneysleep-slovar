@@ -7,7 +7,7 @@
   --blue: #3d7bff;
   --ink: #0b1a33;
   --white: #fff;
-  --top: clamp(56px, 10.5vh, 88px);
+  --top: clamp(52px, min(10.5vh, 15vw), 88px);
   color-scheme: dark;
 }
 
@@ -693,27 +693,6 @@ svg {
   animation: nope 0.45s ease;
 }
 
-/* ---------------------------------------------------------------- «поверните устройство» */
-.rotate {
-  display: none;
-}
-@media (orientation: portrait) {
-  .rotate {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: grid;
-    place-items: center;
-    background: var(--bg);
-    color: var(--yellow);
-  }
-  .rotate svg {
-    width: 30vw;
-    height: 30vw;
-    animation: rotate-hint 2s ease-in-out infinite;
-  }
-}
-
 /* ---------------------------------------------------------------- анимации */
 @keyframes fade-in {
   from {
@@ -901,15 +880,5 @@ svg {
   }
   80% {
     translate: 3px 0;
-  }
-}
-@keyframes rotate-hint {
-  0%,
-  30% {
-    transform: rotate(90deg);
-  }
-  60%,
-  100% {
-    transform: rotate(0deg);
   }
 }

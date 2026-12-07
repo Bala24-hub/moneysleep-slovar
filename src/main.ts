@@ -2,11 +2,17 @@
 import '@fontsource/onest/latin-500.css';
 import '@fontsource/onest/latin-700.css';
 import '@fontsource/onest/latin-800.css';
+// Inter — для экранов главы «My Home» (по утверждённому образцу)
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
 import './styles.css';
 import { createShow, type App } from './app.ts';
 import { AudioEngine } from './audio/engine.ts';
 import { cachePackOffline, loadCatalog, loadContent } from './content/loader.ts';
 import { Speech } from './content/speech.ts';
+import { MyHome } from './meta/myhome.ts';
 import { getKv } from './progress/db.ts';
 import type { LevelMode } from './progress/levels.ts';
 import { Progress } from './progress/store.ts';
@@ -20,11 +26,12 @@ async function boot() {
   const root = document.getElementById('app')!;
   const catalog = await loadCatalog();
   const lang = await getKv('lang', catalog.defaultLang);
-  const [content, progress, captions, levelMode] = await Promise.all([
+  const [content, progress, captions, levelMode, meta] = await Promise.all([
     loadContent(catalog, lang),
     Progress.load(lang),
     getKv('captions', true),
     getKv<LevelMode>('levelMode', 'auto'),
+    MyHome.load(),
   ]);
   document.documentElement.lang = lang;
   const audio = new AudioEngine();
@@ -37,6 +44,7 @@ async function boot() {
     progress,
     captions,
     levelMode,
+    meta,
     show: createShow(root),
     touched: () => (lastTouch = Date.now()),
   };

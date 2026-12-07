@@ -2,6 +2,7 @@
 import type { AudioEngine } from './audio/engine.ts';
 import type { Content } from './content/loader.ts';
 import type { Speech } from './content/speech.ts';
+import type { MyHome } from './meta/myhome.ts';
 import type { LevelMode } from './progress/levels.ts';
 import type { Progress } from './progress/store.ts';
 
@@ -22,9 +23,16 @@ export interface App {
   captions: boolean;
   /** Переключатель родителей «малыш / постарше»; auto — уровень 2 по успехам. */
   levelMode: LevelMode;
-  show(screen: Screen): void;
+  /** Мета-игра Мо: глава 1 «My Home» (монеты, желания). */
+  meta: MyHome;
+  show(screen: Screen, opts?: ShowOptions): void;
   /** Последнее касание — для подсчёта минут в день. */
   touched(): void;
+}
+
+export interface ShowOptions {
+  /** Длительность плавного появления, мс (по умолчанию 320). */
+  fadeMs?: number;
 }
 
 export function createShow(root: HTMLElement) {
@@ -32,18 +40,21 @@ export function createShow(root: HTMLElement) {
   const onResize = () => cur?.layout?.();
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', () => setTimeout(onResize, 300));
-  return (next: Screen) => {
+  return (next: Screen, opts: ShowOptions = {}) => {
     const prev = cur;
     cur = next;
     next.el.classList.add('screen-in');
+    if (opts.fadeMs != null) next.el.style.animation = `fade-in ${opts.fadeMs}ms linear both`;
     root.append(next.el);
     next.layout?.();
     if (prev) {
-      prev.el.classList.add('screen-out');
+      // с fadeMs новый экран проявляется поверх старого, а старый не гаснет (без тёмного провала)
+      if (opts.fadeMs == null) prev.el.classList.add('screen-out');
+      else prev.el.style.pointerEvents = 'none';
       setTimeout(() => {
         prev.destroy();
         prev.el.remove();
-      }, 320);
+      }, Math.max(320, opts.fadeMs ?? 0));
     }
   };
 }

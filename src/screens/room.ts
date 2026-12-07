@@ -55,7 +55,8 @@ export class RoomScreen implements Screen {
   private question: Said | null = null;
   private cardW = 0;
 
-  constructor(private app: App, private room: RoomDef, stage?: StageId) {
+  /** onHome — куда ведёт домик (из «Play» на экране желания — обратно на него). */
+  constructor(private app: App, private room: RoomDef, stage?: StageId, private onHome?: () => void) {
     this.states = app.progress.stages(room);
     this.mo = new Mo(app.audio, 'mo-room');
 
@@ -74,7 +75,8 @@ export class RoomScreen implements Screen {
       this.stageBtns[id] = b;
       stagesEl.append(b);
     });
-    this.coinsNum = h('b', {}, String(app.progress.coins));
+    // в шапке то же число, что собрано на текущее желание Мо
+    this.coinsNum = h('b', {}, String(app.meta.coins));
     this.coinsEl = h('div', { class: 'coins' }, h('span', { class: 'coin', html: COIN }), this.coinsNum);
     const top = h('div', { class: 'topbar' }, h('div', { class: 'top-left' }, home, this.backBtn), stagesEl, this.coinsEl);
 
@@ -87,6 +89,7 @@ export class RoomScreen implements Screen {
     this.listenPinch();
     this.area = h('div', { class: 'stage-area' }, this.card, this.mo.el);
     this.el = h('div', { class: 'screen room' }, h('div', { class: 'sky' }), top, this.area);
+    if (import.meta.env.DEV) (this.el as unknown as { __screen: RoomScreen }).__screen = this;
 
     app.audio.preload(app.speech.urlsFor(room));
     this.refreshStages();
@@ -112,11 +115,21 @@ export class RoomScreen implements Screen {
       cw = Math.min(r.width - 2 * pad - moW * 0.5, (r.height - pad) * ar);
       left = (r.width - cw - moW * 0.5) / 2;
     }
-    const ch = cw / ar;
-    const top = Math.max(0, (r.height - pad - ch) / 2);
+    let ch = cw / ar;
+    let top = Math.max(0, (r.height - pad - ch) / 2);
+    let mo = { left: Math.min(r.width - moW - pad * 0.3, left + cw - moW * 0.42), top: top + ch - moH * 0.86, w: moW, h: moH };
+    if (r.height > r.width * 1.1) {
+      // портрет (ориентацию не блокируем): картинка во всю ширину, Мо под ней справа — временно, до макета
+      cw = r.width - 2 * pad;
+      ch = cw / ar;
+      left = pad;
+      const mh = Math.max(80, Math.min(r.width * 0.42, r.height - ch - 3 * pad, 230));
+      const mw = (mh * 182) / 194;
+      top = Math.max(pad, (r.height - ch - mh * 0.92) / 2);
+      mo = { left: r.width - mw - pad, top: top + ch - mh * 0.08, w: mw, h: mh };
+    }
     Object.assign(this.card.style, { left: `${left}px`, top: `${top}px`, width: `${cw}px`, height: `${ch}px` });
-    const moLeft = Math.min(r.width - moW - pad * 0.3, left + cw - moW * 0.42);
-    Object.assign(this.mo.el.style, { left: `${moLeft}px`, top: `${top + ch - moH * 0.86}px`, width: `${moW}px`, height: `${moH}px` });
+    Object.assign(this.mo.el.style, { left: `${mo.left}px`, top: `${mo.top}px`, width: `${mo.w}px`, height: `${mo.h}px` });
     this.cardW = cw;
     this.el.style.setProperty('--card-w', `${cw}px`);
   }
@@ -134,6 +147,19 @@ export class RoomScreen implements Screen {
       arc.style.strokeDashoffset = String(1 - (st.total ? st.n / st.total : 0));
       if (prev && !prev[id].unlocked && st.unlocked) void this.celebrateUnlock(id);
     }
+    // первое прохождение этапа «Слова» считается занятием
+    if (prev && !prev.words.done && this.states.words.done) void this.lessonDone(900);
+  }
+
+  /** Занятие пройдено: одна монета в текущее желание Мо (глава «My Home»). */
+  private async lessonDone(delay = 0) {
+    await this.app.meta.addCoin();
+    if (delay) await sleep(delay);
+    const c = this.card.getBoundingClientRect();
+    const cr = this.coinsEl.querySelector('.coin')!.getBoundingClientRect();
+    await coinTo({ x: c.left + c.width / 2, y: c.top + c.height * 0.42 }, { x: cr.left + cr.width / 2, y: cr.top + cr.height / 2 }, this.cardW * 0.07);
+    this.coinsNum.textContent = String(this.app.meta.coins);
+    void playClass(this.coinsEl, 'bump', 400);
   }
 
   private async celebrateUnlock(id: StageId) {
@@ -508,13 +534,8 @@ export class RoomScreen implements Screen {
       stars(to, 8, 80, this.cardW * 0.03);
       await this.app.progress.phraseDone(this.room, id);
       this.roundN++;
-      const thanks = this.app.audio.play([this.app.speech.mo('mo.thank_you')]);
-      const cr = this.coinsEl.querySelector('.coin')!.getBoundingClientRect();
-      await coinTo({ x: to.x, y: to.y - this.mo.el.offsetHeight * 0.55 }, { x: cr.left + cr.width / 2, y: cr.top + cr.height / 2 }, this.cardW * 0.06);
-      await this.app.progress.addCoin();
-      this.coinsNum.textContent = String(this.app.progress.coins);
-      void playClass(this.coinsEl, 'bump', 400);
-      await thanks;
+      // монета — за весь проход (круг), не за каждую фразу; полёт к Мо и «Thank you!» остаются
+      await this.app.audio.play([this.app.speech.mo('mo.thank_you')]);
       flyer.animate([{ opacity: 1 }, { opacity: 0, transform: getComputedStyle(flyer).transform + ' scale(.6)' }], { duration: 250, fill: 'forwards' });
       await sleep(260);
       flyer.remove();
@@ -562,6 +583,7 @@ export class RoomScreen implements Screen {
     if (g !== this.gen) return;
     const r = (ov.querySelector('.done-face') as HTMLElement).getBoundingClientRect();
     stars({ x: r.left + r.width / 2, y: r.top + r.height / 2 }, 16, r.width * 1.1, this.cardW * 0.04);
+    await this.lessonDone(500);
   }
 
   private closeOverlay() {
@@ -584,7 +606,8 @@ export class RoomScreen implements Screen {
   private goHome() {
     this.gen++;
     this.app.audio.stop();
-    this.app.show(new HomeScreen(this.app));
+    if (this.onHome) this.onHome();
+    else this.app.show(new HomeScreen(this.app));
   }
 
   get devState() {

@@ -6,6 +6,7 @@ import { STAGES } from '../progress/stages.ts';
 import { h, onTap, playClass } from '../ui/dom.ts';
 import { COIN, ICON } from '../ui/icons.ts';
 import { Mo } from '../ui/mo.ts';
+import { MapScreen } from '../meta/screens.ts';
 import { RoomScreen } from './room.ts';
 
 const STAGE_ICON = { words: ICON.listen, check: ICON.check, phrases: ICON.phrase };
@@ -37,7 +38,9 @@ export class HomeScreen implements Screen {
     }
     for (let i = ready.length; i < PLANNED_ROOMS; i++)
       grid.append(h('div', { class: 'room-card soon', html: ICON.lock }));
-    const coins = h('div', { class: 'coins' }, h('span', { class: 'coin', html: COIN }), h('b', {}, String(app.progress.coins)));
+    const coins = h('div', { class: 'coins' }, h('span', { class: 'coin', html: COIN }), h('b', {}, String(app.meta.coins)));
+    // проба навигации: «<» на карте ведёт сюда, обратно на карту — нажатием на Мо
+    onTap(this.mo.el, () => app.show(new MapScreen(app)));
     this.el = h('div', { class: 'screen home' }, h('div', { class: 'sky' }), h('div', { class: 'home-top' }, this.mo.el, coins), grid);
   }
 

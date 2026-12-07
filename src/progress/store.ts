@@ -1,7 +1,7 @@
 // Прогресс ребёнка по изучаемому языку: кэш в памяти + запись в IndexedDB.
 import type { RoomDef } from '../content/types.ts';
 import { dayOf } from './dates.ts';
-import { getKv, putWord, setKv, updateDay, wordsOf } from './db.ts';
+import { putWord, updateDay, wordsOf } from './db.ts';
 import { emptyProgress, onCorrect, onWrong, type WordProgress } from './srs.ts';
 import { stageStates, type ProgressMap } from './stages.ts';
 
@@ -9,13 +9,12 @@ export class Progress {
   private constructor(
     readonly lang: string,
     readonly pm: ProgressMap,
-    public coins: number,
     private now: () => number,
   ) {}
 
   static async load(lang: string, now: () => number = Date.now): Promise<Progress> {
     const words = await wordsOf(lang);
-    return new Progress(lang, new Map(words.map((w) => [w.wordId, w])), await getKv('coins', 0), now);
+    return new Progress(lang, new Map(words.map((w) => [w.wordId, w])), now);
   }
 
   get today() {
@@ -57,11 +56,6 @@ export class Progress {
   async phraseDone(room: RoomDef, wordId: string) {
     const p = this.get(room, wordId);
     await this.save({ ...p, phraseCorrect: p.phraseCorrect + 1 });
-  }
-
-  async addCoin(n = 1) {
-    this.coins += n;
-    await setKv('coins', this.coins);
   }
 
   async addActiveTime(ms: number) {

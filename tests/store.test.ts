@@ -21,12 +21,10 @@ describe('прогресс в IndexedDB', () => {
     expect(await p.answer(R, 'kitchen.cup', true)).toBe(true);
     expect(await p.answer(R, 'kitchen.cup', true)).toBe(false);
     await p.answer(R, 'kitchen.fork', false);
-    await p.addCoin();
 
     const again = await Progress.load('en-US', () => t);
     expect(again.get(R, 'kitchen.cup').dueDay).toBe('2026-11-17');
     expect(again.get(R, 'kitchen.fork').wrong).toBe(1);
-    expect(again.coins).toBe(1);
     const days = await daysOf('en-US');
     expect(days).toHaveLength(1);
     expect([days[0].answers, days[0].correct]).toEqual([3, 2]);

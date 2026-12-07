@@ -1,0 +1,534 @@
+/* Глава 1 «My Home»: вёрстка по утверждённому образцу (handoff reference/mock23.html), экран 393×760, шрифт Inter.
+   Координаты абсолютные в холсте 393×760; холст масштабируется под экран (на телефоне 393 — один к одному). */
+.screen.mh {
+  padding: 0;
+  background: #fcfcfe;
+  color: #0e1a4d;
+  font: 16px/1.3 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.mh * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.mh-scr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  height: 760px;
+  overflow: hidden;
+  background: #fcfcfe;
+  transform-origin: 0 0;
+}
+.mh button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.mh-hd {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 6;
+}
+.mh .mh-rb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(40, 60, 140, 0.16);
+  display: grid;
+  place-items: center;
+}
+.mh-rb svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #12206b;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mh-lg {
+  font-weight: 800;
+  font-size: 21px;
+  color: #0e1a6b;
+}
+.mh-lg b {
+  color: #1f6bff;
+}
+.mh-lg i {
+  color: #fc2628;
+  font-style: normal;
+}
+.mh-cnt {
+  height: 40px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(40, 60, 140, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 15px 0 6px;
+  font-weight: 800;
+  font-size: 17px;
+}
+.mh-cnt u {
+  text-decoration: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd76a, #f2a81d 75%);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #b46a00;
+  flex: none;
+}
+.mh-tt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 76px;
+  text-align: center;
+}
+.mh-tt h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0e1a6b;
+  line-height: 1.3;
+}
+.mh-tt p {
+  margin: 4px 0 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #6f7cab;
+}
+.mh-lay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 393px;
+  height: 760px;
+  pointer-events: none;
+}
+.mh-im {
+  position: absolute;
+  display: block;
+}
+.mh-tap {
+  cursor: pointer;
+}
+.mh-bub {
+  position: absolute;
+  left: 26px;
+  top: 226px;
+  height: 38px;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(40, 60, 140, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 14px 0 11px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0e1a6b;
+  z-index: 3;
+  white-space: nowrap;
+}
+.mh-bub:after {
+  content: '';
+  position: absolute;
+  left: 56px;
+  bottom: -6px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  box-shadow: 4px 4px 8px rgba(40, 60, 140, 0.1);
+}
+.mh-bub svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: #1f6bff;
+}
+.mh-bub.pop {
+  animation: mh-pop 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.mh-cn {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 420px;
+  height: 52px;
+  border-radius: 99px;
+  background: #f3f5fd;
+  box-shadow: 0 4px 12px rgba(40, 60, 140, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px 0 16px;
+}
+.mh-cn i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dde2f1;
+  flex: none;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #b46a00;
+}
+.mh-cn i.on {
+  background: radial-gradient(circle at 35% 30%, #ffd76a, #f2a81d 75%);
+  box-shadow: 0 2px 0 #cf9717;
+}
+.mh-cn s {
+  width: 1.5px;
+  height: 26px;
+  background: #cfd5ea;
+  margin-left: 6px;
+  flex: none;
+}
+.mh-cn em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 800;
+  color: #33407e;
+}
+/* 10 монет (машина) — предложение, ждёт согласования: два ряда по пять */
+.mh-cn .mh-c2 {
+  display: grid;
+  grid-template-columns: repeat(5, 20px);
+  gap: 4px 9px;
+}
+.mh-cn .mh-c2 i {
+  width: 20px;
+  height: 20px;
+  font-size: 0;
+}
+.mh .mh-pl {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  top: 490px;
+  height: 60px;
+  border-radius: 99px;
+  background: linear-gradient(#ffd23a, #fdb414);
+  box-shadow: 0 4px 0 #e89c05, 0 12px 20px rgba(253, 180, 20, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+.mh-pl svg {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+  flex: none;
+}
+.mh-pl:active,
+.mh-en:active {
+  transform: translateY(2px);
+}
+.mh-ws {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 590px;
+  height: 156px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(40, 60, 140, 0.12);
+  padding: 14px 14px 0;
+}
+.mh-ws > b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0e1a6b;
+  margin: 0 0 10px 4px;
+}
+.mh-ws div {
+  display: flex;
+  gap: 10px;
+}
+.mh-ws span {
+  flex: 1;
+  height: 98px;
+  border-radius: 18px;
+  background: #fcfcfe;
+  box-shadow: 0 2px 8px rgba(40, 60, 140, 0.12);
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding-top: 12px;
+}
+.mh-ws img {
+  height: 60px;
+  max-width: 84px;
+  object-fit: contain;
+}
+.mh-pr {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  height: 22px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 1px 5px rgba(40, 60, 140, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px 0 3px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0e1a6b;
+  font-style: normal;
+}
+.mh-pr u {
+  text-decoration: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd76a, #f2a81d 75%);
+  flex: none;
+}
+.mh-av {
+  position: absolute;
+  left: 111px;
+  top: 78px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #f3f8ff, #dbe9ff);
+  border: 5px solid #fff;
+  box-shadow: 0 8px 24px rgba(40, 60, 140, 0.18);
+  display: grid;
+  place-items: end center;
+}
+.mh-av img {
+  height: 138px;
+  margin-bottom: 8px;
+  display: block;
+}
+.mh-q {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 268px;
+  margin: 0;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0e1a6b;
+  line-height: 1.3;
+}
+.mh-ch {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 326px;
+  display: flex;
+  gap: 10px;
+}
+.mh .mh-cd {
+  flex: 1;
+  height: 210px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(40, 60, 140, 0.13);
+  border: 3px solid transparent;
+  padding: 12px 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.mh-cd img {
+  height: 84px;
+  max-width: 96px;
+  object-fit: contain;
+  flex: none;
+}
+.mh-cd b {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0e1a6b;
+  margin: 8px 0 10px;
+}
+.mh-cs {
+  display: grid;
+  grid-template-columns: repeat(5, 15px);
+  gap: 4px 3px;
+  height: 34px;
+  align-content: center;
+}
+.mh-cs u {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd76a, #f2a81d 75%);
+  box-shadow: 0 1.5px 0 #cf9717;
+}
+.mh-cd small {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #6f7cab;
+}
+.mh .mh-cd.on {
+  border-color: #1f6bff;
+  background: #f3f7ff;
+}
+.mh-ck {
+  position: absolute;
+  right: -9px;
+  top: -9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1f6bff;
+  border: 3px solid #fff;
+  display: grid;
+  place-items: center;
+}
+.mh-ck svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mh-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 656px;
+  margin: 0;
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #6f7cab;
+}
+.mh-jr {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 68px;
+  height: 46px;
+  border-radius: 99px;
+  background: #f3f5fd;
+  box-shadow: 0 4px 12px rgba(40, 60, 140, 0.1);
+  z-index: 6;
+}
+.mh-jr b {
+  position: absolute;
+  left: 18px;
+  top: 13px;
+  font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.mh-jr svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 361px;
+  height: 46px;
+}
+.mh-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  height: 100px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(40, 60, 140, 0.16);
+  display: flex;
+  align-items: center;
+  padding: 0 16px 0 20px;
+  gap: 10px;
+  z-index: 6;
+}
+.mh-card div {
+  flex: 1;
+}
+.mh-card small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6f7cab;
+}
+.mh-card b {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 1px 0 2px;
+  line-height: 1.3;
+}
+.mh-card em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: #6f7cab;
+  line-height: 1.25;
+}
+.mh .mh-en {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px 0 16px;
+  border-radius: 99px;
+  background: linear-gradient(#3b86ff, #1160f5);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(17, 96, 245, 0.35);
+  flex: none;
+}
+.mh-en svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff;
+  flex: none;
+}
+.mh-busy button {
+  pointer-events: none;
+}
+@keyframes mh-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}

@@ -23,6 +23,8 @@ npm run build        # dist/ для Vercel (service worker собирается 
 | `assets/scenes/` | оригиналы художника; `assets/scenes/app/` — подготовленные для приложения (`python3 tools/prepare_scenes.py`) |
 | `src/progress/` | прогресс только на устройстве (IndexedDB), повторение 1·3·7, открытие этапов, данные отчёта |
 | `src/screens/room.ts` | три этапа комнаты: Слова → Проверка → Фразы |
+| `src/meta/` | мета-игра Мо, глава 1 «My Home»: монеты за занятия, желания, карта, выбор (`docs/tickets/06-*`) |
+| `assets/myhome/` | картинки и голос главы (handoff); `python3 tools/prepare_myhome.py` — состояния дома по частям |
 | `sw/sw.js` | офлайн: приложение при установке, пакет выбранного языка — по запросу |
 | `docs/screens/kitchen/` | скриншоты кухни на согласование (`npm run screenshots` при запущенном `npm run dev`) |
 
