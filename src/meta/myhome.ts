@@ -8,6 +8,8 @@ export interface Slot {
   left: number;
   top: number;
   width: number;
+  /** Слой: 0 — за домом, 2 — перед домом (по умолчанию), Мо всегда спереди. */
+  z?: number;
 }
 
 export interface WishDef {
@@ -63,19 +65,19 @@ export const CHAPTER1 = {
     telescope: {
       id: 'telescope', price: 5, title: 'A telescope', sub: 'Get a telescope for Mo.', doneSub: 'Well done! The telescope is here.',
       name: 'A telescope', image: `${A}telescope.webp`, pale: `${A}telescope_pale.webp`,
-      slot: { left: 306, top: 300, width: 58 },
+      slot: { left: 8, top: 302, width: 46, z: 0 },
       phrase: { text: 'My telescope.', audio: `${A}audio/mo_my_telescope.mp3` },
     },
     fence: {
       id: 'fence', price: 5, title: 'A fence', sub: 'Get a fence for Mo.', doneSub: 'Well done! The fence is here.',
       name: 'A fence', image: `${A}fence.webp`, pale: `${A}fence_pale.webp`,
-      slot: { left: 196, top: 318, width: 74 },
+      slot: { left: 318, top: 330, width: 74 },
       phrase: { text: 'My fence.', audio: `${A}audio/mo_my_fence.mp3` },
     },
     car: {
       id: 'car', price: 10, title: 'A car', sub: 'Get a car for Mo.', doneSub: 'Well done! The car is here.',
       name: 'A car', image: `${A}car.webp`, pale: `${A}car_pale.webp`,
-      slot: { left: 268, top: 330, width: 84 },
+      slot: { left: 196, top: 338, width: 84 },
       phrase: { text: 'My car.', audio: `${A}audio/mo_my_car.mp3` },
     },
   } as Record<string, WishDef>,

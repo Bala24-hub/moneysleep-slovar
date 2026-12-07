@@ -244,25 +244,25 @@ export class WishScreen extends MetaScreen {
   private scene(st: MyHomeState, done: boolean): HTMLElement[] {
     const cur = st.wish ? wishDef(st.wish) : null;
     const isHouse = st.wish === 'house';
-    const happy = done;
+    const happy = done || !st.wish;
     let r = '';
     if (done && cur) r = isHouse ? rays(196, 226) : rays(cur.slot.left + cur.slot.width / 2, cur.slot.top + 4);
     const lay = h('div', { html: `<svg class="mh-lay" viewBox="0 0 393 760"><defs><filter id="mh-bl"><feGaussianBlur stdDeviation="3"/></filter></defs><ellipse cx="196.5" cy="371" rx="172" ry="36" fill="#b3db86"/><ellipse cx="196.5" cy="366" rx="172" ry="36" fill="#c9ec9c"/><ellipse cx="262" cy="370" rx="100" ry="12" fill="#5f9a36" opacity=".28" filter="url(#mh-bl)"/><ellipse cx="93" cy="371" rx="34" ry="6" fill="#5f9a36" opacity=".3" filter="url(#mh-bl)"/>${r}</svg>` }).firstElementChild as HTMLElement;
     const els: HTMLElement[] = [lay];
-    const house = h('img', { class: 'mh-im mh-tap', src: A(houseImage(st)), alt: '', draggable: 'false', style: 'left:152px;top:179px;width:204px' });
+    const house = h('img', { class: 'mh-im mh-tap', src: A(houseImage(st)), alt: '', draggable: 'false', style: 'left:152px;top:179px;width:204px;z-index:1' });
     if (!isHouse || done) onTap(house, () => this.say(wishDef('house').phrase));
     els.push(house);
     // купленное (кроме дома) — в цвете на своих местах; текущее — бледное, пока не накоплено
     for (const b of st.bought) {
       if (b.id === 'house') continue;
       const d = wishDef(b.id);
-      const el = h('img', { class: 'mh-im mh-tap', src: A(d.image), alt: '', draggable: 'false', style: `left:${d.slot.left}px;top:${d.slot.top}px;width:${d.slot.width}px` });
+      const el = h('img', { class: 'mh-im mh-tap', src: A(d.image), alt: '', draggable: 'false', style: `left:${d.slot.left}px;top:${d.slot.top}px;width:${d.slot.width}px;z-index:${d.slot.z ?? 2}` });
       onTap(el, () => this.say(d.phrase));
       els.push(el);
     }
-    if (cur && !isHouse) els.push(h('img', { class: 'mh-im', src: A(done ? cur.image : cur.pale), alt: '', draggable: 'false', style: `left:${cur.slot.left}px;top:${cur.slot.top}px;width:${cur.slot.width}px` }));
+    if (cur && !isHouse) els.push(h('img', { class: 'mh-im', src: A(done ? cur.image : cur.pale), alt: '', draggable: 'false', style: `left:${cur.slot.left}px;top:${cur.slot.top}px;width:${cur.slot.width}px;z-index:${cur.slot.z ?? 2}` }));
     const [mw, mh] = happy ? [92, 100] : [90, 98];
-    els.push(h('img', { class: 'mh-im', src: A(happy ? 'assets/myhome/mo_happy.webp' : 'assets/myhome/mo_wave.webp'), alt: '', draggable: 'false', style: `left:48px;top:${374 - mh}px;width:${mw}px` }));
+    els.push(h('img', { class: 'mh-im', src: A(happy ? 'assets/myhome/mo_happy.webp' : 'assets/myhome/mo_wave.webp'), alt: '', draggable: 'false', style: `left:48px;top:${374 - mh}px;width:${mw}px;z-index:3` }));
     return els;
   }
 
@@ -308,11 +308,17 @@ export class WishScreen extends MetaScreen {
     this.app.show(new ChoiceScreen(this.app));
   }
 
-  /** Всё в главе куплено — вариант на согласование (в эталонах его нет). */
+  /**
+   * Всё в главе куплено — ПРЕДЛОЖЕНИЕ на согласование (в эталонах его нет): Мо радуется у готового дома,
+   * в шапке монеты, накопленные на следующую главу, кнопка «Play» — занятия продолжаются.
+   */
   private allDoneView(st: MyHomeState): HTMLElement[] {
-    const tt = h('div', { class: 'mh-tt', html: `<h1>${CHAPTER1.number}. ${CHAPTER1.title}</h1><p>Mo has everything he wished for!</p>` });
-    const fake: MyHomeState = { ...st };
-    return [this.header(st.coins, () => this.app.show(new MapScreen(this.app))), tt, ...this.scene(fake, false)];
+    const tt = h('div', { class: 'mh-tt', html: `<h1>${CHAPTER1.number}. ${CHAPTER1.title}</h1><p>Well done! Mo's home is complete.</p>` });
+    const lay = h('div', { html: `<svg class="mh-lay" viewBox="0 0 393 760">${rays(196, 226)}</svg>` }).firstElementChild as HTMLElement;
+    const btn = h('button', { class: 'mh-pl', html: `${PLAY}Play` });
+    onTap(btn, () => this.play());
+    const note = h('div', { class: 'mh-ws', style: 'height:auto;padding:16px 18px;text-align:center', html: '<b style="margin:0">Next: a new journey with Mo!</b>' });
+    return [this.header(st.bank, () => this.app.show(new MapScreen(this.app))), tt, ...this.scene({ ...st }, true), lay, btn, note];
   }
 
   destroy() {
