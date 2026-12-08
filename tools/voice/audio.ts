@@ -70,3 +70,26 @@ export async function concatWithGaps(files: string[], out: string, gapSec: numbe
     rmSync(dir, { recursive: true, force: true });
   }
 }
+
+
+export interface Pitch {
+  file: string;
+  /** Медиана основного тона, Гц (Praat To Pitch (ac), 75–500 Гц); NaN — голоса не найдено. */
+  f0: number;
+  /** От первого до последнего громкого кадра (−35 дБ от пика), с. */
+  speech: number;
+}
+
+/**
+ * Высота голоса и длина речи через Praat (tools/voice/pitch.py, пакет praat-parselmouth).
+ * Python берётся из VOICE_PYTHON (например, venv с parselmouth), иначе python3.
+ */
+export async function pitch(files: string[]): Promise<Pitch[]> {
+  const py = process.env.VOICE_PYTHON || 'python3';
+  try {
+    const { stdout } = await run(py, ['-I', join(import.meta.dirname, 'pitch.py'), ...files], { maxBuffer: 64 << 20 });
+    return (JSON.parse(stdout) as Pitch[]).map((p) => ({ ...p, f0: p.f0 ?? NaN }));
+  } catch (e) {
+    throw new Error(`замер высоты не запустился (${py} tools/voice/pitch.py): ${(e as Error).message.split('\n')[0]}\nНужен Python с пакетом praat-parselmouth: python3 -m venv .venv-voice && .venv-voice/bin/pip install praat-parselmouth, затем VOICE_PYTHON=.venv-voice/bin/python`);
+  }
+}

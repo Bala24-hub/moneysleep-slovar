@@ -19,6 +19,7 @@ npm run voice -- --lang en-US,myhome --yes --max-chars 6000 --max-credits 3200  
 npm run voice -- --lang en-US --only kitchen.cup --yes     # одна строка (проверка связи)
 npm run voice -- --lang en-US --force mo.thank_you --yes   # перезаписать эти id, даже если файл есть
 npm run voice -- --lang en-US --reshape kitchen.fridge     # только обрезка + громкость готового файла (без ElevenLabs)
+VOICE_PYTHON=.venv-voice/bin/python npm run voice -- --lang en-US,myhome --retake --below 150 --takes 3 --max-credits 300 --yes   # дубли низких строк
 npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --texts "Try again.|My puppy." --yes   # проба в тестовую папку
 ```
 
@@ -27,4 +28,6 @@ npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 
 Рядом с каждым новым или переделанным mp3 скрипт кладёт дорожку рта Мо `<имя>.mouth.json` (scripts/mouth-tracks.ts; пересчитать всё — `npm run mouth`, проверить — `npm run mouth -- --check`).
 
 Журнал `tools/voice/log/<lang>.json`: какой текст, каким голосом и моделью озвучен, громкость, дата. По нему скрипт сам переозвучивает строки после правки текста или смены голоса/модели; `--force <id>` — перезаписать вручную.
+Дубли низких строк (`--retake`): v4 читает строки неровно, часть выходит заметно ниже. Скрипт меряет высоту всех строк, записанных им текущим голосом и моделью (эталон без журнала не трогает), и для строк ниже `--below` Гц, снизу вверх, делает до `--takes` дублей. Перебор строки останавливается, когда дубль попал в ±10 % от медианы набора при нормальной длине (0,7–1,45 от исходной). Остаётся вариант, ближайший к медиане, исходник тоже участвует. Строки, которые не влезают в остаток `--max-credits`, пропускаются. Отчёт: `log/retake.json`, прослушка «до / после» — `docs/audio-preview/retake-do-posle.mp3`.
+Высота меряется через Praat (`pitch.py`, медиана To Pitch (ac), 75–500 Гц). Нужен Python с пакетом praat-parselmouth, один раз: `python3 -m venv .venv-voice && .venv-voice/bin/pip install praat-parselmouth`.
 Кредиты: ElevenLabs списывает примерно полкредита за знак (по заголовку `character-cost`); `--max-credits` останавливает прогон до того, как сумма из ответов API превысит лимит.

@@ -6,13 +6,15 @@
 //   npm run voice -- --force mo.thank_you --yes     перезаписать эти id, даже если файл есть
 //   npm run voice -- --lang myhome                  реплики двора (assets/myhome/audio, тексты из src/meta/myhome.ts)
 //   npm run voice -- --ping                         проверка связи и ключа без кредитов (пустой текст)
+//   VOICE_PYTHON=.venv-voice/bin/python npm run voice -- --lang en-US,myhome --retake --below 150 --takes 3 --max-credits 300 --yes
+//                                                   дубли для строк ниже 150 Гц (замер Praat), остаётся дубль ближе к медиане набора
 //   npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --prefix "[warmly] " --texts "Hi!|Try again." --yes
 //                                                   проба в тестовую папку (ассеты не трогает): <name>_1.mp3 …, <name>.json, <name>_all.mp3
 //
 // Ключа в коде нет: прокси среды подставляет заголовок xi-api-key для api.elevenlabs.io (сетевой секрет).
 // NODE_USE_ENV_PROXY=1 (в npm-скрипте) — чтобы fetch в Node ходил через HTTPS_PROXY.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { formId } from '../../src/content/keys.ts';
@@ -20,7 +22,7 @@ import { voiceLines } from '../../src/meta/myhome.ts';
 import type { Line, Pack } from '../../src/content/types.ts';
 import { ROOT, loadCatalog, loadPack } from '../../scripts/packs-lib.ts';
 import { writeMouthTrack } from '../../scripts/mouth-tracks.ts';
-import { concatWithGaps, loudness, shape } from './audio.ts';
+import { concatWithGaps, loudness, pitch, shape, type Pitch } from './audio.ts';
 
 interface Config {
   voiceId: string;
@@ -50,6 +52,9 @@ interface LogEntry {
   modelId: string;
   lufs: number;
   at: string;
+  /** Высота голоса (Praat), Гц, и какой дубль оставлен — после --retake. */
+  f0?: number;
+  take?: string;
 }
 type Log = Record<string, LogEntry>;
 
@@ -80,6 +85,9 @@ const raw = (n: string): string | null => {
   return i >= 0 && i + 1 < argv.length ? argv[i + 1] : null;
 };
 const SAMPLE = raw('--sample');
+const RETAKE = flag('--retake');
+const BELOW = num('--below', 150);
+const TAKES = num('--takes', 3);
 const MODEL = raw('--model') ?? CFG.modelId;
 /** Только обработать уже лежащие файлы (обрезка + громкость), без ElevenLabs и без кредитов. */
 const RESHAPE = list('--reshape');
@@ -338,10 +346,108 @@ async function sample(dir: string) {
   }
 }
 
+// ---------------------------------------------------------------- дубли низких строк
+/**
+ * --retake: замерить высоту всех строк, записанных скриптом текущим голосом и моделью (эталон без журнала не трогаем),
+ * и для строк ниже --below Гц (снизу вверх) сделать до --takes дублей. Дубль, попавший в ±10 % от медианы набора
+ * при нормальной длине (0,7–1,45 от исходной), останавливает перебор. Остаётся вариант (исходник или дубль),
+ * ближайший к медиане при нормальной длине. Стоп по --max-credits до того, как сумма из ответов API превысит лимит.
+ */
+async function retake() {
+  type Row = Item & { abs: string; before: Pitch };
+  const all: Item[] = [];
+  for (const lang of LANGS) {
+    const log = readLog(lang);
+    for (const x of source(lang)) {
+      const e = log[x.id];
+      if (!e || e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text || !existsSync(join(ROOT, x.file))) continue;
+      all.push({ lang, id: x.id, text: x.text, file: x.file, chars: chars(x.text) });
+    }
+  }
+  const measured = await pitch(all.map((x) => join(ROOT, x.file)));
+  const f0s = measured.map((m) => m.f0).filter(Number.isFinite).sort((a, b) => a - b);
+  const median = f0s[f0s.length >> 1];
+  const dist = (f: number) => (Number.isFinite(f) ? Math.abs(f - median) : Infinity);
+  const rows: Row[] = all
+    .map((x, i) => ({ ...x, abs: join(ROOT, x.file), before: measured[i] }))
+    .filter((x) => !(x.before.f0 >= BELOW) && (!ONLY || ONLY.includes(x.id)))
+    .sort((a, b) => (a.before.f0 || 0) - (b.before.f0 || 0));
+  const est1 = rows.reduce((n, x) => n + Math.ceil(x.chars / 2), 0);
+  console.log(`Высота (Praat): ${all.length} строк, медиана ${median.toFixed(0)} Гц. Ниже ${BELOW} Гц: ${rows.length} строк, ${rows.reduce((n, x) => n + x.chars, 0)} знаков (один дубль на каждую ≈ ${est1} кредитов).`);
+  for (const x of rows) console.log(`  ${x.lang.padEnd(6)} ${x.id.padEnd(36)} ${x.before.f0.toFixed(0).padStart(4)} Гц  ${String(x.chars).padStart(3)} зн.  ${x.text.slice(0, 50)}`);
+  if (!YES) return console.log(`Сухой прогон: ничего не отправлено. Для дублей добавьте --yes (до ${TAKES} на строку, лимит --max-credits ${MAX_CREDITS}).`);
+
+  const tmp = mkdtempSync(join(tmpdir(), 'ms-retake-'));
+  const report: Record<string, unknown>[] = [];
+  const pairs: string[] = [];
+  const touched = new Set<string>();
+  let apiCost = 0;
+  let sent = 0;
+  const notReached: Row[] = []; // не хватило остатка кредитов — пропущены, перебор идёт дальше (короткие ещё влезают)
+  try {
+    for (const x of rows) {
+      const lenOk = (s: number) => s >= 0.7 * x.before.speech && s <= 1.45 * x.before.speech;
+      const cands = [{ file: x.abs, f0: x.before.f0, speech: x.before.speech, take: 0, lufs: NaN }];
+      let budget = true;
+      for (let k = 1; k <= TAKES; k++) {
+        const rate = sent ? apiCost / sent : 0.5;
+        if (apiCost + Math.ceil(x.chars * rate * 1.1) > MAX_CREDITS) {
+          budget = false;
+          break;
+        }
+        const { audio, cost } = await tts(x.text);
+        apiCost += cost ?? x.chars;
+        sent += x.chars;
+        const rawFile = join(tmp, 'raw.mp3');
+        writeFileSync(rawFile, audio);
+        const file = join(tmp, `${x.lang}__${x.id}__${k}.mp3`);
+        const lufs = await shape(rawFile, file, CFG);
+        const [m] = await pitch([file]);
+        cands.push({ file, f0: m.f0, speech: m.speech, take: k, lufs });
+        console.log(`  ${x.id} дубль ${k}: ${Number.isFinite(m.f0) ? m.f0.toFixed(0) : '—'} Гц, речь ${m.speech.toFixed(2)} с (исходник ${x.before.speech.toFixed(2)} с)`);
+        if (dist(m.f0) <= 0.1 * median && lenOk(m.speech)) break;
+      }
+      if (cands.length === 1) {
+        notReached.push(x);
+        continue;
+      }
+      const best = cands.filter((c) => lenOk(c.speech)).sort((a, b) => dist(a.f0) - dist(b.f0))[0];
+      const takes = cands.length - 1;
+      const allLow = cands.slice(1).every((c) => !(c.f0 >= BELOW));
+      if (best.take > 0) {
+        const old = join(tmp, `${x.lang}__${x.id}__old.mp3`);
+        copyFileSync(x.abs, old);
+        copyFileSync(best.file, x.abs);
+        writeMouthTrack(x.abs);
+        const log = readLog(x.lang);
+        log[x.id] = { ...log[x.id], lufs: best.lufs, at: new Date().toISOString(), f0: Math.round(best.f0), take: `${best.take}/${takes}` };
+        writeLog(x.lang, log);
+        touched.add(x.lang);
+        pairs.push(old, x.abs);
+      }
+      const row = { lang: x.lang, id: x.id, text: x.text, before: Math.round(x.before.f0), after: Math.round(best.f0), takes, kept: best.take ? `дубль ${best.take}` : 'исходник', allLow };
+      report.push(row);
+      console.log(`✓ ${x.id}: ${row.before} → ${row.after} Гц (${row.kept}, дублей ${takes}${allLow ? ', все дубли ниже порога' : ''})${budget ? '' : ' — следующий дубль не влез в лимит'}`);
+    }
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    console.log(`\nОстановлено: ${e.message}`);
+    process.exitCode = 1;
+  } finally {
+    if (pairs.length) await concatWithGaps(pairs, join(ROOT, 'docs/audio-preview/retake-do-posle.mp3'), CFG.previewGapSec);
+    rmSync(tmp, { recursive: true, force: true });
+    writeFileSync(join(import.meta.dirname, 'log', 'retake.json'), JSON.stringify({ at: new Date().toISOString(), median: Math.round(median), below: BELOW, apiCost, report, notReached: notReached.map((x) => ({ id: x.id, f0: Math.round(x.before.f0) })) }, null, 2) + '\n');
+    console.log(`\nЗаменено ${pairs.length / 2} из ${report.length} обработанных; пропущено из-за лимита: ${notReached.length}${notReached.length ? ` (${notReached.map((x) => x.id).join(', ')})` : ''}. Знаков отправлено ${sent}, по ответу API списано ${apiCost}.`);
+    if (pairs.length) console.log('Прослушка до/после: docs/audio-preview/retake-do-posle.mp3');
+    for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
+  }
+}
+
 // ---------------------------------------------------------------- main
 async function main() {
   if (PING) return ping();
   if (SAMPLE) return sample(SAMPLE);
+  if (RETAKE) return retake();
   if (RESHAPE) return reshapeExisting(RESHAPE);
   console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}`);
   const all: Item[] = [];
