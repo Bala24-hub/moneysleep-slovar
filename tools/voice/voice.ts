@@ -4,14 +4,17 @@
 //   npm run voice -- --lang en-US,es-419 --yes      генерация (стоп, если знаков больше --max-chars, по умолчанию 2500)
 //   npm run voice -- --only kitchen.cup --yes       только эти id
 //   npm run voice -- --force mo.thank_you --yes     перезаписать эти id, даже если файл есть
+//   npm run voice -- --lang myhome                  реплики двора (assets/myhome/audio, тексты из src/meta/myhome.ts)
+//   npm run voice -- --ping                         проверка связи и ключа без кредитов (пустой текст)
 //
 // Ключа в коде нет: прокси среды подставляет заголовок xi-api-key для api.elevenlabs.io (сетевой секрет).
 // NODE_USE_ENV_PROXY=1 (в npm-скрипте) — чтобы fetch в Node ходил через HTTPS_PROXY.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { formId } from '../../src/content/keys.ts';
+import { voiceLines } from '../../src/meta/myhome.ts';
 import type { Line, Pack } from '../../src/content/types.ts';
 import { ROOT, loadCatalog, loadPack } from '../../scripts/packs-lib.ts';
 import { writeMouthTrack } from '../../scripts/mouth-tracks.ts';
@@ -63,7 +66,10 @@ const YES = flag('--yes');
 const MAX = num('--max-chars', CFG.maxChars);
 const ONLY = list('--only');
 const FORCE = new Set(list('--force') ?? []);
-const LANGS = list('--lang') ?? loadCatalog().languages.map((l) => l.lang);
+/** Реплики двора: не языковой пакет, а свой источник (assets/myhome/audio). */
+const MYHOME = 'myhome';
+const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME];
+const PING = flag('--ping');
 /** Только обработать уже лежащие файлы (обрезка + громкость), без ElevenLabs и без кредитов. */
 const RESHAPE = list('--reshape');
 const chars = (t: string) => [...t].length;
@@ -76,17 +82,39 @@ function entries(pack: Pack): [string, Line][] {
   return out;
 }
 
-function plan(lang: string): { items: Item[]; noText: string[] } {
+interface Src {
+  id: string;
+  text: string;
+  file: string; // относительно корня репозитория
+}
+
+/** Все записи источника: языковой пакет (порядок pack.json) или реплики двора (порядок voiceLines). */
+function source(lang: string): Src[] {
+  if (lang === MYHOME) return voiceLines().map((l) => ({ id: basename(l.audio, '.mp3'), text: l.text, file: l.audio }));
   const pack = loadPack(lang);
   if (!pack) throw new Error(`нет пакета content/packs/${lang}/pack.json`);
+  return entries(pack).map(([id, line]) => ({ id, text: line?.text?.trim() ?? '', file: join(pack.audioDir, line?.audio || `${id}.mp3`) }));
+}
+
+/**
+ * Пакеты: озвучить, если файла нет (готовые файлы не трогаем без --force).
+ * Двор: озвучить всё, что ещё не озвучено этим скриптом текущим голосом и моделью с тем же текстом
+ * (старые файлы двора записаны другим голосом — они перезаписываются; прерванный прогон продолжается с места).
+ */
+function needed(lang: string, x: Src, log: Log): boolean {
+  if (!existsSync(join(ROOT, x.file)) || FORCE.has(x.id)) return true;
+  if (lang !== MYHOME) return false;
+  const e = log[x.id];
+  return !e || e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text;
+}
+
+function plan(lang: string): { items: Item[]; noText: string[] } {
+  const log = readLog(lang);
   const items: Item[] = [];
   const noText: string[] = [];
-  for (const [id, line] of entries(pack)) {
+  for (const { id, text, file } of source(lang)) {
     if (ONLY && !ONLY.includes(id)) continue;
-    const file = join(pack.audioDir, line?.audio || `${id}.mp3`);
-    const exists = existsSync(join(ROOT, file));
-    if (exists && !FORCE.has(id)) continue;
-    const text = line?.text?.trim() ?? '';
+    if (!needed(lang, { id, text, file }, log)) continue;
     if (!text) {
       noText.push(id);
       continue;
@@ -100,6 +128,17 @@ function plan(lang: string): { items: Item[]; noText: string[] } {
 // ---------------------------------------------------------------- ElevenLabs
 class Stop extends Error {}
 
+const CLOSED =
+  'Прокси среды не пускает к api.elevenlabs.io. Нужен «Сетевой секрет» среды для api.elevenlabs.io (заголовок xi-api-key): он подставляет ключ и открывает домен.';
+
+/** Причина сетевой ошибки fetch целиком: undici прячет ответ прокси («Proxy response (403) …») в глубине cause. */
+function netCause(e: unknown): string {
+  const parts: string[] = [];
+  for (let c = e as { message?: string; cause?: unknown } | undefined; c && parts.length < 6; c = c.cause as typeof c)
+    if (c.message && !parts.includes(c.message)) parts.push(c.message);
+  return parts.join(' → ');
+}
+
 async function tts(text: string): Promise<{ audio: Buffer; cost: number | null }> {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}?output_format=${CFG.outputFormat}`;
   for (let attempt = 1; ; attempt++) {
@@ -111,8 +150,7 @@ async function tts(text: string): Promise<{ audio: Buffer; cost: number | null }
         body: JSON.stringify({ text, model_id: CFG.modelId }),
       });
     } catch (e) {
-      const cause = (e as { cause?: { message?: string } }).cause?.message ?? (e as Error).message;
-      throw new Stop(`нет связи с api.elevenlabs.io (${cause}). Нужен домен api.elevenlabs.io в «Доступ к сети» среды.`);
+      throw new Stop(`нет связи с api.elevenlabs.io (${netCause(e)}).\n${CLOSED}`);
     }
     if (res.ok) {
       const cost = Number(res.headers.get('character-cost') ?? res.headers.get('x-character-count') ?? NaN);
@@ -131,6 +169,41 @@ async function tts(text: string): Promise<{ audio: Buffer; cost: number | null }
   }
 }
 
+/**
+ * Проверка связи без кредитов: тот же запрос, что при озвучке, но с пустым текстом.
+ * ElevenLabs отвечает ошибкой проверки текста (400/422) — значит, домен открыт и ключ принят; 401 — ключа нет.
+ */
+async function ping() {
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}?output_format=${CFG.outputFormat}`;
+  console.log(`Проверка связи: POST ${url.replace(/\?.*/, '')} с пустым текстом (0 знаков, кредиты не тратятся).`);
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+      body: JSON.stringify({ text: '', model_id: CFG.modelId }),
+    });
+  } catch (e) {
+    console.log(`Нет связи: ${netCause(e)}`);
+    console.log(CLOSED);
+    process.exitCode = 1;
+    return;
+  }
+  const body = (await res.text()).slice(0, 400);
+  console.log(`Ответ: ${res.status} ${res.statusText}`);
+  if (body) console.log(body);
+  const proxy = res.headers.get('x-deny-reason') ?? res.headers.get('x-proxy-error');
+  if (proxy) console.log(`Прокси: ${proxy}`);
+  if (res.status === 400 || res.status === 422) console.log('Итог: домен открыт, ключ принят (ElevenLabs дошёл до проверки текста). Можно озвучивать.');
+  else if (res.status === 401 || res.status === 403) {
+    console.log('Итог: домен открыт, но ключ не подставлен или не подходит: нужен «Сетевой секрет» для api.elevenlabs.io, заголовок xi-api-key.');
+    process.exitCode = 1;
+  } else {
+    console.log('Итог: неожиданный ответ, озвучку не запускать.');
+    process.exitCode = 1;
+  }
+}
+
 // ---------------------------------------------------------------- журнал и прослушка
 const logPath = (lang: string) => join(import.meta.dirname, 'log', `${lang}.json`);
 const readLog = (lang: string): Log => (existsSync(logPath(lang)) ? JSON.parse(readFileSync(logPath(lang), 'utf8')) : {});
@@ -141,6 +214,17 @@ const writeLog = (lang: string, log: Log) => {
 
 /** docs/audio-preview/<lang>-<комната>.mp3 — всё, что озвучено скриптом, в порядке pack.json. */
 async function buildPreviews(lang: string): Promise<string[]> {
+  if (lang === MYHOME) {
+    const log = readLog(lang);
+    const files = source(lang)
+      .filter((x) => log[x.id] && existsSync(join(ROOT, x.file)))
+      .map((x) => join(ROOT, x.file));
+    if (!files.length) return [];
+    const out = join(ROOT, 'docs/audio-preview', `${MYHOME}.mp3`);
+    mkdirSync(dirname(out), { recursive: true });
+    await concatWithGaps(files, out, CFG.previewGapSec);
+    return [`docs/audio-preview/${MYHOME}.mp3 (${files.length} строк)`];
+  }
   const pack = loadPack(lang)!;
   const log = readLog(lang);
   const rooms = loadCatalog().rooms;
@@ -164,15 +248,13 @@ async function buildPreviews(lang: string): Promise<string[]> {
 async function reshapeExisting(ids: string[]) {
   let n = 0;
   for (const lang of LANGS) {
-    const pack = loadPack(lang)!;
-    const byId = new Map(entries(pack));
+    const byId = new Map(source(lang).map((x) => [x.id, join(ROOT, x.file)]));
     for (const id of ids) {
-      if (!byId.has(id)) throw new Error(`${lang}: в пакете нет записи ${id}`);
-      const file = join(ROOT, pack.audioDir, byId.get(id)?.audio || `${id}.mp3`);
-      if (!existsSync(file)) throw new Error(`${lang}: нет файла ${file}`);
+      if (!byId.has(id)) throw new Error(`${lang}: нет записи ${id}`);
+      if (!existsSync(byId.get(id)!)) throw new Error(`${lang}: нет файла ${byId.get(id)}`);
     }
     for (const id of ids) {
-      const file = join(ROOT, pack.audioDir, byId.get(id)?.audio || `${id}.mp3`);
+      const file = byId.get(id)!;
       const before = await loudness(file);
       const tmp = mkdtempSync(join(tmpdir(), 'ms-reshape-'));
       try {
@@ -194,6 +276,7 @@ async function reshapeExisting(ids: string[]) {
 
 // ---------------------------------------------------------------- main
 async function main() {
+  if (PING) return ping();
   if (RESHAPE) return reshapeExisting(RESHAPE);
   console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}`);
   const all: Item[] = [];
@@ -253,10 +336,11 @@ async function main() {
     rmSync(tmp, { recursive: true, force: true });
     console.log(`\nСгенерировано файлов: ${done} из ${all.length}; знаков отправлено: ${spent}${apiCost ? `; по ответу API списано: ${apiCost}` : ''}.`);
     for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
-    if (touched.size) {
+    const packs = [...touched].filter((l) => l !== MYHOME);
+    if (packs.length) {
       console.log('\nВалидатор:');
       try {
-        console.log(execFileSync('node', [join(ROOT, 'scripts/validate-packs.ts'), ...touched], { encoding: 'utf8' }));
+        console.log(execFileSync('node', [join(ROOT, 'scripts/validate-packs.ts'), ...packs], { encoding: 'utf8' }));
       } catch (e) {
         console.log((e as { stdout?: string }).stdout ?? String(e));
       }

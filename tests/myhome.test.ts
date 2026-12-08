@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDbForTests } from '../src/progress/db.ts';
 import {
   HOUSE_STATES, LINES, MyHome, THINGS, TOTAL_COINS, TOTAL_THINGS, addCoin, allDone, choose, coinLine, houseImage,
-  initialState, lowerTitle, needsChoice, offer, sfx, SFX_IDS, type MyHomeState,
+  initialState, lowerTitle, needsChoice, offer, sfx, SFX_IDS, voiceLines, type MyHomeState,
 } from '../src/meta/myhome.ts';
 
 const coins = (s: MyHomeState, n: number) => Array.from({ length: n }).reduce<MyHomeState>((x) => addCoin(x, 1), s);
@@ -145,6 +145,22 @@ describe('реплики Мо', () => {
     ];
     const missing = all.filter((l) => !existsSync(join(import.meta.dirname, '..', l.audio))).map((l) => l.audio);
     expect(missing).toEqual([]);
+  });
+
+  it('озвучка двора (tools/voice): 50 реплик, по одной на файл, файлы есть, «My X.» с точкой', () => {
+    const v = voiceLines();
+    expect(v.length).toBe(50);
+    expect(new Set(v.map((l) => l.audio)).size).toBe(50);
+    expect(v.filter((l) => !existsSync(join(import.meta.dirname, '..', l.audio)))).toEqual([]);
+    const byFile = new Map(v.map((l) => [l.audio, l.text]));
+    expect(byFile.get(LINES.my('puppy').audio)).toBe('My puppy.');
+    expect(byFile.get(LINES.bought('car').audio)).toBe('My car!');
+    expect(byFile.get('assets/myhome/audio/mo_a_coin.mp3')).toBe('A coin!');
+    // каждая реплика, которую говорит приложение, озвучена тем же текстом (кроме «My X!» при покупке — тот же файл)
+    for (const id of Object.keys(THINGS)) {
+      expect(byFile.get(LINES.choose(id).audio)).toBe(LINES.choose(id).text);
+      expect(byFile.get(LINES.my(id).audio)).toBe(LINES.my(id).text);
+    }
   });
 
   it('звуки двора: 17 файлов, у всех вещей кроме стен, плюс монета и покупка', () => {

@@ -4,11 +4,15 @@
 
 - Голос Mo `VZecfgmpcTkkHNOiQKWr`, модель `eleven_multilingual_v2`, `mp3_44100_128` — для всех языков (`config.json`).
 - Берёт из `content/packs/<lang>/pack.json` записи, у которых нет файла `assets/audio/<lang>/<id>.mp3` (и есть текст).
-- Ключа в коде, `.env` и логах нет. Прокси среды сам подставляет `xi-api-key` для `api.elevenlabs.io` («Сетевой секрет» среды Default, путь `/v1/text-to-speech/`); домен `api.elevenlabs.io` должен быть в «Доступ к сети».
+- Реплики двора (`--lang myhome`): 50 файлов `assets/myhome/audio/mo_*.mp3`, тексты из `voiceLines()` в `src/meta/myhome.ts` (те же, что видит и слышит ребёнок). Озвучивается всё, что ещё не записано этим скриптом текущим голосом и моделью с тем же текстом (по журналу `log/myhome.json`), поэтому старые файлы двора перезаписываются, а прерванный прогон продолжается с места. Прослушка — `docs/audio-preview/myhome.mp3`.
+- Ключа в коде, `.env` и логах нет. Прокси среды сам подставляет `xi-api-key` для `api.elevenlabs.io` («Сетевой секрет» среды Default: хост `api.elevenlabs.io`, заголовок `xi-api-key`, без префикса). Секрет сам открывает домен.
+- Проверка связи без кредитов: `npm run voice -- --ping` (тот же запрос с пустым текстом; 400/422 — ключ принят, 401 — ключа нет, «Proxy response (403)» — домен закрыт).
 
 ```bash
 npm run voice                                    # сухой прогон всех языков: строки, знаки, кредиты (ничего не тратит)
 npm run voice -- --lang en-US,es-419             # сухой прогон выбранных языков
+npm run voice -- --lang en-US,myhome             # сухой прогон en-US и реплик двора
+npm run voice -- --ping                          # проверка связи и ключа, 0 знаков
 npm run voice -- --lang en-US,es-419 --yes       # генерация (стоп, если знаков больше --max-chars, по умолчанию 2500)
 npm run voice -- --lang en-US --only kitchen.cup --yes     # одна строка (проверка связи)
 npm run voice -- --lang en-US --force mo.thank_you --yes   # перезаписать эти id, даже если файл есть

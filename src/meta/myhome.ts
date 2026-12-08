@@ -92,7 +92,30 @@ export const LINES = {
   oneMoreToGo: { text: 'One more to go!', audio: `${AU}mo_one_more_to_go.mp3` } as Line,
   wellDone: { text: 'Well done! My home is ready.', audio: `${AU}mo_well_done_home.mp3` } as Line,
   hello: { text: "Hello! Let's play.", audio: `${AU}mo_hello_lets_play.mp3` } as Line,
+  /** Запас, в приложении пока не звучит (ответ Герхарда, 08.12.2026). */
+  aCoin: { text: 'A coin!', audio: `${AU}mo_a_coin.mp3` } as Line,
 };
+
+/**
+ * Все 50 реплик двора для озвучки (tools/voice, источник myhome): по одной на файл.
+ * «My X.» и «My X!» при покупке — один файл, он озвучен с точкой; у машины покупка — свой файл «My car!».
+ */
+export function voiceLines(): Line[] {
+  const ids = Object.keys(THINGS);
+  return [
+    ...ids.map((id) => LINES.choose(id)),
+    ...ids.map((id) => LINES.my(id)),
+    LINES.bought('car'),
+    LINES.house,
+    ...WORDS.slice(1).map((_, i) => LINES.notYet(i + 1)),
+    LINES.oneMoreCoin,
+    LINES.halfway,
+    LINES.oneMoreToGo,
+    LINES.wellDone,
+    LINES.hello,
+    LINES.aCoin,
+  ];
+}
 
 /** Жест стоящего Мо во время реплики (одобрено 08.12, лист Mo-zhesty). */
 export type Gesture = TalkGesture;
@@ -244,7 +267,11 @@ export function helloToday(s: MyHomeState, day: string): { s: MyHomeState; say: 
 const KEY = 'myhome.ch1.v2';
 
 export class MyHome {
-  private constructor(public state: MyHomeState) {}
+  state: MyHomeState;
+  // без parameter properties: модуль читает и Node (tools/voice) без сборки
+  private constructor(state: MyHomeState) {
+    this.state = state;
+  }
 
   static async load(): Promise<MyHome> {
     const s = await getKv<MyHomeState | null>(KEY, null);
