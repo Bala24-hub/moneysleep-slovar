@@ -1,38 +1,35 @@
-// Мо в занятиях: готовые позы-картинки (одобрено по листам Sogl-3 и Sogl-4).
+// Мо в занятиях: позы из слоёв MoFigure (одобрено по листам Sogl-3 и Sogl-4).
 // Вопрос — think, ошибка — oops, «Thank you» и верный ответ — thanks, конец круга — coin.
-// Все позы лежат друг на друге и грузятся сразу, поэтому смена позы без мигания.
-// Рта под голос пока нет: кадры рта ждут одобрения.
-import { url } from '../content/loader.ts';
+// Позы стоят на одной точке ступней и одного роста; рта у поз занятий пока нет (появится записью mouth в mo-poses.json).
 import { h, playClass } from './dom.ts';
+import { MoFigure } from './mo-figure.ts';
 
 export type Pose = 'think' | 'oops' | 'thanks' | 'coin';
 export const POSES: readonly Pose[] = ['think', 'oops', 'thanks', 'coin'];
 
 export class MoPose {
   readonly el: HTMLDivElement;
-  private imgs = new Map<Pose, HTMLImageElement>();
-  private cur: Pose = 'think';
+  private fig: MoFigure;
 
   constructor(cls = '') {
-    this.el = h('div', { class: `mo mo-pose ${cls}` });
-    for (const p of POSES) {
-      const im = h('img', { class: 'mo-im', src: url(`assets/myhome/mo_${p}.webp`), alt: '', draggable: 'false' });
-      im.classList.toggle('on', p === this.cur);
-      this.imgs.set(p, im);
-      this.el.append(im);
-    }
+    this.fig = new MoFigure(POSES, 'mo-fig-fill');
+    this.el = h('div', { class: `mo mo-pose ${cls}` }, this.fig.el);
   }
 
   get pose(): Pose {
-    return this.cur;
+    return this.fig.pose as Pose;
+  }
+
+  /**
+   * Рамка Мо w×h (та же, что у прежнего Мо): ступни чуть правее середины у нижнего края, рост чуть больше рамки —
+   * как на одобренных листах (картинка 112 % высоты рамки, низ на 94 %).
+   */
+  fit(w: number, h: number) {
+    this.fig.fit(w * 0.5 + h * 0.0233, h * 0.932, h * 1.103);
   }
 
   set(p: Pose) {
-    if (p !== this.cur) {
-      this.imgs.get(this.cur)!.classList.remove('on');
-      this.imgs.get(p)!.classList.add('on');
-      this.cur = p;
-    }
+    this.fig.setPose(p);
     if (p === 'thanks' || p === 'coin') void playClass(this.el, 'jump', 700);
   }
 

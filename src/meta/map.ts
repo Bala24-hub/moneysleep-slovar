@@ -102,7 +102,7 @@ export class MapScreen extends MetaScreen {
     const r = helloToday(this.app.meta.state, dayOf());
     if (!r.say) return;
     await this.app.meta.set(r.s);
-    await this.bubble.say(LINES.hello, { x: 53, y: 432 });
+    await this.bubble.say(LINES.hello, { x: 53, y: 432 }, { mo: this.moStatic });
   }
 
   private async toRooms() {

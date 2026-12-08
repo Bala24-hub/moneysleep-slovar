@@ -34,7 +34,7 @@ export class WishScreen extends MetaScreen {
   private busy = false;
   private items = new Map<string, HTMLElement>();
   private house!: HTMLElement;
-  private mo!: HTMLElement;
+  private mo!: HTMLImageElement;
   private circles: HTMLElement[] = [];
   private cnt!: HTMLElement;
 
@@ -177,7 +177,7 @@ export class WishScreen extends MetaScreen {
 
   private say(line: Line, sfxPath?: string) {
     const mo = boxOf('mo');
-    return this.bubble.say(line, { x: mo.left + mo.width / 2, y: mo.top + 2 }, { sfx: sfxPath });
+    return this.bubble.say(line, { x: mo.left + mo.width / 2, y: mo.top + 2 }, { sfx: sfxPath, mo: this.mo });
   }
 
   // ---------------------------------------------------------------- события при возвращении

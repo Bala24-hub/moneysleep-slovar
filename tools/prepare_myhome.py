@@ -1,6 +1,6 @@
 """Глава 1 «My Home»: состояния дома по частям (запускается вручную, в приложение не входит).
 
-  python3 tools/prepare_myhome.py [--check | --zones | --bike]
+  python3 tools/prepare_myhome.py [--check | --zones | --bike | --mo <папка Mo-talk>]
 
 Из assets/myhome/house_done.webp делает house_1, house_2, house_4 (.webp): неоплаченные части бледные,
 тем же способом, что handoff reference/prep_assets.py (бледность + контур). Порядок частей по монетам:
@@ -11,6 +11,12 @@ house_0 (всё бледное) и house_35 (= 3 монеты: бледные к
 --bike: колёса велосипеда для оживления (src/meta/bike-wheels.json): середина колеса со спицами без рамы
   (bike_wheel1/2.webp, закрытое рамой восстановлено по симметрии спиц) и велосипед без середины колёс (bike_spin.webp):
   во время оживления колёса крутятся под ним, рама остаётся сверху.
+--mo <папка>: стоящий Мо с ртом из кадров Mo-talk (mo_stand, mo_talk_small/_o/_medium/_a, 1024×1024).
+  Кадры одинаковы везде, кроме области рта x 523–631, y 475–579 (кадр 1024), — шум webp вне её не в счёт.
+  mo_stand.webp — тело (обрезка как у других поз, высота 720); mo_stand_mouth.webp — накладки рта
+  (small, medium, o, a) в ряд: прямоугольник области рта + 2 px мягкой кромки.
+  src/ui/mo-poses.json — у каждой позы размер картинки, середина ступней, рост (помпон–ступни) и,
+  если есть, где на ней накладка рта. По ступням и росту стоящий Мо встаёт на место позы в покое.
 """
 import os
 import sys
@@ -250,7 +256,65 @@ def bike():
         fh.write(json.dumps(out, separators=(',', ':')) + '\n')
 
 
+MOUTH = (523, 475, 632, 580)  # x0, y0, x1, y1 (x1, y1 не включая), кадр 1024
+MOUTHS = ('small', 'medium', 'o', 'a')  # номера 1–4 в дорожке рта; 0 — рот закрыт (накладки нет)
+POSES = ('stand', 'wave', 'happy', 'think', 'oops', 'thanks', 'coin')
+FEATHER = 2
+
+
+def pose_info(a):
+    """Рост и середина ступней по альфе: низ — ступни, середина — по нижним 5 % роста."""
+    al = a[..., 3] > 128
+    ys, xs = np.where(al)
+    top, bot = int(ys.min()), int(ys.max())
+    hgt = bot - top + 1
+    fy, fx = np.where(al[bot - int(hgt * 0.05):bot + 1])
+    return {'w': a.shape[1], 'h': a.shape[0], 'feet': [round(float(fx.mean()), 1), bot + 1], 'height': hgt}
+
+
+def mo_talk(src):
+    frames = {n: Image.open(os.path.join(src, f'mo_{n}.webp')).convert('RGBA') for n in ('stand', *[f'talk_{m}' for m in MOUTHS])}
+    assert all(f.size == (1024, 1024) for f in frames.values()), 'кадры Mo-talk должны быть 1024×1024'
+    al = np.asarray(frames['stand'])[..., 3] > 128
+    ys, xs = np.where(al)
+    box = (int(xs.min()) - 5, int(ys.min()) - 5, int(xs.max()) + 6, int(ys.max()) + 6)
+    k = 720 / (box[3] - box[1])
+    size = (round((box[2] - box[0]) * k), 720)
+    scaled = {n: np.asarray(f.crop(box).resize(size, Image.LANCZOS)) for n, f in frames.items()}
+    Image.fromarray(scaled['stand']).save(os.path.join(DIR, 'mo_stand.webp'), 'WEBP', quality=92, method=6)
+    # область рта в кадре 720 + кромка
+    x0 = int(np.floor((MOUTH[0] - box[0]) * k)) - FEATHER
+    y0 = int(np.floor((MOUTH[1] - box[1]) * k)) - FEATHER
+    x1 = int(np.ceil((MOUTH[2] - box[0]) * k)) + FEATHER
+    y1 = int(np.ceil((MOUTH[3] - box[1]) * k)) + FEATHER
+    mw, mh = x1 - x0, y1 - y0
+    ramp = lambda n: np.minimum(1, np.minimum(np.arange(n) + 1, np.arange(n)[::-1] + 1) / (FEATHER + 1))
+    alpha = np.outer(ramp(mh), ramp(mw))
+    sheet = np.zeros((mh, mw * len(MOUTHS), 4), np.uint8)
+    for i, m in enumerate(MOUTHS):
+        c = scaled[f'talk_{m}'][y0:y1, x0:x1].astype(float)
+        c[..., 3] *= alpha
+        sheet[:, i * mw:(i + 1) * mw] = np.round(c).astype(np.uint8)
+    Image.fromarray(sheet).save(os.path.join(DIR, 'mo_stand_mouth.webp'), 'WEBP', quality=95, method=6)
+    poses = {}
+    for p in POSES:
+        a = np.asarray(Image.open(os.path.join(DIR, f'mo_{p}.webp')).convert('RGBA'))
+        poses[p] = {'src': f'assets/myhome/mo_{p}.webp', **pose_info(a)}
+    poses['stand']['mouth'] = {'src': 'assets/myhome/mo_stand_mouth.webp', 'x': x0, 'y': y0, 'w': mw, 'h': mh, 'frames': list(MOUTHS)}
+    import json
+    with open(os.path.join(ROOT, 'src/ui/mo-poses.json'), 'w') as f:
+        json.dump(poses, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    st = poses['stand']
+    print(f'mo_stand.webp {size[0]}×{size[1]}, рот {mw}×{mh} в точке ({x0}, {y0}), накладок {len(MOUTHS)}')
+    for p, v in poses.items():
+        print(f'  {p}: {v["w"]}×{v["h"]}, ступни {v["feet"]}, рост {v["height"]}')
+
+
 def main():
+    if '--mo' in sys.argv:
+        mo_talk(sys.argv[sys.argv.index('--mo') + 1])
+        return
     if '--bike' in sys.argv:
         bike()
         return

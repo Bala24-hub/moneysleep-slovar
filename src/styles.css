@@ -672,22 +672,40 @@ svg {
 .mo.sad svg {
   transform: rotate(-5deg) translateY(3%);
 }
-/* Мо в занятиях — позы-картинки (листы Sogl-3/Sogl-4): рамка та же, картинка чуть выходит за неё */
-.mo-pose .mo-im {
+/* Мо из слоёв (src/ui/mo-figure.ts): позы по ступням, рот — накладка по координатам позы */
+.mo-fig {
   position: absolute;
-  left: -10%;
-  top: -18%;
-  width: 120%;
-  height: 112%;
-  object-fit: contain;
-  object-position: 50% 100%;
   pointer-events: none;
-  user-select: none;
-  -webkit-user-drag: none;
+}
+.mo-fig-pose {
+  position: absolute;
   visibility: hidden;
 }
-.mo-pose .mo-im.on {
+.mo-fig-pose.on {
   visibility: visible;
+}
+.mo-fig-pose img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.mo-fig-mouth {
+  position: absolute;
+  visibility: hidden;
+  background-repeat: no-repeat;
+}
+.mo-fig-pose:not(.on) .mo-fig-mouth {
+  visibility: hidden !important;
+}
+/* Мо в покое, пока вместо него говорит стоящий Мо */
+.mo-talk-off {
+  opacity: 0 !important;
+}
+/* Мо в занятиях (src/ui/mo-pose.ts): слои на всю рамку .mo, позы расставляет fit() */
+.mo-fig-fill {
+  inset: 0;
 }
 
 /* ---------------------------------------------------------------- эффекты поверх всего */

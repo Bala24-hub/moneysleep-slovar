@@ -17,6 +17,8 @@ export class AudioEngine {
   private token = 0;
   private lo = 0;
   private hi = 0;
+  /** Что звучит сейчас и когда началось (время AudioContext) — для дорожки рта. */
+  private playing: { url: string; at: number } | null = null;
   speaking = false;
 
   /** Вызывать из обработчика нажатия. */
@@ -86,7 +88,15 @@ export class AudioEngine {
       }
     }
     this.current = null;
+    this.playing = null;
     this.speaking = false;
+  }
+
+  /** Какой файл звучит и сколько секунд от его начала слышно (с поправкой на задержку вывода). */
+  clock(): { url: string; t: number } | null {
+    if (!this.playing || !this.ctx) return null;
+    const lat = (this.ctx as AudioContext & { outputLatency?: number }).outputLatency || this.ctx.baseLatency || 0;
+    return { url: this.playing.url, t: this.ctx.currentTime - this.playing.at - lat };
   }
 
   /**
@@ -111,9 +121,12 @@ export class AudioEngine {
           src.onended = () => resolve();
           this.current = src;
           this.speaking = true;
-          src.start();
+          const at = this.ctx!.currentTime;
+          src.start(at);
+          this.playing = { url: segs[i].url!, at };
         });
         this.speaking = false;
+        if (my === this.token) this.playing = null;
         if (my !== this.token) return false;
         if (i < segs.length - 1) await wait(90);
       } else {

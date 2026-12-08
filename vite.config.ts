@@ -5,7 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 const ROOT = import.meta.dirname;
 /** Что из репозитория нужно приложению во время работы (оригиналы сцен не нужны). */
-const RUNTIME = ['content', 'assets/scenes/app', 'assets/mo', 'assets/audio'];
+const RUNTIME = ['content', 'assets/scenes/app', 'assets/mo', 'assets/audio', 'assets/myhome'];
 const AUDIO = /\.(mp3|m4a)$/i;
 
 function walk(dir: string): string[] {
@@ -46,9 +46,9 @@ function content(): Plugin {
       }
       for (const lang of packLangs())
         this.emitFile({ type: 'asset', fileName: `content/packs/${lang}/audio-index.json`, source: JSON.stringify(audioIndex(lang)) });
-      // в установочный кэш — всё, кроме аудио (оно кэшируется по выбранному языку)
+      // в установочный кэш — всё, кроме озвучки слов (она кэшируется по выбранному языку); голос и звуки My Home — тоже здесь
       const shell = ['/', '/index.html', ...Object.keys(bundle).map((k) => '/' + k), ...files.map((f) => '/' + relative(ROOT, f))]
-        .filter((p) => !AUDIO.test(p) && !p.startsWith('/content/packs/') && !p.endsWith('.woff'));
+        .filter((p) => !(AUDIO.test(p) && p.startsWith('/assets/audio/')) && !p.startsWith('/content/packs/') && !p.endsWith('.woff'));
       for (const k of Object.keys(bundle)) hash.update(k);
       const tpl = readFileSync(join(ROOT, 'sw/sw.js'), 'utf8');
       hash.update(tpl);

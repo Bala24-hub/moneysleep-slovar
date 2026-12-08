@@ -18,7 +18,7 @@ async function tap(p, id) {
 }
 const idle = (p) => p.waitForFunction(() => { const s = window.__ms.state(); return s && !s.busy && !!s.target; }, null, { timeout: 20000 });
 const pose = (p) => p.evaluate(() => {
-  const im = document.querySelector('.screen.room:not(.screen-out) .mo-pose .mo-im.on');
+  const im = document.querySelector('.screen.room:not(.screen-out) .mo-pose .mo-fig-pose.on img');
   return im ? im.getAttribute('src').replace(/.*mo_|\.webp$/g, '') : null;
 });
 
@@ -82,7 +82,7 @@ for (const [tag, viewport, dpr] of DEVICES) {
   await ms(p, 'room', 'phrases');
   await idle(p);
   await tap(p, 'kitchen.cup');
-  await p.waitForFunction(() => document.querySelector('.screen.room:not(.screen-out) .mo-im.on')?.src.includes('mo_thanks'), null, { timeout: 5000 });
+  await p.waitForFunction(() => document.querySelector('.screen.room:not(.screen-out) .mo-fig-pose.on img')?.src.includes('mo_thanks'), null, { timeout: 5000 });
   await p.waitForTimeout(900);
   await shot('3-spasibo', 'thanks');
   // круг до конца — coin

@@ -130,6 +130,7 @@ export class RoomScreen implements Screen {
     }
     Object.assign(this.card.style, { left: `${left}px`, top: `${top}px`, width: `${cw}px`, height: `${ch}px` });
     Object.assign(this.mo.el.style, { left: `${mo.left}px`, top: `${mo.top}px`, width: `${mo.w}px`, height: `${mo.h}px` });
+    this.mo.fit(mo.w, mo.h);
     this.cardW = cw;
     this.el.style.setProperty('--card-w', `${cw}px`);
   }
