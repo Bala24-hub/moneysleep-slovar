@@ -2,22 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { validateLang } from '../scripts/validate-packs.ts';
 
 describe('валидатор пакетов', () => {
-  it('en-US: все тексты есть, недостающее аудио перечислено', () => {
+  it('en-US: все тексты и вся озвучка есть (голос Мо, 08.12.2026)', () => {
     const r = validateLang('en-US');
-    expect(r.errors.filter((e) => e.what === 'text')).toEqual([]);
-    const noAudio = r.errors.filter((e) => e.what === 'audio').map((e) => e.id);
-    expect(noAudio).toContain('mo.try_again');
-    expect(noAudio).toContain('form.kitchen.cup');
-    expect(noAudio).not.toContain('kitchen.fridge'); // файл есть
-    // у стула есть «Show me…», «Where's…» — только желательный
-    expect(noAudio).not.toContain('check.where.kitchen.chair');
-    expect(r.warnings.map((w) => w.id)).toContain('check.where.kitchen.chair');
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
   });
 
   it('пустой de-DE: нет ни текстов, ни аудио', () => {
     const r = validateLang('de-DE');
     expect(r.complete).toBe(0);
     expect(r.errors.some((e) => e.what === 'text' && e.id === 'kitchen.cup')).toBe(true);
+    expect(r.errors.some((e) => e.what === 'audio' && e.id === 'mo.try_again')).toBe(true);
   });
 
   it('неизвестный язык — ошибка «нет пакета»', () => {
@@ -46,7 +41,6 @@ describe('структура комнат', () => {
 describe('текст-матрица', () => {
   it('en-US: все предложения и целиком есть, слова кухни встречаются в своих предложениях', () => {
     const r = validateLang('en-US');
-    expect(r.errors.filter((e) => e.id.startsWith('matrix.') && e.what !== 'audio')).toEqual([]);
-    expect(r.errors.map((e) => e.id)).toContain('matrix.kitchen.full'); // аудио целиком ещё нет
+    expect(r.errors.filter((e) => e.id.startsWith('matrix.'))).toEqual([]);
   });
 });
