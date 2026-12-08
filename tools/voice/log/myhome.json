@@ -3,400 +3,408 @@
     "text": "Walls! We need one coin. Let's play!",
     "chars": 36,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:00.040Z"
+    "at": "2026-12-08T21:36:59.966Z"
   },
   "mo_choose_door": {
     "text": "A door! We need one coin. Let's play!",
     "chars": 37,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:08:00.733Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:01.217Z"
   },
   "mo_choose_window": {
     "text": "A window! We need one coin. Let's play!",
     "chars": 39,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:08:01.418Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:02.432Z"
   },
   "mo_choose_roof": {
     "text": "A roof! We need one coin. Let's play!",
     "chars": 37,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:02.012Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:03.785Z"
   },
   "mo_choose_chimney": {
     "text": "A chimney! We need one coin. Let's play!",
     "chars": 40,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:02.684Z"
+    "at": "2026-12-08T21:37:05.073Z"
   },
   "mo_choose_flowers": {
     "text": "Flowers! We need two coins. Let's play!",
     "chars": 39,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:08:03.409Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:06.415Z"
   },
   "mo_choose_mailbox": {
     "text": "A mailbox! We need two coins. Let's play!",
     "chars": 41,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:04.120Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:07.689Z"
   },
   "mo_choose_fence": {
     "text": "A fence! We need two coins. Let's play!",
     "chars": 39,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:04.787Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:09.215Z"
   },
   "mo_choose_doghouse": {
     "text": "A doghouse! We need two coins. Let's play!",
     "chars": 42,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:05.461Z"
+    "at": "2026-12-08T21:37:10.577Z"
   },
   "mo_choose_puppy": {
     "text": "A puppy! We need three coins. Let's play!",
     "chars": 41,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:08:06.149Z"
+    "at": "2026-12-08T21:37:11.916Z"
   },
   "mo_choose_bench": {
     "text": "A bench! We need two coins. Let's play!",
     "chars": 39,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:06.828Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:13.153Z"
   },
   "mo_choose_lamp": {
     "text": "A lamp! We need two coins. Let's play!",
     "chars": 38,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:07.524Z"
+    "at": "2026-12-08T21:37:14.370Z"
   },
   "mo_choose_apple_tree": {
     "text": "An apple tree! We need three coins. Let's play!",
     "chars": 47,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:08.264Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:15.743Z"
   },
   "mo_choose_telescope": {
     "text": "A telescope! We need three coins. Let's play!",
     "chars": 45,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:08.980Z"
+    "at": "2026-12-08T21:37:17.022Z"
   },
   "mo_choose_bike": {
     "text": "A bike! We need five coins. Let's play!",
     "chars": 39,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:08:09.660Z"
+    "at": "2026-12-08T21:37:18.328Z"
   },
   "mo_choose_car": {
     "text": "A car! We need ten coins. Let's play!",
     "chars": 37,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:10.505Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:19.598Z"
   },
   "mo_my_walls": {
     "text": "My walls.",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:11.091Z"
+    "at": "2026-12-08T21:37:20.388Z"
   },
   "mo_my_door": {
     "text": "My door.",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:08:11.645Z"
+    "at": "2026-12-08T21:37:21.125Z"
   },
   "mo_my_window": {
     "text": "My window.",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:12.187Z"
+    "at": "2026-12-08T21:37:21.960Z"
   },
   "mo_my_roof": {
     "text": "My roof.",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:12.766Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:22.754Z"
   },
   "mo_my_chimney": {
     "text": "My chimney.",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:13.331Z"
+    "at": "2026-12-08T21:37:23.554Z"
   },
   "mo_my_flowers": {
     "text": "My flowers.",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:13.944Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:24.396Z"
   },
   "mo_my_mailbox": {
     "text": "My mailbox.",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:14.531Z"
+    "at": "2026-12-08T21:37:25.184Z"
   },
   "mo_my_fence": {
     "text": "My fence.",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:08:15.060Z"
+    "at": "2026-12-08T21:37:25.978Z"
   },
   "mo_my_doghouse": {
     "text": "My doghouse.",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:15.599Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:26.770Z"
   },
   "mo_my_puppy": {
     "text": "My puppy.",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:08:16.243Z"
+    "at": "2026-12-08T21:37:27.540Z"
   },
   "mo_my_bench": {
     "text": "My bench.",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:17.463Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:37:28.467Z"
   },
   "mo_my_lamp": {
     "text": "My lamp.",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:18.021Z"
+    "at": "2026-12-08T21:37:29.212Z"
   },
   "mo_my_apple_tree": {
     "text": "My apple tree.",
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:08:18.598Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:30.044Z"
   },
   "mo_my_telescope": {
     "text": "My telescope.",
     "chars": 13,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:19.197Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:30.895Z"
   },
   "mo_my_bike": {
     "text": "My bike.",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:08:19.748Z"
+    "at": "2026-12-08T21:37:31.738Z"
   },
   "mo_my_car": {
     "text": "My car.",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:20.287Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:32.467Z"
   },
   "mo_my_car_bought": {
     "text": "My car!",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:20.948Z"
+    "at": "2026-12-08T21:37:33.279Z"
   },
   "mo_my_house": {
     "text": "My house.",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.5,
-    "at": "2026-12-08T21:08:21.597Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:37:34.155Z"
   },
   "mo_not_yet_one_more": {
     "text": "Not yet. One more coin.",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:22.228Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:35.224Z"
   },
   "mo_not_yet_two_more": {
     "text": "Not yet. Two more coins.",
     "chars": 24,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:22.829Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:36.321Z"
   },
   "mo_not_yet_three_more": {
     "text": "Not yet. Three more coins.",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:23.438Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:37.354Z"
   },
   "mo_not_yet_four_more": {
     "text": "Not yet. Four more coins.",
     "chars": 25,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:24.042Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:38.457Z"
   },
   "mo_not_yet_five_more": {
     "text": "Not yet. Five more coins.",
     "chars": 25,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:24.630Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:39.630Z"
   },
   "mo_not_yet_six_more": {
     "text": "Not yet. Six more coins.",
     "chars": 24,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:08:25.265Z"
+    "at": "2026-12-08T21:37:40.631Z"
   },
   "mo_not_yet_seven_more": {
     "text": "Not yet. Seven more coins.",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:25.886Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:41.757Z"
   },
   "mo_not_yet_eight_more": {
     "text": "Not yet. Eight more coins.",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:08:26.472Z"
+    "at": "2026-12-08T21:37:42.807Z"
   },
   "mo_not_yet_nine_more": {
     "text": "Not yet. Nine more coins.",
     "chars": 25,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:08:27.100Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:43.807Z"
   },
   "mo_not_yet_ten_more": {
     "text": "Not yet. Ten more coins.",
     "chars": 24,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:08:27.674Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:44.871Z"
   },
   "mo_one_more_coin": {
     "text": "One more coin!",
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:28.242Z"
+    "at": "2026-12-08T21:37:45.738Z"
   },
   "mo_halfway": {
     "text": "Halfway there!",
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:28.832Z"
+    "at": "2026-12-08T21:37:46.612Z"
   },
   "mo_one_more_to_go": {
     "text": "One more to go!",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:29.439Z"
+    "at": "2026-12-08T21:37:47.430Z"
   },
   "mo_well_done_home": {
     "text": "Well done! My home is ready.",
     "chars": 28,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:30.063Z"
+    "at": "2026-12-08T21:37:48.520Z"
   },
   "mo_hello_lets_play": {
     "text": "Hello! Let's play.",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:30.646Z"
+    "at": "2026-12-08T21:37:49.370Z"
   },
   "mo_a_coin": {
     "text": "A coin!",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:08:31.200Z"
+    "at": "2026-12-08T21:37:50.235Z"
+  },
+  "mo_point1_we_are_here": {
+    "text": "We are here!",
+    "chars": 12,
+    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:37:51.156Z"
   }
 }

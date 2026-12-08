@@ -3,1768 +3,1768 @@
     "text": "cup",
     "chars": 3,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.5,
-    "at": "2026-12-08T21:05:35.136Z"
+    "modelId": "eleven_v4",
+    "lufs": -17.5,
+    "at": "2026-12-08T21:33:46.013Z"
   },
   "form.kitchen.fridge": {
     "text": "a fridge",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:05:46.532Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:33:33.556Z"
   },
   "form.kitchen.frying_pan": {
     "text": "a frying pan",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:05:47.091Z"
+    "at": "2026-12-08T21:33:34.420Z"
   },
   "kitchen.kitchen_towel": {
     "text": "kitchen towel",
     "chars": 13,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:47.651Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:33:35.218Z"
   },
   "form.kitchen.kitchen_towel": {
     "text": "a kitchen towel",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:48.207Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:33:36.039Z"
   },
   "kitchen.chair": {
     "text": "chair",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:05:48.726Z"
+    "at": "2026-12-08T21:33:36.712Z"
   },
   "form.kitchen.chair": {
     "text": "a chair",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:05:49.374Z"
+    "at": "2026-12-08T21:33:37.519Z"
   },
   "kitchen.table": {
     "text": "table",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:49.935Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.3,
+    "at": "2026-12-08T21:33:38.320Z"
   },
   "form.kitchen.table": {
     "text": "a table",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:50.457Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:33:39.039Z"
   },
   "kitchen.pot": {
     "text": "pot",
     "chars": 3,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.8,
-    "at": "2026-12-08T21:05:51.073Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.5,
+    "at": "2026-12-08T21:33:39.810Z"
   },
   "form.kitchen.pot": {
     "text": "a pot",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.6,
-    "at": "2026-12-08T21:05:51.718Z"
+    "at": "2026-12-08T21:33:40.633Z"
   },
   "kitchen.stove": {
     "text": "stove",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:52.231Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:33:41.346Z"
   },
   "form.kitchen.stove": {
     "text": "a stove",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:05:52.792Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:42.240Z"
   },
   "kitchen.oven": {
     "text": "oven",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:53.304Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:33:43.010Z"
   },
   "form.kitchen.oven": {
     "text": "an oven",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:05:54.002Z"
+    "at": "2026-12-08T21:33:43.792Z"
   },
   "kitchen.window": {
     "text": "window",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:05:54.511Z"
+    "at": "2026-12-08T21:33:44.523Z"
   },
   "form.kitchen.window": {
     "text": "a window",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:05:55.052Z"
+    "at": "2026-12-08T21:33:45.258Z"
   },
   "form.kitchen.cup": {
     "text": "a cup",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:55.658Z"
+    "modelId": "eleven_v4",
+    "lufs": -17,
+    "at": "2026-12-08T21:33:46.859Z"
   },
   "kitchen.plate": {
     "text": "plate",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:05:56.216Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.9,
+    "at": "2026-12-08T21:33:47.882Z"
   },
   "form.kitchen.plate": {
     "text": "a plate",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:05:56.717Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.5,
+    "at": "2026-12-08T21:33:48.713Z"
   },
   "kitchen.spoon": {
     "text": "spoon",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:05:57.282Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:49.467Z"
   },
   "form.kitchen.spoon": {
     "text": "a spoon",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:05:57.789Z"
+    "at": "2026-12-08T21:33:50.284Z"
   },
   "kitchen.fork": {
     "text": "fork",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:05:58.312Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.9,
+    "at": "2026-12-08T21:33:51.037Z"
   },
   "form.kitchen.fork": {
     "text": "a fork",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:05:58.959Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.9,
+    "at": "2026-12-08T21:33:51.905Z"
   },
   "kitchen.bowl": {
     "text": "bowl",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:05:59.466Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:52.615Z"
   },
   "form.kitchen.bowl": {
     "text": "a bowl",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:05:59.972Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:53.371Z"
   },
   "kitchen.placemat": {
     "text": "placemat",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:00.602Z"
+    "at": "2026-12-08T21:33:54.140Z"
   },
   "form.kitchen.placemat": {
     "text": "a placemat",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:06:01.212Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:33:54.970Z"
   },
   "kitchen.knife": {
     "text": "knife",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:01.728Z"
+    "at": "2026-12-08T21:33:55.757Z"
   },
   "form.kitchen.knife": {
     "text": "a knife",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:02.276Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:56.494Z"
   },
   "kitchen.cutting_board": {
     "text": "cutting board",
     "chars": 13,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:06:02.806Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:57.281Z"
   },
   "form.kitchen.cutting_board": {
     "text": "a cutting board",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:03.438Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:33:58.123Z"
   },
   "kitchen.trash_can": {
     "text": "trash can",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:03.956Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:33:59.029Z"
   },
   "form.kitchen.trash_can": {
     "text": "a trash can",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:04.508Z"
+    "at": "2026-12-08T21:33:59.866Z"
   },
   "kitchen.dishwasher": {
     "text": "dishwasher",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:05.011Z"
+    "at": "2026-12-08T21:34:00.763Z"
   },
   "form.kitchen.dishwasher": {
     "text": "a dishwasher",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:05.576Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:01.576Z"
   },
   "kitchen.sink": {
     "text": "sink",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.3,
-    "at": "2026-12-08T21:06:06.199Z"
+    "at": "2026-12-08T21:34:02.554Z"
   },
   "form.kitchen.sink": {
     "text": "a sink",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.4,
-    "at": "2026-12-08T21:06:06.827Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.8,
+    "at": "2026-12-08T21:34:03.440Z"
   },
   "bathroom.bathtub": {
     "text": "bathtub",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.3,
-    "at": "2026-12-08T21:06:07.493Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:04.467Z"
   },
   "form.bathroom.bathtub": {
     "text": "a bathtub",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:08.120Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:05.250Z"
   },
   "bathroom.shower": {
     "text": "shower",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:08.664Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:06.002Z"
   },
   "form.bathroom.shower": {
     "text": "a shower",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:09.238Z"
+    "at": "2026-12-08T21:34:06.805Z"
   },
   "bathroom.sink": {
     "text": "sink",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:06:09.836Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.5,
+    "at": "2026-12-08T21:34:07.606Z"
   },
   "form.bathroom.sink": {
     "text": "a sink",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.4,
-    "at": "2026-12-08T21:06:10.439Z"
+    "at": "2026-12-08T21:34:08.579Z"
   },
   "bathroom.faucet": {
     "text": "faucet",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:11.072Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.3,
+    "at": "2026-12-08T21:34:09.443Z"
   },
   "form.bathroom.faucet": {
     "text": "a faucet",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:11.641Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:10.416Z"
   },
   "bathroom.toilet": {
     "text": "toilet",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:12.157Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:11.276Z"
   },
   "form.bathroom.toilet": {
     "text": "a toilet",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.4,
-    "at": "2026-12-08T21:06:12.822Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:12.184Z"
   },
   "bathroom.mirror": {
     "text": "mirror",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:13.355Z"
+    "at": "2026-12-08T21:34:12.965Z"
   },
   "form.bathroom.mirror": {
     "text": "a mirror",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:13.863Z"
+    "at": "2026-12-08T21:34:13.717Z"
   },
   "bathroom.towel": {
     "text": "towel",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:14.351Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:14.537Z"
   },
   "form.bathroom.towel": {
     "text": "a towel",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:14.845Z"
+    "at": "2026-12-08T21:34:15.306Z"
   },
   "bathroom.bath_mat": {
     "text": "bath mat",
     "chars": 8,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:06:15.378Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:16.204Z"
   },
   "form.bathroom.bath_mat": {
     "text": "a bath mat",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:15.927Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:17.039Z"
   },
   "bathroom.laundry_basket": {
     "text": "laundry basket",
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:16.474Z"
+    "at": "2026-12-08T21:34:17.856Z"
   },
   "form.bathroom.laundry_basket": {
     "text": "a laundry basket",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:17.042Z"
+    "at": "2026-12-08T21:34:18.753Z"
   },
   "bathroom.stool": {
     "text": "stool",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:17.591Z"
+    "at": "2026-12-08T21:34:19.455Z"
   },
   "form.bathroom.stool": {
     "text": "a stool",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:18.178Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:20.546Z"
   },
   "bathroom.hook": {
     "text": "hook",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.4,
-    "at": "2026-12-08T21:06:18.844Z"
+    "modelId": "eleven_v4",
+    "lufs": -17.3,
+    "at": "2026-12-08T21:34:21.305Z"
   },
   "form.bathroom.hook": {
     "text": "a hook",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:19.528Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.4,
+    "at": "2026-12-08T21:34:22.206Z"
   },
   "bathroom.soap": {
     "text": "soap",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:20.024Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.5,
+    "at": "2026-12-08T21:34:22.974Z"
   },
   "form.bathroom.soap": {
     "text": "soap",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:20.663Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.5,
+    "at": "2026-12-08T21:34:23.772Z"
   },
   "bathroom.toothbrush": {
     "text": "toothbrush",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:21.216Z"
+    "at": "2026-12-08T21:34:24.538Z"
   },
   "form.bathroom.toothbrush": {
     "text": "a toothbrush",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:21.792Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:25.367Z"
   },
   "bathroom.toothpaste": {
     "text": "toothpaste",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:06:22.382Z"
+    "at": "2026-12-08T21:34:26.192Z"
   },
   "form.bathroom.toothpaste": {
     "text": "toothpaste",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:23.043Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:27.004Z"
   },
   "bathroom.shampoo": {
     "text": "shampoo",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:23.609Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:27.813Z"
   },
   "form.bathroom.shampoo": {
     "text": "shampoo",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:24.137Z"
+    "at": "2026-12-08T21:34:28.580Z"
   },
   "bathroom.comb": {
     "text": "comb",
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:24.692Z"
+    "at": "2026-12-08T21:34:29.279Z"
   },
   "form.bathroom.comb": {
     "text": "a comb",
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:25.209Z"
+    "at": "2026-12-08T21:34:30.074Z"
   },
   "bathroom.hairbrush": {
     "text": "hairbrush",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:25.741Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:34:30.860Z"
   },
   "form.bathroom.hairbrush": {
     "text": "a hairbrush",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:26.265Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:31.662Z"
   },
   "bathroom.washcloth": {
     "text": "washcloth",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:26.794Z"
+    "at": "2026-12-08T21:34:32.457Z"
   },
   "form.bathroom.washcloth": {
     "text": "a washcloth",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:27.360Z"
+    "at": "2026-12-08T21:34:33.270Z"
   },
   "bathroom.toilet_paper": {
     "text": "toilet paper",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:27.930Z"
+    "at": "2026-12-08T21:34:34.135Z"
   },
   "form.bathroom.toilet_paper": {
     "text": "toilet paper",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:28.555Z"
+    "at": "2026-12-08T21:34:35.142Z"
   },
   "bathroom.rubber_duck": {
     "text": "rubber duck",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:29.150Z"
+    "at": "2026-12-08T21:34:35.891Z"
   },
   "form.bathroom.rubber_duck": {
     "text": "a rubber duck",
     "chars": 13,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:29.726Z"
+    "at": "2026-12-08T21:34:36.793Z"
   },
   "check.show_me.kitchen.fridge": {
     "text": "Show me the fridge!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:30.263Z"
+    "at": "2026-12-08T21:34:37.659Z"
   },
   "check.where.kitchen.fridge": {
     "text": "Where's the fridge?",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:30.846Z"
+    "at": "2026-12-08T21:34:38.536Z"
   },
   "check.show_me.kitchen.frying_pan": {
     "text": "Show me the frying pan!",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:31.471Z"
+    "at": "2026-12-08T21:34:39.446Z"
   },
   "check.where.kitchen.frying_pan": {
     "text": "Where's the frying pan?",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:32.070Z"
+    "at": "2026-12-08T21:34:40.304Z"
   },
   "check.show_me.kitchen.kitchen_towel": {
     "text": "Show me the kitchen towel!",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:32.635Z"
+    "at": "2026-12-08T21:34:41.215Z"
   },
   "check.where.kitchen.chair": {
     "text": "Where's the chair?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:33.224Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:42.035Z"
   },
   "check.where.kitchen.table": {
     "text": "Where's the table?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:33.842Z"
+    "at": "2026-12-08T21:34:42.851Z"
   },
   "check.show_me.kitchen.pot": {
     "text": "Show me the pot!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:34.362Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:43.750Z"
   },
   "check.where.kitchen.pot": {
     "text": "Where's the pot?",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:36.381Z"
+    "at": "2026-12-08T21:34:44.537Z"
   },
   "check.show_me.kitchen.stove": {
     "text": "Show me the stove!",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:36.945Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:45.364Z"
   },
   "check.where.kitchen.stove": {
     "text": "Where's the stove?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:37.505Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:46.274Z"
   },
   "check.show_me.kitchen.oven": {
     "text": "Show me the oven!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:38.089Z"
+    "at": "2026-12-08T21:34:47.206Z"
   },
   "check.where.kitchen.oven": {
     "text": "Where's the oven?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:38.633Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:48.066Z"
   },
   "check.show_me.kitchen.window": {
     "text": "Show me the window!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:39.176Z"
+    "at": "2026-12-08T21:34:48.915Z"
   },
   "check.where.kitchen.window": {
     "text": "Where's the window?",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:39.694Z"
+    "at": "2026-12-08T21:34:49.762Z"
   },
   "check.show_me.kitchen.cup": {
     "text": "Show me the cup!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:40.222Z"
+    "at": "2026-12-08T21:34:50.582Z"
   },
   "check.where.kitchen.cup": {
     "text": "Where's the cup?",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:40.747Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:51.438Z"
   },
   "check.show_me.kitchen.plate": {
     "text": "Show me the plate!",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:41.306Z"
+    "at": "2026-12-08T21:34:52.324Z"
   },
   "check.where.kitchen.plate": {
     "text": "Where's the plate?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:41.862Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:53.173Z"
   },
   "phrase.i_want.kitchen.plate": {
     "text": "I want the plate!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:42.496Z"
+    "at": "2026-12-08T21:34:54.054Z"
   },
   "check.show_me.kitchen.spoon": {
     "text": "Show me the spoon!",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:43.106Z"
+    "at": "2026-12-08T21:34:54.963Z"
   },
   "check.where.kitchen.spoon": {
     "text": "Where's the spoon?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:43.663Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:55.984Z"
   },
   "phrase.i_want.kitchen.spoon": {
     "text": "I want the spoon!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:44.260Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:56.909Z"
   },
   "check.show_me.kitchen.fork": {
     "text": "Show me the fork!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:44.797Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:34:57.857Z"
   },
   "check.where.kitchen.fork": {
     "text": "Where's the fork?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:45.354Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:58.855Z"
   },
   "phrase.i_want.kitchen.fork": {
     "text": "I want the fork!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:06:45.961Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:34:59.776Z"
   },
   "check.show_me.kitchen.bowl": {
     "text": "Show me the bowl!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:46.560Z"
+    "at": "2026-12-08T21:35:00.650Z"
   },
   "check.where.kitchen.bowl": {
     "text": "Where's the bowl?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:47.216Z"
+    "at": "2026-12-08T21:35:01.457Z"
   },
   "phrase.i_want.kitchen.bowl": {
     "text": "I want the bowl!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:47.815Z"
+    "at": "2026-12-08T21:35:02.320Z"
   },
   "check.show_me.kitchen.placemat": {
     "text": "Show me the placemat!",
     "chars": 21,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:48.407Z"
+    "at": "2026-12-08T21:35:03.135Z"
   },
   "check.where.kitchen.placemat": {
     "text": "Where's the placemat?",
     "chars": 21,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:49.085Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:35:04.008Z"
   },
   "check.show_me.kitchen.knife": {
     "text": "Show me the knife!",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:49.816Z"
+    "at": "2026-12-08T21:35:04.901Z"
   },
   "check.where.kitchen.knife": {
     "text": "Where's the knife?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:50.389Z"
+    "at": "2026-12-08T21:35:05.885Z"
   },
   "check.show_me.kitchen.cutting_board": {
     "text": "Show me the cutting board!",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:50.988Z"
+    "at": "2026-12-08T21:35:06.830Z"
   },
   "check.where.kitchen.cutting_board": {
     "text": "Where's the cutting board?",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:51.580Z"
+    "at": "2026-12-08T21:35:07.747Z"
   },
   "check.show_me.kitchen.trash_can": {
     "text": "Show me the trash can!",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:52.183Z"
+    "at": "2026-12-08T21:35:08.624Z"
   },
   "check.where.kitchen.trash_can": {
     "text": "Where's the trash can?",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:52.800Z"
+    "at": "2026-12-08T21:35:09.697Z"
   },
   "check.show_me.kitchen.dishwasher": {
     "text": "Show me the dishwasher!",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -15.9,
-    "at": "2026-12-08T21:06:53.383Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:10.644Z"
   },
   "check.where.kitchen.dishwasher": {
     "text": "Where's the dishwasher?",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:54.026Z"
+    "at": "2026-12-08T21:35:11.611Z"
   },
   "check.show_me.kitchen.sink": {
     "text": "Show me the sink!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:54.584Z"
+    "at": "2026-12-08T21:35:12.488Z"
   },
   "check.where.kitchen.sink": {
     "text": "Where's the sink?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:06:55.163Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:13.346Z"
   },
   "check.show_me.bathroom.bathtub": {
     "text": "Show me the bathtub!",
     "chars": 20,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:55.768Z"
+    "at": "2026-12-08T21:35:14.241Z"
   },
   "check.where.bathroom.bathtub": {
     "text": "Where's the bathtub?",
     "chars": 20,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:56.597Z"
+    "at": "2026-12-08T21:35:15.124Z"
   },
   "check.show_me.bathroom.shower": {
     "text": "Show me the shower!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:57.197Z"
+    "at": "2026-12-08T21:35:16.026Z"
   },
   "check.where.bathroom.shower": {
     "text": "Where's the shower?",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:06:57.783Z"
+    "modelId": "eleven_v4",
+    "lufs": -15.9,
+    "at": "2026-12-08T21:35:16.938Z"
   },
   "check.show_me.bathroom.sink": {
     "text": "Show me the sink!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:58.379Z"
+    "at": "2026-12-08T21:35:17.747Z"
   },
   "check.where.bathroom.sink": {
     "text": "Where's the sink?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:06:58.912Z"
+    "at": "2026-12-08T21:35:18.577Z"
   },
   "check.show_me.bathroom.faucet": {
     "text": "Show me the faucet!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:06:59.518Z"
+    "at": "2026-12-08T21:35:19.398Z"
   },
   "check.where.bathroom.faucet": {
     "text": "Where's the faucet?",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:00.202Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:20.242Z"
   },
   "check.show_me.bathroom.toilet": {
     "text": "Show me the toilet!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:00.841Z"
+    "at": "2026-12-08T21:35:21.099Z"
   },
   "check.where.bathroom.toilet": {
     "text": "Where's the toilet?",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:01.411Z"
+    "at": "2026-12-08T21:35:21.924Z"
   },
   "check.show_me.bathroom.mirror": {
     "text": "Show me the mirror!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:01.958Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:22.839Z"
   },
   "check.where.bathroom.mirror": {
     "text": "Where's the mirror?",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:02.549Z"
+    "at": "2026-12-08T21:35:23.681Z"
   },
   "check.show_me.bathroom.towel": {
     "text": "Show me the towel!",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:03.164Z"
+    "at": "2026-12-08T21:35:24.590Z"
   },
   "check.where.bathroom.towel": {
     "text": "Where's the towel?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:03.764Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:25.437Z"
   },
   "check.show_me.bathroom.bath_mat": {
     "text": "Show me the bath mat!",
     "chars": 21,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:04.432Z"
+    "at": "2026-12-08T21:35:26.266Z"
   },
   "check.where.bathroom.bath_mat": {
     "text": "Where's the bath mat?",
     "chars": 21,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:05.065Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:27.166Z"
   },
   "check.show_me.bathroom.laundry_basket": {
     "text": "Show me the laundry basket!",
     "chars": 27,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:05.694Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:28.112Z"
   },
   "check.where.bathroom.laundry_basket": {
     "text": "Where's the laundry basket?",
     "chars": 27,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:06.258Z"
+    "at": "2026-12-08T21:35:28.992Z"
   },
   "check.show_me.bathroom.stool": {
     "text": "Show me the stool!",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:06.865Z"
+    "at": "2026-12-08T21:35:29.826Z"
   },
   "check.where.bathroom.stool": {
     "text": "Where's the stool?",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:07.393Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:30.673Z"
   },
   "check.show_me.bathroom.hook": {
     "text": "Show me the hook!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:07.924Z"
+    "at": "2026-12-08T21:35:31.550Z"
   },
   "check.where.bathroom.hook": {
     "text": "Where's the hook?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:08.486Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:32.408Z"
   },
   "check.show_me.bathroom.soap": {
     "text": "Show me the soap!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:09.032Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:33.233Z"
   },
   "check.where.bathroom.soap": {
     "text": "Where's the soap?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:09.625Z"
+    "at": "2026-12-08T21:35:34.071Z"
   },
   "check.show_me.bathroom.toothbrush": {
     "text": "Show me the toothbrush!",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:10.182Z"
+    "at": "2026-12-08T21:35:34.966Z"
   },
   "check.where.bathroom.toothbrush": {
     "text": "Where's the toothbrush?",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:10.742Z"
+    "at": "2026-12-08T21:35:35.791Z"
   },
   "check.show_me.bathroom.toothpaste": {
     "text": "Show me the toothpaste!",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:11.352Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:36.798Z"
   },
   "check.where.bathroom.toothpaste": {
     "text": "Where's the toothpaste?",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:11.939Z"
+    "at": "2026-12-08T21:35:37.638Z"
   },
   "check.show_me.bathroom.shampoo": {
     "text": "Show me the shampoo!",
     "chars": 20,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:12.497Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:38.485Z"
   },
   "check.where.bathroom.shampoo": {
     "text": "Where's the shampoo?",
     "chars": 20,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:13.067Z"
+    "at": "2026-12-08T21:35:39.275Z"
   },
   "check.show_me.bathroom.comb": {
     "text": "Show me the comb!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:13.635Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:40.111Z"
   },
   "check.where.bathroom.comb": {
     "text": "Where's the comb?",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:14.209Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:40.899Z"
   },
   "check.show_me.bathroom.hairbrush": {
     "text": "Show me the hairbrush!",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:14.834Z"
+    "at": "2026-12-08T21:35:41.776Z"
   },
   "check.where.bathroom.hairbrush": {
     "text": "Where's the hairbrush?",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:15.359Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:42.609Z"
   },
   "check.show_me.bathroom.washcloth": {
     "text": "Show me the washcloth!",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:16.007Z"
+    "at": "2026-12-08T21:35:43.463Z"
   },
   "check.where.bathroom.washcloth": {
     "text": "Where's the washcloth?",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:16.581Z"
+    "at": "2026-12-08T21:35:44.308Z"
   },
   "check.show_me.bathroom.toilet_paper": {
     "text": "Show me the toilet paper!",
     "chars": 25,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:17.165Z"
+    "at": "2026-12-08T21:35:45.183Z"
   },
   "check.where.bathroom.toilet_paper": {
     "text": "Where's the toilet paper?",
     "chars": 25,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:17.718Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:46.086Z"
   },
   "check.show_me.bathroom.rubber_duck": {
     "text": "Show me the rubber duck!",
     "chars": 24,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:18.260Z"
+    "at": "2026-12-08T21:35:46.930Z"
   },
   "check.where.bathroom.rubber_duck": {
     "text": "Where's the rubber duck?",
     "chars": 24,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:18.835Z"
+    "at": "2026-12-08T21:35:47.824Z"
   },
   "action.kitchen.open_fridge": {
     "text": "Open the fridge.",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:19.367Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:48.631Z"
   },
   "action.kitchen.close_fridge": {
     "text": "Close the fridge.",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:20.322Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:35:49.489Z"
   },
   "action.kitchen.push_in_chair": {
     "text": "Push in your chair.",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:20.912Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:50.333Z"
   },
   "action.kitchen.set_table": {
     "text": "Set the table.",
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:21.485Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.5,
+    "at": "2026-12-08T21:35:51.216Z"
   },
   "action.kitchen.put_plate_on_placemat": {
     "text": "Put the plate on the placemat.",
     "chars": 30,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:22.108Z"
+    "at": "2026-12-08T21:35:52.342Z"
   },
   "action.kitchen.clear_table": {
     "text": "Clear the table.",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:22.680Z"
+    "at": "2026-12-08T21:35:53.213Z"
   },
   "action.kitchen.wipe_table": {
     "text": "Wipe the table.",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:23.226Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:54.095Z"
   },
   "action.kitchen.scrape_plate": {
     "text": "Scrape your plate into the trash.",
     "chars": 33,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:23.851Z"
+    "at": "2026-12-08T21:35:55.132Z"
   },
   "action.kitchen.load_dishwasher": {
     "text": "Load the dishwasher.",
     "chars": 20,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:24.396Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:56.004Z"
   },
   "action.kitchen.wash_dishes": {
     "text": "Wash the dishes.",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:25.013Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:35:56.839Z"
   },
   "action.kitchen.dry_dishes": {
     "text": "Dry the dishes.",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:25.586Z"
+    "at": "2026-12-08T21:35:57.670Z"
   },
   "action.kitchen.take_out_trash": {
     "text": "Time to take out the trash!",
     "chars": 27,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:26.167Z"
+    "at": "2026-12-08T21:35:58.618Z"
   },
   "action.kitchen.clean_up": {
     "text": "Time to clean up!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:26.695Z"
+    "at": "2026-12-08T21:35:59.444Z"
   },
   "action.bathroom.turn_on_water": {
     "text": "Turn on the water.",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:27.224Z"
+    "at": "2026-12-08T21:36:00.296Z"
   },
   "action.bathroom.turn_off_water": {
     "text": "Turn off the water.",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:27.772Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:01.208Z"
   },
   "action.bathroom.wash_hands": {
     "text": "Wash your hands.",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:28.370Z"
+    "at": "2026-12-08T21:36:02.069Z"
   },
   "action.bathroom.lather_up": {
     "text": "Lather up!",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:28.935Z"
+    "at": "2026-12-08T21:36:02.946Z"
   },
   "action.bathroom.rinse_off": {
     "text": "Rinse off.",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:29.531Z"
+    "at": "2026-12-08T21:36:03.778Z"
   },
   "action.bathroom.dry_hands": {
     "text": "Dry your hands.",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:30.124Z"
+    "at": "2026-12-08T21:36:04.605Z"
   },
   "action.bathroom.brush_teeth": {
     "text": "Brush your teeth.",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:30.711Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:36:05.486Z"
   },
   "action.bathroom.squeeze_toothpaste": {
     "text": "Squeeze the toothpaste.",
     "chars": 23,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:31.313Z"
+    "at": "2026-12-08T21:36:06.379Z"
   },
   "action.bathroom.spit_it_out": {
     "text": "Spit it out.",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:31.846Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:07.398Z"
   },
   "action.bathroom.rinse_mouth": {
     "text": "Rinse your mouth.",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:32.439Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:08.301Z"
   },
   "action.bathroom.flush_toilet": {
     "text": "Flush the toilet.",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:33.068Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:36:09.112Z"
   },
   "action.bathroom.hang_towel": {
     "text": "Hang your towel on the hook.",
     "chars": 28,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:33.639Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:10.118Z"
   },
   "action.bathroom.put_towel_in_basket": {
     "text": "Put your towel in the laundry basket.",
     "chars": 37,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:34.251Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:36:11.298Z"
   },
   "action.bathroom.time_for_bath": {
     "text": "Time for a bath!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:34.780Z"
+    "at": "2026-12-08T21:36:12.331Z"
   },
   "matrix.kitchen.01": {
     "text": "This is my kitchen!",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:35.312Z"
+    "at": "2026-12-08T21:36:13.382Z"
   },
   "matrix.kitchen.02": {
     "text": "I love my kitchen.",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:35.986Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:14.430Z"
   },
   "matrix.kitchen.03": {
     "text": "I open the fridge.",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:36.505Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-08T21:36:15.358Z"
   },
   "matrix.kitchen.04": {
     "text": "Mmm, milk!",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:37.016Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:36:16.394Z"
   },
   "matrix.kitchen.05": {
     "text": "I close the fridge.",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:07:37.533Z"
+    "at": "2026-12-08T21:36:17.376Z"
   },
   "matrix.kitchen.06": {
     "text": "The pot is on the stove.",
     "chars": 24,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:38.153Z"
+    "at": "2026-12-08T21:36:18.470Z"
   },
   "matrix.kitchen.07": {
     "text": "The frying pan is hot.",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:38.752Z"
+    "at": "2026-12-08T21:36:19.448Z"
   },
   "matrix.kitchen.08": {
     "text": "Something yummy is in the oven!",
     "chars": 31,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:39.383Z"
+    "at": "2026-12-08T21:36:20.552Z"
   },
   "matrix.kitchen.09": {
     "text": "I look out the window.",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:40.002Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:21.456Z"
   },
   "matrix.kitchen.10": {
     "text": "What a nice day!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:40.546Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:22.373Z"
   },
   "matrix.kitchen.11": {
     "text": "Now I set the table.",
     "chars": 20,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:41.097Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:23.443Z"
   },
   "matrix.kitchen.12": {
     "text": "I put the placemat on the table.",
     "chars": 32,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:07:41.706Z"
+    "at": "2026-12-08T21:36:24.537Z"
   },
   "matrix.kitchen.13": {
     "text": "I put the plate on the placemat.",
     "chars": 32,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:42.344Z"
+    "at": "2026-12-08T21:36:25.674Z"
   },
   "matrix.kitchen.14": {
     "text": "Here is my fork, my knife and my spoon.",
     "chars": 39,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:43.071Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:26.971Z"
   },
   "matrix.kitchen.15": {
     "text": "Here is my cup and my bowl.",
     "chars": 27,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:43.676Z"
+    "at": "2026-12-08T21:36:28.115Z"
   },
   "matrix.kitchen.16": {
     "text": "I sit on my chair.",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:44.255Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:36:29.174Z"
   },
   "matrix.kitchen.17": {
     "text": "Yum, yum, yum!",
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:44.818Z"
+    "at": "2026-12-08T21:36:30.122Z"
   },
   "matrix.kitchen.18": {
     "text": "All done!",
     "chars": 9,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:45.370Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:30.920Z"
   },
   "matrix.kitchen.19": {
     "text": "Time to clean up!",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:45.946Z"
+    "at": "2026-12-08T21:36:31.815Z"
   },
   "matrix.kitchen.20": {
     "text": "I clear the table.",
     "chars": 18,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:46.523Z"
+    "at": "2026-12-08T21:36:32.738Z"
   },
   "matrix.kitchen.21": {
     "text": "I scrape my plate into the trash can.",
     "chars": 37,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:47.188Z"
+    "at": "2026-12-08T21:36:33.857Z"
   },
   "matrix.kitchen.22": {
     "text": "I load the dishwasher.",
     "chars": 22,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:47.810Z"
+    "at": "2026-12-08T21:36:34.723Z"
   },
   "matrix.kitchen.23": {
     "text": "I wash the pot in the sink and dry it with the kitchen towel.",
     "chars": 61,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:48.549Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:36.162Z"
   },
   "matrix.kitchen.24": {
     "text": "The cutting board goes back in its place.",
     "chars": 41,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:07:49.179Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:37.177Z"
   },
   "matrix.kitchen.25": {
     "text": "I wipe the table.",
     "chars": 17,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:07:49.791Z"
+    "at": "2026-12-08T21:36:38.124Z"
   },
   "matrix.kitchen.26": {
     "text": "I push in my chair.",
     "chars": 19,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:50.519Z"
+    "at": "2026-12-08T21:36:38.968Z"
   },
   "matrix.kitchen.27": {
     "text": "Then I take out the trash.",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:51.121Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:39.916Z"
   },
   "matrix.kitchen.28": {
     "text": "Look! My kitchen is clean.",
     "chars": 26,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:51.770Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:40.906Z"
   },
   "matrix.kitchen.29": {
     "text": "I always clean up after myself.",
     "chars": 31,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:52.409Z"
+    "at": "2026-12-08T21:36:41.906Z"
   },
   "matrix.kitchen.full": {
     "text": "This is my kitchen! I love my kitchen. I open the fridge. Mmm, milk! I close the fridge. The pot is on the stove. The frying pan is hot. Something yummy is in the oven! I look out the window. What a nice day! Now I set the table. I put the placemat on the table. I put the plate on the placemat. Here is my fork, my knife and my spoon. Here is my cup and my bowl. I sit on my chair. Yum, yum, yum! All done! Time to clean up! I clear the table. I scrape my plate into the trash can. I load the dishwasher. I wash the pot in the sink and dry it with the kitchen towel. The cutting board goes back in its place. I wipe the table. I push in my chair. Then I take out the trash. Look! My kitchen is clean. I always clean up after myself.",
     "chars": 733,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:07:56.574Z"
+    "at": "2026-12-08T21:36:54.576Z"
   },
   "mo.try_again": {
     "text": "Try again.",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:57.145Z"
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-08T21:36:55.333Z"
   },
   "mo.this_is_not": {
     "text": "This is not",
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:07:57.720Z"
+    "at": "2026-12-08T21:36:56.123Z"
   },
   "mo.this_is": {
     "text": "This is",
     "chars": 7,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:07:58.254Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.3,
+    "at": "2026-12-08T21:36:57.077Z"
   },
   "mo.whats_next": {
     "text": "What's next?",
     "chars": 12,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
-    "lufs": -16,
-    "at": "2026-12-08T21:07:58.834Z"
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-08T21:36:57.808Z"
   },
   "mo.now_you_tell_mo": {
     "text": "Now you tell Mo!",
     "chars": 16,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
-    "modelId": "eleven_multilingual_v2",
+    "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:07:59.401Z"
+    "at": "2026-12-08T21:36:58.665Z"
   }
 }
