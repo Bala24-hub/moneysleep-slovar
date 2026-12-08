@@ -1,0 +1,67 @@
+{
+  "text": "Oven. Kitchen towel. Table. Spoon. Cutting board. Bowl.",
+  "modelId": "eleven_v4",
+  "cost": 27,
+  "rows": [
+    {
+      "file": "1_oven.mp3",
+      "text": "Oven.",
+      "f0": 114,
+      "speech": 0.46,
+      "edges": [
+        -70.1,
+        -61.6
+      ]
+    },
+    {
+      "file": "2_kitchen_towel.mp3",
+      "text": "Kitchen towel.",
+      "f0": 99,
+      "speech": 0.81,
+      "edges": [
+        -79.2,
+        -74.8
+      ]
+    },
+    {
+      "file": "3_table.mp3",
+      "text": "Table.",
+      "f0": 207,
+      "speech": 0.46,
+      "edges": [
+        -71.3,
+        -61.8
+      ]
+    },
+    {
+      "file": "4_spoon.mp3",
+      "text": "Spoon.",
+      "f0": 125,
+      "speech": 0.67,
+      "edges": [
+        -76.6,
+        -78.1
+      ]
+    },
+    {
+      "file": "5_cutting_board.mp3",
+      "text": "Cutting board.",
+      "f0": 101,
+      "speech": 0.76,
+      "edges": [
+        -78.3,
+        -68.6
+      ]
+    },
+    {
+      "file": "6_bowl.mp3",
+      "text": "Bowl.",
+      "f0": 113,
+      "speech": 0.56,
+      "edges": [
+        -77.3,
+        -71
+      ]
+    }
+  ]
+}

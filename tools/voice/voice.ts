@@ -22,7 +22,7 @@ import { voiceLines } from '../../src/meta/myhome.ts';
 import type { Line, Pack } from '../../src/content/types.ts';
 import { ROOT, loadCatalog, loadPack } from '../../scripts/packs-lib.ts';
 import { writeMouthTrack } from '../../scripts/mouth-tracks.ts';
-import { concatWithGaps, loudness, pitch, shape, type Pitch } from './audio.ts';
+import { concatWithGaps, cut, decode, loudness, pitch, shape, type Pitch } from './audio.ts';
 
 interface Config {
   voiceId: string;
@@ -88,6 +88,8 @@ const SAMPLE = raw('--sample');
 const RETAKE = flag('--retake');
 const BELOW = num('--below', 150);
 const TAKES = num('--takes', 3);
+const BATCH_TEST = raw('--batch-test');
+const BATCH_FIX = flag('--batch-fix');
 const MODEL = raw('--model') ?? CFG.modelId;
 /** Только обработать уже лежащие файлы (обрезка + громкость), без ElevenLabs и без кредитов. */
 const RESHAPE = list('--reshape');
@@ -159,26 +161,24 @@ function netCause(e: unknown): string {
   return parts.join(' → ');
 }
 
-async function tts(text: string, model = CFG.modelId): Promise<{ audio: Buffer; cost: number | null }> {
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}?output_format=${CFG.outputFormat}`;
+/** POST к text-to-speech: повторы на 429/5xx, понятные ошибки сети и ключа. */
+async function request(path: string, text: string, accept: string, model = CFG.modelId): Promise<Response> {
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}${path}?output_format=${CFG.outputFormat}`;
   for (let attempt = 1; ; attempt++) {
     let res: Response;
     try {
       res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+        headers: { 'Content-Type': 'application/json', Accept: accept },
         body: JSON.stringify({ text, model_id: model }),
       });
     } catch (e) {
       throw new Stop(`нет связи с api.elevenlabs.io (${netCause(e)}).\n${CLOSED}`);
     }
-    if (res.ok) {
-      const cost = Number(res.headers.get('character-cost') ?? res.headers.get('x-character-count') ?? NaN);
-      return { audio: Buffer.from(await res.arrayBuffer()), cost: Number.isFinite(cost) ? cost : null };
-    }
+    if (res.ok) return res;
     const body = (await res.text()).slice(0, 300);
     if (res.status === 401 || res.status === 403)
-      throw new Stop(`ElevenLabs ответил ${res.status}: ${body}\nКлюч не подставлен или не подходит: нужен «Сетевой секрет» среды для api.elevenlabs.io (путь /v1/text-to-speech/, заголовок xi-api-key).`);
+      throw new Stop(`ElevenLabs ответил ${res.status}: ${body}\nКлюч не подставлен или не подходит: нужен «Сетевой секрет» среды для api.elevenlabs.io (заголовок xi-api-key).`);
     if ((res.status === 429 || res.status >= 500) && attempt < 4) {
       const wait = 2000 * 2 ** (attempt - 1);
       console.log(`  … ${res.status}, повтор через ${wait / 1000} с`);
@@ -187,6 +187,29 @@ async function tts(text: string, model = CFG.modelId): Promise<{ audio: Buffer; 
     }
     throw new Stop(`ElevenLabs ответил ${res.status}: ${body}`);
   }
+}
+
+const costOf = (res: Response) => {
+  const c = Number(res.headers.get('character-cost') ?? res.headers.get('x-character-count') ?? NaN);
+  return Number.isFinite(c) ? c : null;
+};
+
+async function tts(text: string, model = CFG.modelId): Promise<{ audio: Buffer; cost: number | null }> {
+  const res = await request('', text, 'audio/mpeg', model);
+  return { audio: Buffer.from(await res.arrayBuffer()), cost: costOf(res) };
+}
+
+interface Alignment {
+  characters: string[];
+  character_start_times_seconds: number[];
+  character_end_times_seconds: number[];
+}
+
+/** /with-timestamps: звук и время каждого символа исходного текста. */
+async function ttsTimed(text: string): Promise<{ audio: Buffer; align: Alignment; cost: number | null }> {
+  const res = await request('/with-timestamps', text, 'application/json');
+  const j = (await res.json()) as { audio_base64: string; alignment: Alignment };
+  return { audio: Buffer.from(j.audio_base64, 'base64'), align: j.alignment, cost: costOf(res) };
 }
 
 /**
@@ -443,11 +466,206 @@ async function retake() {
   }
 }
 
+// ---------------------------------------------------------------- пачки
+/**
+ * Несколько строк в ОДНОЙ генерации (так сделан эталон): v4 читает одиночные короткие строки низко, а в ряду — живее.
+ * Текст пачки — строки через пробел, каждая со своим знаком конца; режется по времени символов (/with-timestamps):
+ * разрез — в самом тихом месте паузы между строками, дальше обычная обработка (обрезка тишины, громкость).
+ */
+type Kind = 'word' | 'form' | 'sentence';
+const ROOMS = new Set(loadCatalog().rooms);
+const kindOf = (lang: string, id: string): Kind =>
+  lang === MYHOME ? 'sentence' : id.startsWith('form.') ? 'form' : ROOMS.has(id.split('.')[0]) && id.split('.').length === 2 ? 'word' : 'sentence';
+/** Как строка звучит в пачке: слова и формы — с большой буквы и точкой, обрывок фразы («This is») — с многоточием. */
+function spoken(kind: Kind, text: string): string {
+  if (/[.!?…]$/.test(text)) return text;
+  return kind === 'sentence' ? `${text}…` : `${text[0].toUpperCase()}${text.slice(1)}.`;
+}
+
+async function cutBatch(parts: string[], tmp: string, tag: string): Promise<{ files: string[]; cost: number | null; chars: number }> {
+  const text = parts.join(' ');
+  const { audio, align, cost } = await ttsTimed(text);
+  if (align.characters.join('') !== text) throw new Stop(`выравнивание не совпало с текстом пачки: ${text}`);
+  const rawFile = join(tmp, `${tag}.mp3`);
+  writeFileSync(rawFile, audio);
+  const x = await decode(rawFile, 16000);
+  const dur = x.length / 16000;
+  const fr = 160;
+  const energy = (t: number) => {
+    const i = Math.max(0, Math.round(t * 100)) * fr;
+    let e = 0;
+    for (let k = i; k < Math.min(x.length, i + fr); k++) e += x[k] * x[k];
+    return e;
+  };
+  const spans: [number, number][] = [];
+  let o = 0;
+  for (const p of parts) {
+    spans.push([align.character_start_times_seconds[o], align.character_end_times_seconds[o + p.length - 1]]);
+    o += p.length + 1;
+  }
+  const bounds = [0];
+  for (let i = 1; i < parts.length; i++) {
+    const a = spans[i - 1][1] - 0.03;
+    const b = spans[i][0] + 0.03;
+    let best = (a + b) / 2;
+    for (let t = a; t <= b; t += 0.01) if (energy(t) < energy(best)) best = t;
+    bounds.push(best);
+  }
+  bounds.push(dur);
+  const files: string[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    const seg = join(tmp, `${tag}_${i + 1}.wav`);
+    await cut(rawFile, bounds[i], bounds[i + 1], seg);
+    const out = join(tmp, `${tag}_${i + 1}.mp3`);
+    await shape(seg, out, CFG);
+    files.push(out);
+  }
+  return { files, cost, chars: chars(text) };
+}
+
+const edgesOk = (p: Pitch) => p.edges[0] < -35 && p.edges[1] < -35;
+
+/** --batch-test <папка> --texts "Oven.|Kitchen towel.|…": одна генерация, нарезка и замер в тестовую папку. */
+async function batchTest(dir: string) {
+  const out = join(ROOT, dir);
+  if (!out.startsWith(join(ROOT, 'docs/audio-preview') + '/')) throw new Error('--batch-test пишет только в docs/audio-preview/<папка>');
+  const parts = (raw('--texts') ?? '').split('|').map((t) => t.trim()).filter(Boolean);
+  const text = parts.join(' ');
+  console.log(`Пачка: «${text}» — ${chars(text)} знаков, модель ${CFG.modelId}. Лимит --max-chars ${MAX}.`);
+  if (!YES) return console.log('Сухой прогон: ничего не отправлено. Для генерации добавьте --yes.');
+  if (chars(text) > MAX) return console.log(`Стоп: больше лимита ${MAX}.`);
+  mkdirSync(out, { recursive: true });
+  const tmp = mkdtempSync(join(tmpdir(), 'ms-batch-'));
+  try {
+    const { files, cost } = await cutBatch(parts, tmp, 'test');
+    const names = parts.map((p, i) => `${i + 1}_${p.toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '')}.mp3`);
+    files.forEach((f, i) => copyFileSync(f, join(out, names[i])));
+    copyFileSync(join(tmp, 'test.mp3'), join(out, '0_pachka_celikom.mp3'));
+    const m = await pitch(names.map((n) => join(out, n)));
+    const rows = parts.map((p, i) => ({ file: names[i], text: p, f0: Math.round(m[i].f0), speech: m[i].speech, edges: m[i].edges }));
+    for (const r of rows) console.log(`  ${r.file.padEnd(24)} ${String(r.f0).padStart(4)} Гц  речь ${r.speech.toFixed(2)} с  края ${r.edges.join(' / ')} дБ${edgesOk(m[rows.indexOf(r)]) ? '' : '  ОБРЕЗАНО?'}`);
+    const above = rows.filter((r) => r.f0 > 160).length;
+    console.log(`Выше 160 Гц: ${above} из ${rows.length}. По ответу API списано ${cost ?? '?'}.`);
+    writeFileSync(join(out, 'test.json'), JSON.stringify({ text, modelId: CFG.modelId, cost, rows }, null, 2) + '\n');
+    await concatWithGaps(names.map((n) => join(out, n)), join(out, 'all.mp3'), CFG.previewGapSec);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+/** Детерминированное перемешивание (mulberry32). */
+function shuffled<T>(a: T[], seed: number): T[] {
+  const r = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+/**
+ * --batch-fix: все строки ниже --below Гц (замер Praat), кроме очень длинных (>200 знаков), переозвучиваются пачками:
+ * слова по 6, формы по 6, предложения по 3–4; в пачку строки раскладываются по кругу от самой низкой, порядок перемешан.
+ * Файл заменяется, только если края не обрезаны, длина речи в 0,6–1,6 от прежней и новая высота выше старой.
+ */
+async function batchFix() {
+  type Row = Item & { abs: string; before: Pitch; kind: Kind };
+  const all: Item[] = [];
+  for (const lang of LANGS) {
+    const log = readLog(lang);
+    for (const x of source(lang)) {
+      const e = log[x.id];
+      if (!e || e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text || !existsSync(join(ROOT, x.file))) continue;
+      all.push({ lang, id: x.id, text: x.text, file: x.file, chars: chars(x.text) });
+    }
+  }
+  const measured = await pitch(all.map((x) => join(ROOT, x.file)));
+  const lowAll: Row[] = all
+    .map((x, i) => ({ ...x, abs: join(ROOT, x.file), before: measured[i], kind: kindOf(x.lang, x.id) }))
+    .filter((x) => !(x.before.f0 >= BELOW) && (!ONLY || ONLY.includes(x.id)));
+  const tooLong = lowAll.filter((x) => x.chars > 200);
+  const low = lowAll.filter((x) => x.chars <= 200);
+  const batches: Row[][] = [];
+  for (const [kind, size] of [['word', 6], ['form', 6], ['sentence', 4]] as const) {
+    const g = low.filter((x) => x.kind === kind).sort((a, b) => (a.before.f0 || 0) - (b.before.f0 || 0));
+    const nb = Math.ceil(g.length / size);
+    for (let b = 0; b < nb; b++) batches.push(shuffled(g.filter((_, i) => i % nb === b), batches.length + 1));
+  }
+  const textOf = (b: Row[]) => b.map((x) => spoken(x.kind, x.text)).join(' ');
+  const totalChars = batches.reduce((n, b) => n + chars(textOf(b)), 0);
+  console.log(`Высота (Praat): ${all.length} строк. Ниже ${BELOW} Гц: ${lowAll.length}; в пачки: ${low.length}${tooLong.length ? `, слишком длинные (не пачкой): ${tooLong.map((x) => x.id).join(', ')}` : ''}.`);
+  console.log(`Пачек ${batches.length}, ${totalChars} знаков (≈ ${Math.ceil(totalChars / 2)} кредитов). Лимит --max-credits ${MAX_CREDITS}.`);
+  for (const b of batches) console.log(`  [${b.map((x) => x.before.f0.toFixed(0)).join(' ')}] ${textOf(b)}`);
+  if (!YES) return console.log('Сухой прогон: ничего не отправлено. Для генерации добавьте --yes.');
+
+  const tmp = mkdtempSync(join(tmpdir(), 'ms-batchfix-'));
+  const report: Record<string, unknown>[] = [];
+  const pairs: string[] = [];
+  const touched = new Set<string>();
+  const skipped: string[] = [];
+  let apiCost = 0;
+  let sent = 0;
+  try {
+    for (const [bi, b] of batches.entries()) {
+      const text = textOf(b);
+      const rate = sent ? apiCost / sent : 0.5;
+      if (apiCost + Math.ceil(chars(text) * rate * 1.1) > MAX_CREDITS) {
+        skipped.push(...b.map((x) => x.id));
+        continue;
+      }
+      const { files, cost, chars: n } = await cutBatch(b.map((x) => spoken(x.kind, x.text)), tmp, `b${bi + 1}`);
+      apiCost += cost ?? n;
+      sent += n;
+      const m = await pitch(files);
+      for (const [i, x] of b.entries()) {
+        const p = m[i];
+        const lenOk = p.speech >= 0.6 * x.before.speech && p.speech <= 1.6 * x.before.speech;
+        const why = !edgesOk(p) ? `край обрезан (${p.edges.join(' / ')} дБ)` : !lenOk ? `длина ${p.speech.toFixed(2)} с при прежней ${x.before.speech.toFixed(2)} с` : !(p.f0 > x.before.f0) ? 'не выше прежней' : '';
+        if (!why) {
+          const old = join(tmp, `${x.lang}__${x.id}__old.mp3`);
+          copyFileSync(x.abs, old);
+          copyFileSync(files[i], x.abs);
+          writeMouthTrack(x.abs);
+          const log = readLog(x.lang);
+          log[x.id] = { ...log[x.id], lufs: await loudness(x.abs), at: new Date().toISOString(), f0: Math.round(p.f0), take: 'batch' };
+          writeLog(x.lang, log);
+          touched.add(x.lang);
+          pairs.push(old, x.abs);
+        }
+        report.push({ lang: x.lang, id: x.id, text: x.text, before: Math.round(x.before.f0), after: Math.round(p.f0), replaced: !why, why: why || undefined });
+        console.log(`  ${why ? '·' : '✓'} ${x.id}: ${x.before.f0.toFixed(0)} → ${Number.isFinite(p.f0) ? p.f0.toFixed(0) : '—'} Гц${why ? ` — оставлен прежний: ${why}` : ''}`);
+      }
+      console.log(`пачка ${bi + 1}/${batches.length}: по API ${cost ?? '?'}, всего ${apiCost}`);
+    }
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    console.log(`\nОстановлено: ${e.message}`);
+    process.exitCode = 1;
+  } finally {
+    if (pairs.length) await concatWithGaps(pairs, join(ROOT, 'docs/audio-preview/batch-do-posle.mp3'), CFG.previewGapSec);
+    rmSync(tmp, { recursive: true, force: true });
+    const after = await pitch(all.map((x) => join(ROOT, x.file)));
+    const left = all.filter((_, i) => !(after[i].f0 >= BELOW)).map((x, i) => x.id);
+    writeFileSync(join(import.meta.dirname, 'log', 'batch.json'), JSON.stringify({ at: new Date().toISOString(), below: BELOW, wasBelow: lowAll.length, leftBelow: left.length, apiCost, report, skipped, tooLong: tooLong.map((x) => x.id), left }, null, 2) + '\n');
+    console.log(`\nБыло ниже ${BELOW} Гц: ${lowAll.length}; заменено ${pairs.length / 2}; осталось ниже: ${left.length}. Пропущено из-за лимита: ${skipped.length}. Знаков отправлено ${sent}, по ответу API списано ${apiCost}.`);
+    if (pairs.length) console.log('Прослушка до/после: docs/audio-preview/batch-do-posle.mp3');
+    for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
+  }
+}
+
 // ---------------------------------------------------------------- main
 async function main() {
   if (PING) return ping();
   if (SAMPLE) return sample(SAMPLE);
   if (RETAKE) return retake();
+  if (BATCH_TEST) return batchTest(BATCH_TEST);
+  if (BATCH_FIX) return batchFix();
   if (RESHAPE) return reshapeExisting(RESHAPE);
   console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}`);
   const all: Item[] = [];

@@ -78,6 +78,8 @@ export interface Pitch {
   f0: number;
   /** От первого до последнего громкого кадра (−35 дБ от пика), с. */
   speech: number;
+  /** Громкость первых и последних 20 мс относительно пика, дБ: громкий край — слово обрезано. */
+  edges: [number, number];
 }
 
 /**
@@ -92,4 +94,19 @@ export async function pitch(files: string[]): Promise<Pitch[]> {
   } catch (e) {
     throw new Error(`замер высоты не запустился (${py} tools/voice/pitch.py): ${(e as Error).message.split('\n')[0]}\nНужен Python с пакетом praat-parselmouth: python3 -m venv .venv-voice && .venv-voice/bin/pip install praat-parselmouth, затем VOICE_PYTHON=.venv-voice/bin/python`);
   }
+}
+
+/** Звук моно с частотой sr, float. */
+export async function decode(file: string, sr = 16000): Promise<Float32Array> {
+  const { stdout } = await run('ffmpeg', ['-v', 'error', '-nostdin', '-i', file, '-ac', '1', '-ar', String(sr), '-f', 'f32le', '-'], {
+    encoding: 'buffer',
+    maxBuffer: 256 << 20,
+  });
+  const b = stdout as unknown as Buffer;
+  return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength));
+}
+
+/** Кусок [from, to) секунд в wav 44,1 кГц моно (без пережатия mp3 до обработки). */
+export async function cut(src: string, from: number, to: number, out: string): Promise<void> {
+  await ffmpeg(['-i', src, '-ss', from.toFixed(3), '-to', to.toFixed(3), '-ar', '44100', '-ac', '1', out]);
 }
