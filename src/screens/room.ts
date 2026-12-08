@@ -10,7 +10,7 @@ import {
 import { h, onTap, playClass, s, sleep } from '../ui/dom.ts';
 import { coinTo, face, flyClone, stars } from '../ui/fx.ts';
 import { COIN, FACE_HAPPY, ICON } from '../ui/icons.ts';
-import { Mo } from '../ui/mo.ts';
+import { MoPose } from '../ui/mo-pose.ts';
 import { SceneView } from '../ui/scene.ts';
 import { HomeScreen } from './home.ts';
 
@@ -36,7 +36,7 @@ export class RoomScreen implements Screen {
   private coinsEl: HTMLDivElement;
   private coinsNum: HTMLElement;
   private stageBtns = {} as Record<StageId, HTMLButtonElement>;
-  private mo: Mo;
+  private mo: MoPose;
   private views = new Map<string, SceneView>();
   /** Открытые сцены: комната внизу, крупные планы слоями поверх (любая глубина). */
   private stack: { view: SceneView; layer: HTMLElement | null; panel: HTMLElement | null; from: FRect; to: FRect }[] = [];
@@ -58,7 +58,7 @@ export class RoomScreen implements Screen {
   /** onHome — куда ведёт домик (из «Play» на экране желания — обратно на него). */
   constructor(private app: App, private room: RoomDef, stage?: StageId, private onHome?: () => void) {
     this.states = app.progress.stages(room);
-    this.mo = new Mo(app.audio, 'mo-room');
+    this.mo = new MoPose('mo-room');
 
     const home = h('button', { class: 'round home-btn', 'aria-label': 'home', html: ICON.home });
     onTap(home, () => this.goHome());
@@ -184,7 +184,7 @@ export class RoomScreen implements Screen {
     this.refreshStages();
     this.closeOverlay();
     this.hideBubble();
-    this.mo.setMood('idle');
+    this.mo.set('think');
     this.easy = 0;
     this.roundN = 0;
     this.recent = [];
@@ -453,27 +453,27 @@ export class RoomScreen implements Screen {
       const r = v.screenRect(id);
       stars({ x: r.left + r.width / 2, y: r.top + r.height / 2 }, 12, Math.max(110, r.width * 0.8), this.cardW * 0.035);
       void face('happy', this.faceAt(), this.cardW * 0.15, 1300);
-      this.mo.setMood('happy');
+      this.mo.set('thanks');
       this.hideBubble();
       await this.app.audio.play([this.app.speech.word(id)]);
       await sleep(600);
       if (g !== this.gen) return;
       v.clearFx();
-      this.mo.setMood('idle');
+      this.mo.set('think');
       this.refreshStages(prev);
       void this.nextQuestion();
     } else {
       await this.app.progress.answer(this.room, target, false);
       this.easy = EASY_AFTER_MISTAKE;
-      void face('sad', this.faceAt(), this.cardW * 0.15, 1300);
-      this.mo.setMood('sad');
+      this.mo.set('oops');
       const wr = this.app.speech.wrong(target, id);
       this.showBubble(wr.text);
+      void face('sad', this.faceAt(), this.cardW * 0.15, 1300);
       await this.app.audio.play(wr.segs, (i) => {
         if (i === wr.tappedAt) void v.highlight(id, 1300);
       });
       if (g !== this.gen) return;
-      this.mo.setMood('idle');
+      this.mo.set('think');
       // «из двух»: нужный предмет и тот, что нажали
       const two = shuffle([target, id]);
       v.spotlight(two);
@@ -483,9 +483,12 @@ export class RoomScreen implements Screen {
     }
   }
 
+  /** Мордашка — по центру карточки, ниже пузыря (на телефоне пузырь бывает в две строки). */
   private faceAt() {
     const r = this.card.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height * 0.3 };
+    let y = r.height * 0.3;
+    if (!this.bubble.classList.contains('hidden')) y = Math.max(y, this.bubble.offsetTop + this.bubble.offsetHeight + this.cardW * 0.075 + 6);
+    return { x: r.left + r.width / 2, y: r.top + y };
   }
 
   // ------------------------------------------------------------------ 3. Фразы
@@ -530,7 +533,7 @@ export class RoomScreen implements Screen {
       sp.style.opacity = '0';
       const to = this.mo.handsPoint();
       const flyer = await flyClone(sp, rect, to, { href: sp.getAttribute('href')!, endScale: Math.min(0.5, (this.mo.el.offsetWidth * 0.42) / Math.max(rect.width, rect.height)) });
-      this.mo.setMood('happy');
+      this.mo.set('thanks');
       stars(to, 8, 80, this.cardW * 0.03);
       await this.app.progress.phraseDone(this.room, id);
       this.roundN++;
@@ -540,19 +543,19 @@ export class RoomScreen implements Screen {
       await sleep(260);
       flyer.remove();
       if (g !== this.gen) return;
-      this.mo.setMood('idle');
+      this.mo.set('think');
       void this.nextPhrase();
     } else {
-      void face('sad', this.faceAt(), this.cardW * 0.15, 1300);
-      this.mo.setMood('sad');
+      this.mo.set('oops');
       void v.wiggle(id);
       const wr = this.app.speech.wrong(target, id);
       this.showBubble(wr.text);
+      void face('sad', this.faceAt(), this.cardW * 0.15, 1300);
       await this.app.audio.play(wr.segs, (i) => {
         if (i === wr.tappedAt) void v.highlight(id, 1300);
       });
       if (g !== this.gen) return;
-      this.mo.setMood('idle');
+      this.mo.set('think');
       this.busy = false;
       await this.ask(g);
     }
@@ -564,7 +567,7 @@ export class RoomScreen implements Screen {
   private async roundDone() {
     const g = this.gen;
     this.hideBubble();
-    this.mo.setMood('happy');
+    this.mo.set('coin');
     const next: StageId | null = this.stage === 'check' && this.states.phrases.unlocked ? 'phrases' : null;
     const replay = h('button', { class: 'round-big', 'aria-label': 'again', html: ICON.replay });
     const homeB = h('button', { class: 'round-big ghost', 'aria-label': 'home', html: ICON.home });

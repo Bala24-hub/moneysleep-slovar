@@ -214,8 +214,25 @@ svg {
   flex: none;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  column-gap: 6px;
   align-items: center;
   padding: 0 max(16px, 2vw);
+}
+/* узкий телефон в портрете: этапы теснее, чтобы третий кружок не наезжал на монеты */
+@media (max-width: 500px) {
+  .topbar {
+    padding: 0 12px;
+  }
+  .stages {
+    gap: calc(var(--top) * 0.07);
+  }
+  .stage-dots {
+    width: calc(var(--top) * 0.26);
+  }
+  .topbar .coins {
+    padding: 5px 12px 5px 5px;
+    gap: 6px;
+  }
 }
 .round {
   width: calc(var(--top) * 0.68);
@@ -258,6 +275,8 @@ svg {
   display: flex;
   align-items: center;
   gap: calc(var(--top) * 0.12);
+  /* кольцо, номер и увеличенный активный кружок выступают за кнопку — это место учитываем в сетке */
+  padding: 0 calc(var(--top) * 0.17);
 }
 .stage-dots {
   width: calc(var(--top) * 0.42);
@@ -520,8 +539,11 @@ svg {
   position: absolute;
   z-index: 4;
   top: 2cqw;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: max-content;
+  max-width: calc(100% - 4cqw);
   display: flex;
   align-items: center;
   gap: 1.4cqw;
@@ -530,10 +552,27 @@ svg {
   font-weight: 800;
   font-size: max(17px, 3.3cqw);
   line-height: 1.1;
-  white-space: nowrap;
+  text-align: left;
   padding: 0.9cqw 2.6cqw 0.9cqw 0.9cqw;
-  border-radius: 99px;
+  /* одна строка — «таблетка», две строки — скруглённый прямоугольник */
+  border-radius: calc(max(34px, 5.6cqw) / 2 + 0.9cqw);
   box-shadow: 0 0.8cqw 2.4cqw #0b1a3366;
+}
+.bubble-text {
+  min-width: 0;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* узкий телефон: кегль чуть меньше, отступы не меньше 8px */
+@container (max-width: 520px) {
+  .bubble {
+    font-size: 16px;
+    padding: 6px 12px 6px 6px;
+    gap: 8px;
+  }
+  .bubble.icon-only {
+    padding: 6px;
+  }
 }
 .bubble.icon-only {
   padding: 0.9cqw;
@@ -632,6 +671,23 @@ svg {
 }
 .mo.sad svg {
   transform: rotate(-5deg) translateY(3%);
+}
+/* Мо в занятиях — позы-картинки (листы Sogl-3/Sogl-4): рамка та же, картинка чуть выходит за неё */
+.mo-pose .mo-im {
+  position: absolute;
+  left: -10%;
+  top: -18%;
+  width: 120%;
+  height: 112%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  visibility: hidden;
+}
+.mo-pose .mo-im.on {
+  visibility: visible;
 }
 
 /* ---------------------------------------------------------------- эффекты поверх всего */
