@@ -11,6 +11,7 @@ import { h, onTap, playClass, s, sleep } from '../ui/dom.ts';
 import { coinTo, face, flyClone, stars } from '../ui/fx.ts';
 import { COIN, FACE_HAPPY, ICON } from '../ui/icons.ts';
 import { MoPose } from '../ui/mo-pose.ts';
+import { loadTrack } from '../ui/mo-talk.ts';
 import { SceneView } from '../ui/scene.ts';
 import { HomeScreen } from './home.ts';
 
@@ -58,7 +59,7 @@ export class RoomScreen implements Screen {
   /** onHome — куда ведёт домик (из «Play» на экране желания — обратно на него). */
   constructor(private app: App, private room: RoomDef, stage?: StageId, private onHome?: () => void) {
     this.states = app.progress.stages(room);
-    this.mo = new MoPose('mo-room');
+    this.mo = new MoPose(app.audio, 'mo-room');
 
     const home = h('button', { class: 'round home-btn', 'aria-label': 'home', html: ICON.home });
     onTap(home, () => this.goHome());
@@ -92,6 +93,7 @@ export class RoomScreen implements Screen {
     if (import.meta.env.DEV) (this.el as unknown as { __screen: RoomScreen }).__screen = this;
 
     app.audio.preload(app.speech.urlsFor(room));
+    for (const u of app.speech.urlsFor(room)) if (u) void loadTrack(u);
     this.refreshStages();
     queueMicrotask(() => this.goStage(stage ?? firstOpenStage(this.states)));
   }

@@ -14,8 +14,21 @@ export interface MouthDef {
   y: number;
   w: number;
   h: number;
-  /** Кадры накладки слева направо; в дорожке рта кадр i — это цифра i + 1, 0 — рот закрыт (накладки нет). */
+  /** Кадры накладки слева направо, по именам (small, medium, o, a). Закрытый рот — сама картинка позы. */
   frames: string[];
+}
+
+/** Рот в дорожке: цифра → имя кадра. */
+export const MOUTH_NAMES = ['closed', 'small', 'medium', 'o', 'a'] as const;
+/** Если у позы нет такого рта: широкий → medium (у think и thanks «a» нет намеренно — наезжает на руки). */
+const FALLBACK: Record<string, string> = { a: 'medium', o: 'medium', medium: 'small' };
+
+/** Номер кадра накладки для рта shape у позы с кадрами frames; -1 — рот закрыт. */
+export function mouthFrame(frames: readonly string[], shape: number): number {
+  let name: string | undefined = MOUTH_NAMES[shape];
+  if (!name || name === 'closed') return -1;
+  while (name && !frames.includes(name)) name = FALLBACK[name];
+  return name ? frames.indexOf(name) : -1;
 }
 
 export interface PoseDef {
@@ -62,6 +75,8 @@ export class MoFigure {
   private layers = new Map<PoseId, { box: HTMLDivElement; mouth: HTMLDivElement | null }>();
   private cur: PoseId;
   private shape = 0;
+  /** Для какой позы рот уже выставлен (чтобы не трогать стили каждый кадр). */
+  private applied: PoseId | null = null;
 
   /** Все нужные позы создаются сразу (картинки грузятся заранее, смена позы без мигания). */
   constructor(poses: readonly PoseId[], cls = '') {
@@ -106,14 +121,16 @@ export class MoFigure {
     this.setMouth(this.shape);
   }
 
-  /** Рот: 0 — закрыт (как нарисован на позе), 1… — кадр накладки. У позы без рта ничего не делает. */
+  /** Рот по дорожке: 0 — закрыт (как нарисован на позе), 1–4 — small, medium, o, a. У позы без рта ничего не делает. */
   setMouth(shape: number) {
+    if (shape === this.shape && this.applied === this.cur) return;
     this.shape = shape;
+    this.applied = this.cur;
     const l = this.layers.get(this.cur)!;
     const m = POSE[this.cur].mouth;
     if (!l.mouth || !m) return;
-    const i = Math.min(shape, m.frames.length);
-    l.mouth.style.visibility = i > 0 ? 'visible' : 'hidden';
-    if (i > 0) l.mouth.style.backgroundPositionX = m.frames.length > 1 ? `${((i - 1) / (m.frames.length - 1)) * 100}%` : '0';
+    const i = mouthFrame(m.frames, shape);
+    l.mouth.style.visibility = i >= 0 ? 'visible' : 'hidden';
+    if (i >= 0) l.mouth.style.backgroundPositionX = m.frames.length > 1 ? `${(i / (m.frames.length - 1)) * 100}%` : '0';
   }
 }

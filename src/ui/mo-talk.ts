@@ -20,15 +20,34 @@ export interface MouthTrack {
 export const trackUrl = (audioUrl: string) => audioUrl.replace(/\.(mp3|m4a)(\?.*)?$/, '.mouth.json');
 
 const tracks = new Map<string, Promise<MouthTrack | null>>();
+const ready = new Map<string, MouthTrack | null>();
 export function loadTrack(audioUrl: string): Promise<MouthTrack | null> {
   let p = tracks.get(audioUrl);
   if (!p) {
     p = fetch(trackUrl(audioUrl))
       .then((r) => (r.ok ? (r.json() as Promise<MouthTrack>) : null))
-      .catch(() => null);
+      .catch(() => null)
+      .then((t) => {
+        ready.set(audioUrl, t);
+        return t;
+      });
     tracks.set(audioUrl, p);
   }
   return p;
+}
+
+/** Дорожка, если уже загружена; если нет — начинает загрузку и пока отвечает undefined. */
+export function trackNow(audioUrl: string): MouthTrack | null | undefined {
+  if (!tracks.has(audioUrl)) void loadTrack(audioUrl);
+  return ready.get(audioUrl);
+}
+
+/** Рот сейчас по тому, что звучит: 0, если звук без дорожки (эффект) или тишина. */
+export function mouthNow(audio: AudioEngine): number {
+  const c = audio.clock();
+  if (!c) return 0;
+  const t = trackNow(c.url);
+  return t ? mouthAt(t, c.t) : 0;
 }
 
 /** Рот в момент t (с от начала звука). */

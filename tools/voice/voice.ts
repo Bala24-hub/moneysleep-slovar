@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { formId } from '../../src/content/keys.ts';
 import type { Line, Pack } from '../../src/content/types.ts';
 import { ROOT, loadCatalog, loadPack } from '../../scripts/packs-lib.ts';
+import { writeMouthTrack } from '../../scripts/mouth-tracks.ts';
 import { concatWithGaps, loudness, shape } from './audio.ts';
 
 interface Config {
@@ -180,6 +181,7 @@ async function reshapeExisting(ids: string[]) {
         const part = file + '.part.mp3';
         const after = await shape(src, part, CFG);
         renameSync(part, file);
+        writeMouthTrack(file);
         n++;
         console.log(`  ✓ ${lang} ${id}: ${before.toFixed(1)} → ${after.toFixed(1)} LUFS`);
       } finally {
@@ -235,6 +237,7 @@ async function main() {
       mkdirSync(dirname(final), { recursive: true });
       const lufs = await shape(raw, part, CFG);
       renameSync(part, final);
+      writeMouthTrack(final); // дорожка рта рядом с mp3
       const log = readLog(x.lang);
       log[x.id] = { text: x.text, chars: x.chars, voiceId: CFG.voiceId, modelId: CFG.modelId, lufs, at: new Date().toISOString() };
       writeLog(x.lang, log);

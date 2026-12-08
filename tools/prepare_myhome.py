@@ -1,6 +1,6 @@
 """Глава 1 «My Home»: состояния дома по частям (запускается вручную, в приложение не входит).
 
-  python3 tools/prepare_myhome.py [--check | --zones | --bike | --mo <папка Mo-talk>]
+  python3 tools/prepare_myhome.py [--check | --zones | --bike | --mo <папка Mo-talk> | --mo-poses <папка Mo-rty-pozy-zanyatij>]
 
 Из assets/myhome/house_done.webp делает house_1, house_2, house_4 (.webp): неоплаченные части бледные,
 тем же способом, что handoff reference/prep_assets.py (бледность + контур). Порядок частей по монетам:
@@ -17,6 +17,9 @@ house_0 (всё бледное) и house_35 (= 3 монеты: бледные к
   (small, medium, o, a) в ряд: прямоугольник области рта + 2 px мягкой кромки.
   src/ui/mo-poses.json — у каждой позы размер картинки, середина ступней, рост (помпон–ступни) и,
   если есть, где на ней накладка рта. По ступням и росту стоящий Мо встаёт на место позы в покое.
+--mo-poses <папка>: рты поз занятий (think, oops, thanks, coin) по mouths.json из той же папки: кадр покоя
+  (mo_<поза>.webp, свой рот) кладётся как есть, накладки — mo_<поза>_mouth.webp (кадры talk_* по порядку из
+  mouths.json, прямоугольник рта + 2 px кромки). Записи в src/ui/mo-poses.json обновляются, остальные не трогаются.
 """
 import os
 import sys
@@ -272,6 +275,45 @@ def pose_info(a):
     return {'w': a.shape[1], 'h': a.shape[0], 'feet': [round(float(fx.mean()), 1), bot + 1], 'height': hgt}
 
 
+def mouth_sheet(base, talk, box, name):
+    """Накладки рта: из каждого кадра talk — прямоугольник box (x0, y0, x1, y1, не включая) + FEATHER px мягкой кромки.
+    Кадры совпадают с base везде, кроме рта (шум webp вне области не в счёт)."""
+    x0, y0 = max(0, box[0] - FEATHER), max(0, box[1] - FEATHER)
+    x1, y1 = min(base.shape[1], box[2] + FEATHER), min(base.shape[0], box[3] + FEATHER)
+    mw, mh = x1 - x0, y1 - y0
+    ramp = lambda n: np.minimum(1, np.minimum(np.arange(n) + 1, np.arange(n)[::-1] + 1) / (FEATHER + 1))
+    alpha = np.outer(ramp(mh), ramp(mw))
+    sheet = np.zeros((mh, mw * len(talk), 4), np.uint8)
+    for i, t in enumerate(talk):
+        assert t.shape == base.shape, 'кадр рта другого размера'
+        c = t[y0:y1, x0:x1].astype(float)
+        c[..., 3] *= alpha
+        sheet[:, i * mw:(i + 1) * mw] = np.round(c).astype(np.uint8)
+    Image.fromarray(sheet).save(os.path.join(DIR, name), 'WEBP', quality=95, method=6)
+    return {'src': f'assets/myhome/{name}', 'x': x0, 'y': y0, 'w': mw, 'h': mh}
+
+
+POSES_JSON = os.path.join(ROOT, 'src/ui/mo-poses.json')
+
+
+def save_poses(update):
+    """mo-poses.json: позы по POSES; размер, ступни и рост — заново по картинкам; рты — из update или прежние."""
+    import json
+    old = json.load(open(POSES_JSON)) if os.path.exists(POSES_JSON) else {}
+    poses = {}
+    for p in POSES:
+        a = np.asarray(Image.open(os.path.join(DIR, f'mo_{p}.webp')).convert('RGBA'))
+        poses[p] = {'src': f'assets/myhome/mo_{p}.webp', **pose_info(a)}
+        mouth = update.get(p, old.get(p, {}).get('mouth'))
+        if mouth:
+            poses[p]['mouth'] = mouth
+    with open(POSES_JSON, 'w') as f:
+        f.write('{\n' + ',\n'.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in poses.items()) + '\n}\n')
+    for p, v in poses.items():
+        m = v.get('mouth')
+        print(f'  {p}: {v["w"]}×{v["h"]}, ступни {v["feet"]}, рост {v["height"]}' + (f', рот {m["w"]}×{m["h"]} в ({m["x"]}, {m["y"]}): {", ".join(m["frames"])}' if m else ''))
+
+
 def mo_talk(src):
     frames = {n: Image.open(os.path.join(src, f'mo_{n}.webp')).convert('RGBA') for n in ('stand', *[f'talk_{m}' for m in MOUTHS])}
     assert all(f.size == (1024, 1024) for f in frames.values()), 'кадры Mo-talk должны быть 1024×1024'
@@ -282,38 +324,38 @@ def mo_talk(src):
     size = (round((box[2] - box[0]) * k), 720)
     scaled = {n: np.asarray(f.crop(box).resize(size, Image.LANCZOS)) for n, f in frames.items()}
     Image.fromarray(scaled['stand']).save(os.path.join(DIR, 'mo_stand.webp'), 'WEBP', quality=92, method=6)
-    # область рта в кадре 720 + кромка
-    x0 = int(np.floor((MOUTH[0] - box[0]) * k)) - FEATHER
-    y0 = int(np.floor((MOUTH[1] - box[1]) * k)) - FEATHER
-    x1 = int(np.ceil((MOUTH[2] - box[0]) * k)) + FEATHER
-    y1 = int(np.ceil((MOUTH[3] - box[1]) * k)) + FEATHER
-    mw, mh = x1 - x0, y1 - y0
-    ramp = lambda n: np.minimum(1, np.minimum(np.arange(n) + 1, np.arange(n)[::-1] + 1) / (FEATHER + 1))
-    alpha = np.outer(ramp(mh), ramp(mw))
-    sheet = np.zeros((mh, mw * len(MOUTHS), 4), np.uint8)
-    for i, m in enumerate(MOUTHS):
-        c = scaled[f'talk_{m}'][y0:y1, x0:x1].astype(float)
-        c[..., 3] *= alpha
-        sheet[:, i * mw:(i + 1) * mw] = np.round(c).astype(np.uint8)
-    Image.fromarray(sheet).save(os.path.join(DIR, 'mo_stand_mouth.webp'), 'WEBP', quality=95, method=6)
-    poses = {}
-    for p in POSES:
-        a = np.asarray(Image.open(os.path.join(DIR, f'mo_{p}.webp')).convert('RGBA'))
-        poses[p] = {'src': f'assets/myhome/mo_{p}.webp', **pose_info(a)}
-    poses['stand']['mouth'] = {'src': 'assets/myhome/mo_stand_mouth.webp', 'x': x0, 'y': y0, 'w': mw, 'h': mh, 'frames': list(MOUTHS)}
+    mb = (int(np.floor((MOUTH[0] - box[0]) * k)), int(np.floor((MOUTH[1] - box[1]) * k)),
+          int(np.ceil((MOUTH[2] - box[0]) * k)), int(np.ceil((MOUTH[3] - box[1]) * k)))
+    mouth = mouth_sheet(scaled['stand'], [scaled[f'talk_{m}'] for m in MOUTHS], mb, 'mo_stand_mouth.webp')
+    print(f'mo_stand.webp {size[0]}×{size[1]}')
+    save_poses({'stand': {**mouth, 'frames': list(MOUTHS)}})
+
+
+def mo_poses(src):
+    """Рты поз занятий из Mo-rty-pozy-zanyatij: mouths.json + assets/mo_<поза>[_talk_<рот>].webp."""
     import json
-    with open(os.path.join(ROOT, 'src/ui/mo-poses.json'), 'w') as f:
-        json.dump(poses, f, ensure_ascii=False, indent=1)
-        f.write('\n')
-    st = poses['stand']
-    print(f'mo_stand.webp {size[0]}×{size[1]}, рот {mw}×{mh} в точке ({x0}, {y0}), накладок {len(MOUTHS)}')
-    for p, v in poses.items():
-        print(f'  {p}: {v["w"]}×{v["h"]}, ступни {v["feet"]}, рост {v["height"]}')
+    import shutil
+    spec = json.load(open(os.path.join(src, 'mouths.json')))
+    upd = {}
+    for key, d in spec.items():
+        p = key.removeprefix('mo_')
+        base_path = os.path.join(src, 'assets', f'{key}.webp')
+        base = np.asarray(Image.open(base_path).convert('RGBA'))
+        assert [base.shape[1], base.shape[0]] == d['size'], f'{key}: размер не тот'
+        shutil.copyfile(base_path, os.path.join(DIR, f'{key}.webp'))  # кадр покоя со своим ртом — как прислан
+        talk = [m for m in d['frames'] if m != 'closed']
+        frames = [np.asarray(Image.open(os.path.join(src, 'assets', f'{key}_talk_{m}.webp')).convert('RGBA')) for m in talk]
+        x0, y0, x1, y1 = d['mouth_box_xyxy']
+        upd[p] = {**mouth_sheet(base, frames, (x0, y0, x1 + 1, y1 + 1), f'{key}_mouth.webp'), 'frames': talk}
+    save_poses(upd)
 
 
 def main():
     if '--mo' in sys.argv:
         mo_talk(sys.argv[sys.argv.index('--mo') + 1])
+        return
+    if '--mo-poses' in sys.argv:
+        mo_poses(sys.argv[sys.argv.index('--mo-poses') + 1])
         return
     if '--bike' in sys.argv:
         bike()

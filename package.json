@@ -13,7 +13,7 @@
     "scaffold-pack": "node scripts/scaffold-pack.ts",
     "screenshots": "node scripts/screenshots.mjs",
     "voice": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA tools/voice/voice.ts",
-    "mouth": "node scripts/mouth-tracks.mjs"
+    "mouth": "node scripts/mouth-tracks.ts"
   },
   "devDependencies": {
     "@types/node": "22.19.3",
