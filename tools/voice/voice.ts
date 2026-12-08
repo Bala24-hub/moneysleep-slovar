@@ -171,7 +171,7 @@ async function tts(text: string): Promise<{ audio: Buffer; cost: number | null }
 
 /**
  * Проверка связи без кредитов: тот же запрос, что при озвучке, но с пустым текстом.
- * ElevenLabs отвечает ошибкой проверки текста (400/422) — значит, домен открыт и ключ принят; 401 — ключа нет.
+ * С ключом ElevenLabs отвечает 200 и пустым mp3 (0 знаков) или ошибкой проверки текста (400/422); 401 — ключа нет.
  */
 async function ping() {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}?output_format=${CFG.outputFormat}`;
@@ -189,12 +189,12 @@ async function ping() {
     process.exitCode = 1;
     return;
   }
-  const body = (await res.text()).slice(0, 400);
-  console.log(`Ответ: ${res.status} ${res.statusText}`);
+  const audio = (res.headers.get('content-type') ?? '').startsWith('audio/');
+  const body = audio ? '' : (await res.text()).slice(0, 400);
+  const cost = res.headers.get('character-cost') ?? res.headers.get('x-character-count');
+  console.log(`Ответ: ${res.status} ${res.statusText}${audio ? `, пустой звук (${res.headers.get('content-type')})` : ''}${cost != null ? `, списано знаков: ${cost}` : ''}`);
   if (body) console.log(body);
-  const proxy = res.headers.get('x-deny-reason') ?? res.headers.get('x-proxy-error');
-  if (proxy) console.log(`Прокси: ${proxy}`);
-  if (res.status === 400 || res.status === 422) console.log('Итог: домен открыт, ключ принят (ElevenLabs дошёл до проверки текста). Можно озвучивать.');
+  if (res.ok || res.status === 400 || res.status === 422) console.log('Итог: домен открыт, ключ принят. Можно озвучивать.');
   else if (res.status === 401 || res.status === 403) {
     console.log('Итог: домен открыт, но ключ не подставлен или не подходит: нужен «Сетевой секрет» для api.elevenlabs.io, заголовок xi-api-key.');
     process.exitCode = 1;
