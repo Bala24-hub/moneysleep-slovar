@@ -1,5 +1,8 @@
 {
  "stand": {"src": "assets/myhome/mo_stand.webp", "w": 611, "h": 720, "feet": [292.5, 716], "height": 712, "mouth": {"src": "assets/myhome/mo_stand_mouth.webp", "x": 315, "y": 314, "w": 99, "h": 96, "frames": ["small", "medium", "o", "a"]}},
+ "gest_up": {"src": "assets/myhome/mo_gest_up.webp", "w": 676, "h": 720, "feet": [292.9, 716], "height": 712, "mouth": {"src": "assets/myhome/mo_gest_up_mouth.webp", "x": 315, "y": 314, "w": 99, "h": 96, "frames": ["small", "medium", "o", "a"]}},
+ "gest_point": {"src": "assets/myhome/mo_gest_point.webp", "w": 690, "h": 720, "feet": [371.8, 716], "height": 712, "mouth": {"src": "assets/myhome/mo_gest_point_mouth.webp", "x": 393, "y": 314, "w": 100, "h": 96, "frames": ["small", "medium", "o", "a"]}},
+ "gest_open": {"src": "assets/myhome/mo_gest_open.webp", "w": 808, "h": 720, "feet": [389.2, 716], "height": 712, "mouth": {"src": "assets/myhome/mo_gest_open_mouth.webp", "x": 411, "y": 314, "w": 99, "h": 96, "frames": ["small", "medium", "o", "a"]}},
  "wave": {"src": "assets/myhome/mo_wave.webp", "w": 659, "h": 720, "feet": [286.7, 716], "height": 711},
  "happy": {"src": "assets/myhome/mo_happy.webp", "w": 665, "h": 720, "feet": [323.2, 716], "height": 712},
  "think": {"src": "assets/myhome/mo_think.webp", "w": 554, "h": 720, "feet": [295.8, 715], "height": 709, "mouth": {"src": "assets/myhome/mo_think_mouth.webp", "x": 336, "y": 302, "w": 93, "h": 68, "frames": ["small", "medium", "o"]}},

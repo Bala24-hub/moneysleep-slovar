@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { staleTracks, trackOf, trackPath, voiceFiles } from '../scripts/mouth-tracks.ts';
-import { CHAPTER1, LINES, YARD } from '../src/meta/myhome.ts';
+import { CHAPTER1, HOUSE_PARTS, LINES, YARD, coinLine, gestureOf } from '../src/meta/myhome.ts';
 import { POSE, feetOf, mouthFrame, placeByFeet, poseOfSrc, type PoseId } from '../src/ui/mo-figure.ts';
 import { mouthAt, type MouthTrack } from '../src/ui/mo-talk.ts';
 
@@ -103,5 +103,33 @@ describe('позы Мо', () => {
     expect(poseOfSrc('/assets/myhome/mo_wave.webp')).toBe('wave');
     expect(poseOfSrc('assets/myhome/mo_happy.webp?x')).toBe('happy');
     expect(poseOfSrc('assets/myhome/mo_sit.webp')).toBe(null);
+  });
+});
+
+describe('жесты Мо во дворе и на карте', () => {
+  it('приветствие и похвала — up, «My X.» по тапу — point, монета и покупка — open, остальное без жеста', () => {
+    expect([LINES.hello, LINES.wellDone, LINES.halfway].map((l) => gestureOf(l))).toEqual(['up', 'up', 'up']);
+    expect([...YARD, ...HOUSE_PARTS].map((id) => gestureOf(LINES.my(id))).every((g) => g === 'point')).toBe(true);
+    expect(gestureOf(LINES.house)).toBe('point');
+    expect([...YARD, ...HOUSE_PARTS].map((id) => gestureOf(LINES.bought(id), true)).every((g) => g === 'open')).toBe(true);
+    expect(gestureOf(LINES.bought('car'))).toBe('open');
+    expect(gestureOf(LINES.oneMoreCoin)).toBe('open');
+    expect(gestureOf(coinLine(1, 2))).toBe('open');
+    expect([LINES.notYet(3), LINES.choose('puppy'), LINES.oneMoreToGo].map((l) => gestureOf(l))).toEqual([null, null, null]);
+  });
+
+  it('жесты — позы стоящего Мо: тот же рост, рот на том же месте лица, кадры small, medium, o, a', () => {
+    const st = POSE.stand;
+    for (const id of ['gest_up', 'gest_point', 'gest_open'] as PoseId[]) {
+      const d = POSE[id];
+      expect(existsSync(join(ROOT, d.src)), id).toBe(true);
+      expect(d.h, id).toBe(st.h);
+      expect(Math.abs(d.height - st.height), id).toBeLessThanOrEqual(1);
+      // рот относительно ступней — как у стоящего Мо (жест меняет только руки)
+      const m = d.mouth!;
+      expect(m.frames, id).toEqual(st.mouth!.frames);
+      expect(Math.abs(m.x - d.feet[0] - (st.mouth!.x - st.feet[0])), id).toBeLessThanOrEqual(1.5);
+      expect(Math.abs(m.y - st.mouth!.y), id).toBeLessThanOrEqual(1);
+    }
   });
 });

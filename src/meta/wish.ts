@@ -12,7 +12,7 @@ import parts from './house-parts.json';
 import { SIZES, appear, boxOf, live, type Box } from './live.ts';
 import { MapScreen } from './map.ts';
 import {
-  CHAPTER1, HOUSE_PARTS, LINES, THINGS, TOTAL_THINGS, YARD, clearPending, coinLine, houseImage, lowerTitle, needsChoice,
+  CHAPTER1, HOUSE_PARTS, LINES, THINGS, TOTAL_THINGS, YARD, clearPending, coinLine, gestureOf, houseImage, lowerTitle, needsChoice,
   offer, sfx, snapshot, yardLeft, type Line, type MetaEvent, type Snapshot,
 } from './myhome.ts';
 
@@ -175,9 +175,10 @@ export class WishScreen extends MetaScreen {
     });
   }
 
-  private say(line: Line, sfxPath?: string) {
+  /** Реплика Мо; bought — «My X!» при покупке (жест open, а не point, как у того же mp3 по тапу). */
+  private say(line: Line, sfxPath?: string, bought = false) {
     const mo = boxOf('mo');
-    return this.bubble.say(line, { x: mo.left + mo.width / 2, y: mo.top + 2 }, { sfx: sfxPath, mo: this.mo });
+    return this.bubble.say(line, { x: mo.left + mo.width / 2, y: mo.top + 2 }, { sfx: sfxPath, mo: this.mo, gesture: gestureOf(line, bought) });
   }
 
   // ---------------------------------------------------------------- события при возвращении
@@ -213,7 +214,7 @@ export class WishScreen extends MetaScreen {
       }
       case 'bought':
         // появление с искрами под sfx_buy, затем «My puppy!»
-        await Promise.all([this.boughtAnim(ev.id, after), this.say(LINES.bought(ev.id), sfx('buy'))]);
+        await Promise.all([this.boughtAnim(ev.id, after), this.say(LINES.bought(ev.id), sfx('buy'), true)]);
         this.mo.setAttribute('src', A('assets/myhome/mo_wave.webp'));
         break;
       case 'chapterDone':

@@ -9,3 +9,4 @@
 | Kartochka-1…6, Sogl-2 | карточка для родителя: кнопка «For grown-ups», проверка 7 × 8, имя, PNG | **отложено** 08.12 («Давай пока без этого»): к запуску не делаем, экран готового двора без кнопки |
 | NovyjMo-*, Sogl-3, Sogl-4 | новый Мо в занятиях | одобрено 08.12, внедрено (src/ui/mo-pose.ts), скриншоты в docs/screens/room-mo |
 | — | рот Мо (липсинк) | одобрено 08.12: двор и карта — в коде (стоящий Мо с ртом на время реплики, видео docs/screens/myhome-v2/Mo-rot-dvor-karta.mp4); рты поз занятий (think, oops, thanks, coin) одобрены 08.12, 20.50 — в коде, видео docs/screens/room-mo/Mo-rot-zanyatie-think-oops.mp4 |
+| — | жесты стоящего Мо (up, point, open) | одобрено 08.12, 21.08 — в коде: приветствие и похвала up, «My X.» point, монета и покупка open, «Not yet» и «Choose» без жеста; держится до конца реплики + 0,25 с, подскок при появлении; видео docs/screens/myhome-v2/Mo-zhesty-dvor-karta.mp4 |

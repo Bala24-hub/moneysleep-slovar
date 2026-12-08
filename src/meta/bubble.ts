@@ -3,7 +3,10 @@ import type { App } from '../app.ts';
 import { h } from '../ui/dom.ts';
 import { MoTalker, loadTrack } from '../ui/mo-talk.ts';
 import { A, SPK } from './base.ts';
-import type { Line } from './myhome.ts';
+import type { Gesture, Line } from './myhome.ts';
+
+/** Жест (и стоящий Мо) держится после голоса ещё столько, рот уже закрыт. */
+const HOLD_MS = 250;
 
 export interface Anchor {
   /** Куда смотрит хвостик пузыря (кадр 393×760). */
@@ -23,9 +26,10 @@ export class Bubble {
   /**
    * Реплика Мо: сначала звуковой эффект (если файл есть), затем голос; пузырь появляется вместе с голосом,
    * не раньше, и прячется после него. Ждёт конца звука.
-   * mo — картинка Мо в покое: на время голоса его место занимает стоящий Мо с ртом по дорожке рта.
+   * mo — картинка Мо в покое: на время голоса его место занимает стоящий Мо с ртом по дорожке рта, с жестом gesture
+   * (жест начинается с голосом, не с эффектом, и держится до конца реплики и ещё 0,25 с).
    */
-  async say(line: Line, at: Anchor, opts: { sfx?: string; mo?: HTMLImageElement } = {}): Promise<void> {
+  async say(line: Line, at: Anchor, opts: { sfx?: string; mo?: HTMLImageElement; gesture?: Gesture | null } = {}): Promise<void> {
     const my = ++this.token;
     this.app.audio.unlock();
     this.talker.end();
@@ -40,9 +44,9 @@ export class Bubble {
     await this.app.audio.play(segs, (i) => {
       if (i !== voice || my !== this.token) return;
       this.show(line.text, at);
-      if (opts.mo && track) this.talker.begin(opts.mo, voiceUrl, track);
+      if (opts.mo && track) this.talker.begin(opts.mo, voiceUrl, track, opts.gesture ?? null);
     });
-    if (my === this.token) this.talker.end();
+    if (my === this.token) this.talker.end(HOLD_MS);
     if (my !== this.token) return;
     await new Promise((r) => setTimeout(r, 700));
     if (my === this.token) this.hide();

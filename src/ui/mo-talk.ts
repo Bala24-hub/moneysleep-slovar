@@ -56,20 +56,32 @@ export function mouthAt(t: MouthTrack, sec: number): number {
   return i < 0 || i >= t.m.length ? 0 : t.m.charCodeAt(i) - 48;
 }
 
-/** Поза, которой Мо говорит (у неё есть рот). Жесты во время речи — позже, тоже позы с ртом. */
-const TALK_POSE: PoseId = 'stand';
+/** Жест во время речи — поза стоящего Мо с поднятыми руками; без жеста Мо просто стоит. У всех есть рот. */
+export type TalkGesture = 'up' | 'point' | 'open';
+const TALK_POSES: readonly PoseId[] = ['stand', 'gest_up', 'gest_point', 'gest_open'];
+const talkPose = (g: TalkGesture | null): PoseId => (g ? (`gest_${g}` as PoseId) : 'stand');
+
+/** Лёгкий подскок при смене позы: два кадра вверх (2,5 % и 1,25 % роста), без изменения размера. */
+export function hop(el: HTMLElement, body: number) {
+  const a = Math.max(3, body * 0.025);
+  el.animate([{ translate: `0 ${-a}px` }, { translate: `0 ${-a / 2}px`, offset: 0.5 }, { translate: '0 0' }], { duration: 120, easing: 'linear' });
+}
 
 export class MoTalker {
   private fig: MoFigure | null = null;
   private rest: HTMLElement | null = null;
   private raf = 0;
+  private timer = 0;
   private track: MouthTrack | null = null;
   private voice = '';
 
   constructor(private audio: AudioEngine) {}
 
-  /** Голос реплики начался. rest — картинка Мо в покое; voice — url голоса (как в audio.play). */
-  begin(rest: HTMLImageElement, voice: string, track: Promise<MouthTrack | null>) {
+  /**
+   * Голос реплики начался. rest — картинка Мо в покое; voice — url голоса (как в audio.play);
+   * gesture — жест на время реплики (null — стоит и говорит).
+   */
+  begin(rest: HTMLImageElement, voice: string, track: Promise<MouthTrack | null>, gesture: TalkGesture | null = null) {
     this.end();
     const id = poseOfSrc(rest.getAttribute('src') ?? '');
     if (!id || !rest.isConnected || getComputedStyle(rest).visibility === 'hidden' || getComputedStyle(rest).display === 'none') return;
@@ -77,13 +89,14 @@ export class MoTalker {
     const box = { left: rest.offsetLeft, top: rest.offsetTop, width: rest.offsetWidth };
     if (!box.width) return;
     const f = feetOf(d, box);
-    const fig = (this.fig ??= new MoFigure([TALK_POSE], 'mo-fig-talk'));
-    fig.setPose(TALK_POSE);
+    const fig = (this.fig ??= new MoFigure(TALK_POSES, 'mo-fig-talk'));
+    fig.setPose(talkPose(gesture));
     fig.setMouth(0);
     Object.assign(fig.el.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${(box.width * d.h) / d.w}px`, zIndex: rest.style.zIndex });
     fig.fit(f.x - box.left, f.y - box.top, f.body);
     rest.after(fig.el);
     rest.classList.add('mo-talk-off');
+    hop(fig.el, f.body);
     this.rest = rest;
     this.voice = voice;
     this.track = null;
@@ -100,8 +113,13 @@ export class MoTalker {
     tick();
   }
 
-  /** Реплика кончилась: прежняя поза. */
-  end() {
+  /** Реплика кончилась: через afterMs (рот уже закрыт) — прежняя поза. */
+  end(afterMs = 0) {
+    clearTimeout(this.timer);
+    if (afterMs > 0 && this.rest) {
+      this.timer = window.setTimeout(() => this.end(), afterMs);
+      return;
+    }
     cancelAnimationFrame(this.raf);
     this.fig?.el.remove();
     this.rest?.classList.remove('mo-talk-off');

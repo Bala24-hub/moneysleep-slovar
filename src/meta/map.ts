@@ -3,7 +3,7 @@ import type { App } from '../app.ts';
 import { dayOf } from '../progress/dates.ts';
 import { h, onTap } from '../ui/dom.ts';
 import { A, MetaScreen, img } from './base.ts';
-import { CHAPTER1, LINES, helloToday, houseImage } from './myhome.ts';
+import { CHAPTER1, LINES, gestureOf, helloToday, houseImage } from './myhome.ts';
 import { Bubble } from './bubble.ts';
 import { openWish } from './wish.ts';
 
@@ -102,7 +102,7 @@ export class MapScreen extends MetaScreen {
     const r = helloToday(this.app.meta.state, dayOf());
     if (!r.say) return;
     await this.app.meta.set(r.s);
-    await this.bubble.say(LINES.hello, { x: 53, y: 432 }, { mo: this.moStatic });
+    await this.bubble.say(LINES.hello, { x: 53, y: 432 }, { mo: this.moStatic, gesture: gestureOf(LINES.hello) });
   }
 
   private async toRooms() {

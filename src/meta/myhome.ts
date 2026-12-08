@@ -2,6 +2,7 @@
 // Монета за пройденное занятие сразу идёт в текущее желание; монеты никогда не исчезают.
 // Части дома покупаются строго по порядку (по 1 монете), двор — выбор из первых трёх не купленных.
 // Реплики о монетах звучат не в занятии, а при возвращении на экран желания: события копятся в очереди.
+import type { TalkGesture } from '../ui/mo-talk.ts';
 import { getKv, setKv } from '../progress/db.ts';
 
 export type Kind = 'house' | 'yard';
@@ -92,6 +93,22 @@ export const LINES = {
   wellDone: { text: 'Well done! My home is ready.', audio: `${AU}mo_well_done_home.mp3` } as Line,
   hello: { text: "Hello! Let's play.", audio: `${AU}mo_hello_lets_play.mp3` } as Line,
 };
+
+/** Жест стоящего Мо во время реплики (одобрено 08.12, лист Mo-zhesty). */
+export type Gesture = TalkGesture;
+const GEST_UP = ['mo_hello_lets_play', 'mo_well_done_home', 'mo_halfway'];
+const GEST_OPEN = ['mo_one_more_coin', 'mo_a_coin', 'mo_my_car_bought'];
+/**
+ * Приветствие и похвала — up; «My X.» по тапу — point; монета и покупка («My X!») — open;
+ * «Not yet», «Choose…» и «One more to go» — без жеста. bought: реплика при покупке (тот же mp3, что «My X.» по тапу).
+ */
+export function gestureOf(line: Line, bought = false): Gesture | null {
+  const id = line.audio.split('/').pop()!.replace(/\.(mp3|m4a)$/, '');
+  if (bought || GEST_OPEN.includes(id)) return 'open';
+  if (GEST_UP.includes(id)) return 'up';
+  if (id.startsWith('mo_my_')) return 'point';
+  return null;
+}
 
 /** Реплика на пришедшую монету: половина для цены 10, «ещё одна» для цены 3+, иначе «One more coin!». */
 export function coinLine(coins: number, price: number): Line {

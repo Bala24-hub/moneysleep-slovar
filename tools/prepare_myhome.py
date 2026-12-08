@@ -1,6 +1,7 @@
 """Глава 1 «My Home»: состояния дома по частям (запускается вручную, в приложение не входит).
 
-  python3 tools/prepare_myhome.py [--check | --zones | --bike | --mo <папка Mo-talk> | --mo-poses <папка Mo-rty-pozy-zanyatij>]
+  python3 tools/prepare_myhome.py [--check | --zones | --bike | --mo <папка Mo-talk> | --mo-poses <папка Mo-rty-pozy-zanyatij>
+                                   | --mo-gest <папка Mo-zhesty>]
 
 Из assets/myhome/house_done.webp делает house_1, house_2, house_4 (.webp): неоплаченные части бледные,
 тем же способом, что handoff reference/prep_assets.py (бледность + контур). Порядок частей по монетам:
@@ -20,6 +21,9 @@ house_0 (всё бледное) и house_35 (= 3 монеты: бледные к
 --mo-poses <папка>: рты поз занятий (think, oops, thanks, coin) по mouths.json из той же папки: кадр покоя
   (mo_<поза>.webp, свой рот) кладётся как есть, накладки — mo_<поза>_mouth.webp (кадры talk_* по порядку из
   mouths.json, прямоугольник рта + 2 px кромки). Записи в src/ui/mo-poses.json обновляются, остальные не трогаются.
+--mo-gest <папка>: жесты стоящего Мо (up, point, open) из Mo-zhesty: тот же холст 1024 и та же область рта, что у
+  Mo-talk; обрезка по контуру жеста в том же масштабе, что mo_stand (рост и ступни совпадают), mo_gest_<жест>.webp
+  и накладки рта mo_gest_<жест>_mouth.webp.
 """
 import os
 import sys
@@ -261,7 +265,7 @@ def bike():
 
 MOUTH = (523, 475, 632, 580)  # x0, y0, x1, y1 (x1, y1 не включая), кадр 1024
 MOUTHS = ('small', 'medium', 'o', 'a')  # номера 1–4 в дорожке рта; 0 — рот закрыт (накладки нет)
-POSES = ('stand', 'wave', 'happy', 'think', 'oops', 'thanks', 'coin')
+POSES = ('stand', 'gest_up', 'gest_point', 'gest_open', 'wave', 'happy', 'think', 'oops', 'thanks', 'coin')
 FEATHER = 2
 
 
@@ -314,21 +318,35 @@ def save_poses(update):
         print(f'  {p}: {v["w"]}×{v["h"]}, ступни {v["feet"]}, рост {v["height"]}' + (f', рот {m["w"]}×{m["h"]} в ({m["x"]}, {m["y"]}): {", ".join(m["frames"])}' if m else ''))
 
 
-def mo_talk(src):
-    frames = {n: Image.open(os.path.join(src, f'mo_{n}.webp')).convert('RGBA') for n in ('stand', *[f'talk_{m}' for m in MOUTHS])}
-    assert all(f.size == (1024, 1024) for f in frames.values()), 'кадры Mo-talk должны быть 1024×1024'
-    al = np.asarray(frames['stand'])[..., 3] > 128
-    ys, xs = np.where(al)
+def stand_like(base, talk, name):
+    """Стоящий Мо на холсте 1024 (Mo-talk, Mo-zhesty): обрезка по контуру ±5 px, высота 720 — помпон и ступни у всех
+    кадров на одних и тех же строках, поэтому масштаб у всех одинаковый. Кладёт mo_<name>.webp и накладки рта."""
+    assert base.size == (1024, 1024) and all(t.size == (1024, 1024) for t in talk), 'кадры должны быть 1024×1024'
+    ys, xs = np.where(np.asarray(base)[..., 3] > 128)
     box = (int(xs.min()) - 5, int(ys.min()) - 5, int(xs.max()) + 6, int(ys.max()) + 6)
     k = 720 / (box[3] - box[1])
     size = (round((box[2] - box[0]) * k), 720)
-    scaled = {n: np.asarray(f.crop(box).resize(size, Image.LANCZOS)) for n, f in frames.items()}
-    Image.fromarray(scaled['stand']).save(os.path.join(DIR, 'mo_stand.webp'), 'WEBP', quality=92, method=6)
+    sc = lambda f: np.asarray(f.crop(box).resize(size, Image.LANCZOS))
+    b = sc(base)
+    Image.fromarray(b).save(os.path.join(DIR, f'mo_{name}.webp'), 'WEBP', quality=92, method=6)
     mb = (int(np.floor((MOUTH[0] - box[0]) * k)), int(np.floor((MOUTH[1] - box[1]) * k)),
           int(np.ceil((MOUTH[2] - box[0]) * k)), int(np.ceil((MOUTH[3] - box[1]) * k)))
-    mouth = mouth_sheet(scaled['stand'], [scaled[f'talk_{m}'] for m in MOUTHS], mb, 'mo_stand_mouth.webp')
-    print(f'mo_stand.webp {size[0]}×{size[1]}')
-    save_poses({'stand': {**mouth, 'frames': list(MOUTHS)}})
+    print(f'mo_{name}.webp {size[0]}×{size[1]}, масштаб {k:.5f}')
+    return {**mouth_sheet(b, [sc(t) for t in talk], mb, f'mo_{name}_mouth.webp'), 'frames': list(MOUTHS)}
+
+
+def mo_talk(src):
+    rgba = lambda n: Image.open(os.path.join(src, f'mo_{n}.webp')).convert('RGBA')
+    save_poses({'stand': stand_like(rgba('stand'), [rgba(f'talk_{m}') for m in MOUTHS], 'stand')})
+
+
+def mo_gest(src):
+    """Жесты из Mo-zhesty/assets: mo_gest_<g>.webp (рот закрыт) и mo_gest_<g>_<рот>.webp."""
+    rgba = lambda n: Image.open(os.path.join(src, 'assets', f'{n}.webp')).convert('RGBA')
+    upd = {}
+    for g in ('up', 'point', 'open'):
+        upd[f'gest_{g}'] = stand_like(rgba(f'mo_gest_{g}'), [rgba(f'mo_gest_{g}_{m}') for m in MOUTHS], f'gest_{g}')
+    save_poses(upd)
 
 
 def mo_poses(src):
@@ -353,6 +371,9 @@ def mo_poses(src):
 def main():
     if '--mo' in sys.argv:
         mo_talk(sys.argv[sys.argv.index('--mo') + 1])
+        return
+    if '--mo-gest' in sys.argv:
+        mo_gest(sys.argv[sys.argv.index('--mo-gest') + 1])
         return
     if '--mo-poses' in sys.argv:
         mo_poses(sys.argv[sys.argv.index('--mo-poses') + 1])
