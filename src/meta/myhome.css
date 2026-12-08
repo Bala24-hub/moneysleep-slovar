@@ -532,3 +532,144 @@
     opacity: 0;
   }
 }
+
+/* ---------------------------------------------------------------- версия 2: двор из 16 вещей (эталоны myhome-v2/Dvor-1…4, gen25) */
+.mh-v2 .mh-tt {
+  top: 70px;
+}
+.mh-v2 .mh-tt h1 {
+  font-size: 32px;
+}
+.mh-v2 .mh-cn {
+  top: 452px;
+}
+.mh-v2 .mh-pl {
+  top: 516px;
+}
+.mh-v2 .mh-ws {
+  top: 596px;
+  height: 150px;
+}
+.mh-v2 .mh-ws span {
+  height: 94px;
+}
+.mh-v2 .mh-ws img {
+  height: 56px;
+}
+/* маленькая карточка: «Next: a door», «Next: My Farm» */
+.mh-v2 .mh-ws.mh-ws-s {
+  top: 612px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.mh-v2 .mh-ws-s > b {
+  margin: 0;
+}
+/* 10 монет: два ряда по пять */
+.mh-cn2 {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 446px;
+  height: 64px;
+  border-radius: 26px;
+  background: #f3f5fd;
+  box-shadow: 0 4px 12px rgba(40, 60, 140, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 20px 0 16px;
+}
+.mh-cn2 div {
+  display: grid;
+  grid-template-columns: repeat(5, 24px);
+  gap: 5px 8px;
+}
+.mh-cn2 i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #dde2f1;
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #b46a00;
+}
+.mh-cn2 i.on {
+  background: radial-gradient(circle at 35% 30%, #ffd76a, #f2a81d 75%);
+  box-shadow: 0 2px 0 #cf9717;
+}
+.mh-cn2 s {
+  width: 1.5px;
+  height: 34px;
+  background: #cfd5ea;
+  margin-left: 14px;
+}
+.mh-cn2 em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 800;
+  color: #33407e;
+}
+/* зоны тапа частей дома */
+.mh-hz {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.mh-hz polygon {
+  fill: transparent;
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+/* пузырь реплики Мо: появляется со звуком, хвостик над точкой (--tail) */
+.mh .mh-bub2 {
+  z-index: 30;
+  pointer-events: none;
+  height: auto;
+  min-height: 38px;
+  max-width: 330px;
+  white-space: normal;
+  padding: 8px 14px 8px 11px;
+  line-height: 1.25;
+}
+.mh-bub2:after {
+  left: var(--tail, 56px);
+}
+/* оживление вещей */
+.mh-live {
+  pointer-events: none;
+}
+.mh-smoke {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 238, 245, 0.95) 40%, rgba(236, 238, 245, 0) 72%);
+  z-index: 7;
+}
+.mh-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 246, 196, 0.95) 0%, rgba(255, 228, 120, 0.55) 35%, rgba(255, 220, 110, 0) 70%);
+  z-index: 7;
+  mix-blend-mode: screen;
+}
+.mh-glow.mh-glow-y {
+  background: radial-gradient(circle, rgba(255, 250, 210, 1) 0%, rgba(255, 214, 80, 0.6) 40%, rgba(255, 214, 80, 0) 72%);
+}
+.mh-star {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 7;
+}
+.mh-star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

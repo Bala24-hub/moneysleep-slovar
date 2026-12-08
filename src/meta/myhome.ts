@@ -1,187 +1,252 @@
-// Мета-игра Мо, глава 1 «My Home» (тикет от 07.12.2026, экраны утверждены).
-// Монета за пройденное занятие сразу идёт в текущее желание. Монеты никогда не исчезают:
-// ни штрафов, ни серий, ни напоминаний. Первое желание у всех одно — дом за 5 монет,
-// он строится по частям (стены, дверь, окно, крыша, труба). Дальше ребёнок выбирает из трёх.
+// Мета-игра Мо, глава 1 «My Home», версия 2 (тикет 07, Герхард 08.12.2026): двор из 16 вещей.
+// Монета за пройденное занятие сразу идёт в текущее желание; монеты никогда не исчезают.
+// Части дома покупаются строго по порядку (по 1 монете), двор — выбор из первых трёх не купленных.
+// Реплики о монетах звучат не в занятии, а при возвращении на экран желания: события копятся в очереди.
 import { getKv, setKv } from '../progress/db.ts';
 
-export interface Slot {
-  left: number;
-  top: number;
-  width: number;
-  /** Слой: 0 — за домом, 2 — перед домом (по умолчанию), Мо всегда спереди. */
-  z?: number;
-}
+export type Kind = 'house' | 'yard';
 
-export interface WishDef {
+export interface ThingDef {
   id: string;
+  kind: Kind;
   price: number;
-  /** Заголовок экрана желания: «1. My Home», «2. A puppy». */
+  /** Заголовок экрана желания: «A door», «Flowers», «An apple tree». */
   title: string;
-  /** Подзаголовок, пока копим. */
-  sub: string;
-  /** Подзаголовок, когда накоплено. */
-  doneSub: string;
-  /** Название на карточке выбора. */
-  name: string;
-  image: string;
-  pale: string;
-  /** Фиксированное место в сцене у дома (координаты экрана 393×760). */
-  slot: Slot;
-  /** Что говорит Мо при нажатии на купленный предмет; аудио может прийти позже. */
-  phrase: { text: string; audio?: string };
-  /** Реплика Мо, когда накоплено. */
-  doneBubble?: string;
+  /** Место во дворе (только yard): left, bottom, width в кадре 393×760 — таблица POS из gen25.py. */
+  pos?: [number, number, number];
 }
 
 const A = 'assets/myhome/';
+const AU = `${A}audio/`;
 
-/** Дом по монетам: 0 — всё бледное … 5 — готов (стены, дверь, окно, крыша, труба). */
+export const HOUSE_PARTS = ['walls', 'door', 'window', 'roof', 'chimney'] as const;
+export const YARD = ['flowers', 'mailbox', 'fence', 'doghouse', 'puppy', 'bench', 'lamp', 'apple_tree', 'telescope', 'bike', 'car'] as const;
+
+const T = (id: string, kind: Kind, price: number, title: string, pos?: [number, number, number]): ThingDef => ({ id, kind, price, title, pos });
+
+export const THINGS: Record<string, ThingDef> = Object.fromEntries([
+  T('walls', 'house', 1, 'Walls'),
+  T('door', 'house', 1, 'A door'),
+  T('window', 'house', 1, 'A window'),
+  T('roof', 'house', 1, 'A roof'),
+  T('chimney', 'house', 1, 'A chimney'),
+  T('flowers', 'yard', 2, 'Flowers', [150, 372, 62]),
+  T('mailbox', 'yard', 2, 'A mailbox', [336, 392, 34]),
+  T('fence', 'yard', 2, 'A fence', [282, 346, 84]),
+  T('doghouse', 'yard', 2, 'A doghouse', [60, 366, 64]),
+  T('puppy', 'yard', 3, 'A puppy', [100, 386, 38]),
+  T('bench', 'yard', 2, 'A bench', [4, 392, 62]),
+  T('lamp', 'yard', 2, 'A lamp', [322, 312, 42]),
+  T('apple_tree', 'yard', 3, 'An apple tree', [10, 322, 96]),
+  T('telescope', 'yard', 3, 'A telescope', [62, 426, 46]),
+  T('bike', 'yard', 5, 'A bike', [302, 420, 54]),
+  T('car', 'yard', 10, 'A car', [206, 428, 92]),
+].map((t) => [t.id, t]));
+
+/** Дом и Мо в кадре двора (POS из gen25.py). */
+export const HOUSE_POS: [number, number, number] = [118, 352, 168];
+export const MO_POS: [number, number, number] = [140, 438, 62];
+/** Дом по числу купленных частей: 0 — всё бледное … 5 — готов. */
 export const HOUSE_STATES = ['house_0', 'house_1', 'house_2', 'house_35', 'house_4', 'house_done'].map((n) => `${A}${n}.webp`);
+export const TOTAL_THINGS = HOUSE_PARTS.length + YARD.length; // 16
+export const TOTAL_COINS = Object.values(THINGS).reduce((s, t) => s + t.price, 0); // 41
 
 export const CHAPTER1 = {
-  id: 'myhome',
   number: 1,
   title: 'My Home',
   mapSub: 'Learn, play and build with Mo.',
   /** Голос Мо на точке карты; для следующих точек меняется только этот файл. */
-  pointAudio: `${A}audio/mo_point1_we_are_here.mp3`,
-  first: 'house',
-  /** Пул главы в порядке показа; невыбранные возвращаются в следующий выбор. */
-  pool: ['puppy', 'telescope', 'fence', 'car'],
-  wishes: {
-    house: {
-      id: 'house', price: 5, title: 'My Home', sub: 'Build the first home for Mo.', doneSub: 'Well done! The house is ready.',
-      name: 'A house', image: `${A}house_done.webp`, pale: `${A}house_0.webp`,
-      slot: { left: 152, top: 179, width: 204 },
-      phrase: { text: 'My house.', audio: `${A}audio/mo_my_house.mp3` }, doneBubble: 'My house!',
-    },
-    puppy: {
-      id: 'puppy', price: 5, title: 'A puppy', sub: 'Get a puppy for Mo.', doneSub: 'Well done! The puppy is here.',
-      name: 'A puppy', image: `${A}puppy.webp`, pale: `${A}puppy_pale.webp`,
-      slot: { left: 136, top: 330, width: 54 },
-      phrase: { text: 'My puppy.', audio: `${A}audio/mo_my_puppy.mp3` },
-    },
-    // места телескопа, забора и машины — предложение, ждёт согласования скриншотом
-    telescope: {
-      id: 'telescope', price: 5, title: 'A telescope', sub: 'Get a telescope for Mo.', doneSub: 'Well done! The telescope is here.',
-      name: 'A telescope', image: `${A}telescope.webp`, pale: `${A}telescope_pale.webp`,
-      slot: { left: 8, top: 302, width: 46, z: 0 },
-      phrase: { text: 'My telescope.', audio: `${A}audio/mo_my_telescope.mp3` },
-    },
-    fence: {
-      id: 'fence', price: 5, title: 'A fence', sub: 'Get a fence for Mo.', doneSub: 'Well done! The fence is here.',
-      name: 'A fence', image: `${A}fence.webp`, pale: `${A}fence_pale.webp`,
-      slot: { left: 318, top: 330, width: 74 },
-      phrase: { text: 'My fence.', audio: `${A}audio/mo_my_fence.mp3` },
-    },
-    car: {
-      id: 'car', price: 10, title: 'A car', sub: 'Get a car for Mo.', doneSub: 'Well done! The car is here.',
-      name: 'A car', image: `${A}car.webp`, pale: `${A}car_pale.webp`,
-      slot: { left: 196, top: 338, width: 84 },
-      phrase: { text: 'My car.', audio: `${A}audio/mo_my_car.mp3` },
-    },
-  } as Record<string, WishDef>,
+  pointAudio: `${AU}mo_point1_we_are_here.mp3`,
+  next: 'My Farm',
 };
 
-export type Chapter = typeof CHAPTER1;
+// ---------------------------------------------------------------- тексты и файлы реплик (ответ Герхарда, 08.12.2026)
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+/** «a door», «flowers», «an apple tree» — для «Next: a door». */
+export const lowerTitle = (id: string) => THINGS[id].title[0].toLowerCase() + THINGS[id].title.slice(1);
+/** Слово без артикля: «door», «apple tree». */
+const bare = (id: string) => THINGS[id].title.replace(/^(A|An) /, '').toLowerCase();
+
+export interface Line {
+  text: string;
+  audio: string;
+}
+
+export const LINES = {
+  /** Желание выбрано / часть дома стала текущей. */
+  choose: (id: string): Line => {
+    const p = THINGS[id].price;
+    return { text: `${THINGS[id].title}! We need ${WORDS[p]} coin${p === 1 ? '' : 's'}. Let's play!`, audio: `${AU}mo_choose_${id}.mp3` };
+  },
+  /** Вещь куплена: «My puppy!»; для машины свой дубль. */
+  bought: (id: string): Line => ({ text: `My ${bare(id)}!`, audio: `${AU}${id === 'car' ? 'mo_my_car_bought' : `mo_my_${id}`}.mp3` }),
+  /** Тап по купленной вещи: «My puppy.» */
+  my: (id: string): Line => ({ text: `My ${bare(id)}.`, audio: `${AU}mo_my_${id}.mp3` }),
+  house: { text: 'My house.', audio: `${AU}mo_my_house.mp3` } as Line,
+  /** Тап по бледной вещи: «Not yet. Three more coins.» */
+  notYet: (left: number): Line => ({ text: `Not yet. ${cap(WORDS[left])} more coin${left === 1 ? '' : 's'}.`, audio: `${AU}mo_not_yet_${WORDS[left]}_more.mp3` }),
+  oneMoreCoin: { text: 'One more coin!', audio: `${AU}mo_one_more_coin.mp3` } as Line,
+  halfway: { text: 'Halfway there!', audio: `${AU}mo_halfway.mp3` } as Line,
+  oneMoreToGo: { text: 'One more to go!', audio: `${AU}mo_one_more_to_go.mp3` } as Line,
+  wellDone: { text: 'Well done! My home is ready.', audio: `${AU}mo_well_done_home.mp3` } as Line,
+  hello: { text: "Hello! Let's play.", audio: `${AU}mo_hello_lets_play.mp3` } as Line,
+};
+
+/** Реплика на пришедшую монету: половина для цены 10, «ещё одна» для цены 3+, иначе «One more coin!». */
+export function coinLine(coins: number, price: number): Line {
+  if (price === 10 && coins === 5) return LINES.halfway;
+  if (price >= 3 && price - coins === 1) return LINES.oneMoreToGo;
+  return LINES.oneMoreCoin;
+}
+
+/** Звуковой эффект вещи, если файл будет добавлен (играет перед репликой Мо). */
+export const sfx = (id: string) => `${AU}sfx_${id}.mp3`;
+
+// ---------------------------------------------------------------- состояние
+/** Что видно на экране желания в данный момент. */
+export interface Snapshot {
+  wish: string | null;
+  coins: number;
+  bought: string[];
+}
+
+export type MetaEvent =
+  | { type: 'coin'; id: string; coins: number; price: number }
+  | { type: 'bought'; id: string }
+  | { type: 'next'; id: string }
+  | { type: 'chapterDone' };
 
 export interface MyHomeState {
-  v: 1;
-  /** Текущее желание; null — желание накоплено и куплено, ждём выбора (или всё куплено). */
+  v: 2;
+  /** Текущее желание; null — ждём выбора во дворе (или всё куплено). */
   wish: string | null;
-  /** Монеты, собранные на текущее желание (это число и в шапке). */
+  /** Монеты на текущее желание (это число и в шапке). */
   coins: number;
-  /** Монеты, заработанные, пока желания не было (после покупки до выбора), — уходят в следующее. */
+  /** Монеты, пришедшие, пока желания не было (до выбора), — уходят в следующее. */
   bank: number;
-  /** Купленное по порядку. */
   bought: { id: string; at: number }[];
-  /** Всего заработано за всё время (никогда не уменьшается). */
+  /** Всего заработано (никогда не уменьшается). */
   earned: number;
+  /** События для показа при возвращении на экран желания: снимок до и после каждого события. */
+  pending: { base: Snapshot; events: { ev: MetaEvent; after: Snapshot }[] } | null;
+  /** День последнего «Hello! Let's play.» на карте. */
+  helloDay: string | null;
 }
 
-export const initialState = (ch: Chapter = CHAPTER1): MyHomeState => ({ v: 1, wish: ch.first, coins: 0, bank: 0, bought: [], earned: 0 });
+export const snapshot = (s: MyHomeState): Snapshot => ({ wish: s.wish, coins: s.coins, bought: s.bought.map((b) => b.id) });
 
-export const wishDef = (id: string, ch: Chapter = CHAPTER1): WishDef => ch.wishes[id];
-export const price = (s: MyHomeState, ch: Chapter = CHAPTER1) => (s.wish ? wishDef(s.wish, ch).price : 0);
-export const isComplete = (s: MyHomeState, ch: Chapter = CHAPTER1) => !!s.wish && s.coins >= price(s, ch);
-/** Номер желания в заголовке: дом — 1, первое выбранное — 2 … */
-export const wishNumber = (s: MyHomeState) => s.bought.length + (s.wish ? 1 : 0);
-
-/** Одна монета за пройденное занятие: сразу в текущее желание (лишняя — в запас). */
-export function addCoin(s: MyHomeState, ch: Chapter = CHAPTER1): MyHomeState {
-  const earned = s.earned + 1;
-  if (s.wish && s.coins < price(s, ch)) return { ...s, coins: s.coins + 1, earned };
-  return { ...s, bank: s.bank + 1, earned };
+export function initialState(): MyHomeState {
+  const s: MyHomeState = { v: 2, wish: 'walls', coins: 0, bank: 0, bought: [], earned: 0, pending: null, helloDay: null };
+  // в самом начале Мо говорит, что строим стены
+  return push(s, { type: 'next', id: 'walls' });
 }
 
-/** Желание накоплено → «Next»: оно куплено, в шапке 0, дальше выбор. */
-export function buy(s: MyHomeState, now = Date.now(), ch: Chapter = CHAPTER1): MyHomeState {
-  if (!isComplete(s, ch)) return s;
-  return { ...s, bought: [...s.bought, { id: s.wish!, at: now }], wish: null, coins: 0 };
+const boughtSet = (s: MyHomeState) => new Set(s.bought.map((b) => b.id));
+export const isBought = (s: MyHomeState, id: string) => boughtSet(s).has(id);
+export const housePartsBought = (bought: string[]) => HOUSE_PARTS.filter((p) => bought.includes(p)).length;
+export const houseImage = (bought: string[]) => HOUSE_STATES[housePartsBought(bought)];
+
+/** Не купленные вещи двора по порядку (без текущего желания). */
+export function yardLeft(s: Pick<MyHomeState, 'wish'> & { bought: { id: string }[] | string[] }): string[] {
+  const b = new Set((s.bought as ({ id: string } | string)[]).map((x) => (typeof x === 'string' ? x : x.id)));
+  return YARD.filter((id) => !b.has(id) && id !== s.wish);
 }
 
-/** Что ещё можно выбрать (пул главы без купленного и текущего), в порядке пула. */
-export function remaining(s: MyHomeState, ch: Chapter = CHAPTER1): string[] {
-  const taken = new Set([...s.bought.map((b) => b.id), ...(s.wish ? [s.wish] : [])]);
-  return ch.pool.filter((id) => !taken.has(id));
+/** Выбор: первые три ещё не купленные вещи двора по порядку. */
+export const offer = (s: MyHomeState): string[] => yardLeft(s).slice(0, 3);
+/** Нужен экран выбора: желания нет, а во дворе осталось хотя бы две вещи. */
+export const needsChoice = (s: MyHomeState) => !s.wish && yardLeft(s).length >= 2;
+export const allDone = (s: MyHomeState) => s.bought.length === TOTAL_THINGS;
+
+/** Начать запись событий: снимок «до» — состояние перед первым ещё не показанным событием. */
+const begin = (s: MyHomeState): MyHomeState => (s.pending ? s : { ...s, pending: { base: snapshot(s), events: [] } });
+
+function push(s: MyHomeState, ev: MetaEvent): MyHomeState {
+  const p = s.pending ?? { base: snapshot(s), events: [] };
+  return { ...s, pending: { base: p.base, events: [...p.events, { ev, after: snapshot(s) }] } };
 }
 
-/** До трёх на выбор: два маленьких и одно большое, если есть; иначе добираем по порядку пула. */
-export function offer(s: MyHomeState, ch: Chapter = CHAPTER1): string[] {
-  const rest = remaining(s, ch);
-  const small = rest.filter((id) => wishDef(id, ch).price <= 5);
-  const big = rest.filter((id) => wishDef(id, ch).price > 5);
-  const pick = [...small.slice(0, 2), ...big.slice(0, 1)];
-  for (const id of rest) if (pick.length < 3 && !pick.includes(id)) pick.push(id);
-  return pick.sort((a, b) => wishDef(a, ch).price - wishDef(b, ch).price || rest.indexOf(a) - rest.indexOf(b));
+/** После покупки: следующая часть дома сама, во дворе — одна оставшаяся сама, иначе ждём выбора. */
+function advance(s: MyHomeState, now: number): MyHomeState {
+  const b = boughtSet(s);
+  const nextPart = HOUSE_PARTS.find((p) => !b.has(p));
+  const left = yardLeft(s);
+  let next: string | null = null;
+  if (nextPart) next = nextPart;
+  else if (left.length === 1) next = left[0];
+  if (!next) return allDone(s) ? push(s, { type: 'chapterDone' }) : s;
+  return applyBank(push({ ...s, wish: next, coins: 0 }, { type: 'next', id: next }), now);
 }
 
-/** Выбор следующего желания; запасные монеты сразу идут в него. */
-export function choose(s: MyHomeState, id: string, ch: Chapter = CHAPTER1): MyHomeState {
-  if (s.wish || !remaining(s, ch).includes(id)) return s;
-  const take = Math.min(s.bank, wishDef(id, ch).price);
-  return { ...s, wish: id, coins: take, bank: s.bank - take };
+/** Запасные монеты сразу идут в текущее желание (и могут его купить). */
+function applyBank(s: MyHomeState, now: number): MyHomeState {
+  while (s.wish && s.bank > 0 && s.coins < THINGS[s.wish].price) {
+    s = { ...s, bank: s.bank - 1, coins: s.coins + 1 };
+    s = push(s, { type: 'coin', id: s.wish!, coins: s.coins, price: THINGS[s.wish!].price });
+    if (s.coins >= THINGS[s.wish!].price) return buyNow(s, now);
+  }
+  return s;
 }
 
-/** Всё в главе куплено. */
-export const allDone = (s: MyHomeState, ch: Chapter = CHAPTER1) => !s.wish && remaining(s, ch).length === 0;
+function buyNow(s: MyHomeState, now: number): MyHomeState {
+  const id = s.wish!;
+  const after = { ...s, bought: [...s.bought, { id, at: now }], wish: null, coins: 0 };
+  return advance(push(after, { type: 'bought', id }), now);
+}
 
-/** Картинка дома в сцене: по частям, пока дом — текущее желание; иначе готовый. */
-export function houseImage(s: MyHomeState): string {
-  if (s.wish === 'house') return HOUSE_STATES[Math.min(5, s.coins)];
-  return HOUSE_STATES[5];
+/** Одна монета за пройденное занятие. */
+export function addCoin(s: MyHomeState, now = Date.now()): MyHomeState {
+  const id = s.wish;
+  if (!id) return { ...s, earned: s.earned + 1, bank: s.bank + 1 };
+  s = begin({ ...s, earned: s.earned + 1 });
+  s = { ...s, coins: s.coins + 1 };
+  s = push(s, { type: 'coin', id, coins: s.coins, price: THINGS[id].price });
+  return s.coins >= THINGS[id].price ? buyNow(s, now) : s;
+}
+
+/** Ребёнок нажал Choose. */
+export function choose(s: MyHomeState, id: string, now = Date.now()): MyHomeState {
+  if (s.wish || !offer(s).includes(id)) return s;
+  return applyBank(push({ ...begin(s), wish: id, coins: 0 }, { type: 'next', id }), now);
+}
+
+/** События показаны. */
+export const clearPending = (s: MyHomeState): MyHomeState => ({ ...s, pending: null });
+
+/** «Hello! Let's play.» — первый вход за день на карте. */
+export function helloToday(s: MyHomeState, day: string): { s: MyHomeState; say: boolean } {
+  if (s.helloDay === day) return { s, say: false };
+  return { s: { ...s, helloDay: day }, say: true };
 }
 
 // ---------------------------------------------------------------- хранение (только на устройстве)
-const KEY = 'myhome.ch1';
+/** Новый ключ: состояние первой версии главы не переносится (запуска ещё не было). */
+const KEY = 'myhome.ch1.v2';
 
 export class MyHome {
-  private constructor(public state: MyHomeState, readonly ch: Chapter) {}
+  private constructor(public state: MyHomeState) {}
 
-  static async load(ch: Chapter = CHAPTER1): Promise<MyHome> {
+  static async load(): Promise<MyHome> {
     const s = await getKv<MyHomeState | null>(KEY, null);
-    return new MyHome(s && s.v === 1 ? s : initialState(ch), ch);
+    return new MyHome(s && s.v === 2 ? s : initialState());
   }
 
-  private async set(s: MyHomeState) {
+  async set(s: MyHomeState) {
     this.state = s;
     await setKv(KEY, s);
   }
 
   /** Вызывает логика курса, когда занятие пройдено (конец круга; первое прохождение «Слов»). */
   async addCoin(): Promise<void> {
-    await this.set(addCoin(this.state, this.ch));
-  }
-
-  async buy(): Promise<void> {
-    await this.set(buy(this.state, Date.now(), this.ch));
+    await this.set(addCoin(this.state));
   }
 
   async choose(id: string): Promise<void> {
-    await this.set(choose(this.state, id, this.ch));
+    await this.set(choose(this.state, id));
   }
 
-  /** Число в шапке: собрано на текущее желание. */
+  /** Число в шапке: монеты на текущее желание. */
   get coins(): number {
     return this.state.coins;
   }

@@ -41,16 +41,14 @@ export function install(app: App) {
     /** My Home: задать состояние главы. */
     async meta(state: Record<string, unknown>) {
       const { initialState } = await import('./meta/myhome.ts');
-      app.meta.state = { ...initialState(), ...state } as typeof app.meta.state;
-      const { setKv } = await import('./progress/db.ts');
-      await setKv('myhome.ch1', app.meta.state);
+      await app.meta.set({ ...initialState(), ...state, v: 2 } as typeof app.meta.state);
     },
     async map() {
-      const { MapScreen } = await import('./meta/screens.ts');
+      const { MapScreen } = await import('./meta/map.ts');
       app.show(new MapScreen(app));
     },
     async wish() {
-      const { openWish } = await import('./meta/screens.ts');
+      const { openWish } = await import('./meta/wish.ts');
       app.show(openWish(app));
     },
     home() {

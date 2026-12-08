@@ -1,12 +1,16 @@
 """Глава 1 «My Home»: состояния дома по частям (запускается вручную, в приложение не входит).
 
-  python3 tools/prepare_myhome.py [--check]
+  python3 tools/prepare_myhome.py [--check | --zones | --bike]
 
 Из assets/myhome/house_done.webp делает house_1, house_2, house_4 (.webp): неоплаченные части бледные,
 тем же способом, что handoff reference/prep_assets.py (бледность + контур). Порядок частей по монетам:
   1 стены, 2 дверь, 3 окно, 4 крыша, 5 труба.
 house_0 (всё бледное) и house_35 (= 3 монеты: бледные крыша и труба) — готовые из handoff.
 --check: сравнить свой вариант «3 монеты» с house_35 (должны почти совпасть).
+--zones: зоны тапа частей дома (src/meta/house-parts.json), door.webp + door_gap.webp, window_light.webp.
+--bike: колёса велосипеда для оживления (src/meta/bike-wheels.json): середина колеса со спицами без рамы
+  (bike_wheel1/2.webp, закрытое рамой восстановлено по симметрии спиц) и велосипед без середины колёс (bike_spin.webp):
+  во время оживления колёса крутятся под ним, рама остаётся сверху.
 """
 import os
 import sys
@@ -107,9 +111,154 @@ def roof_closed(roof, al):
 ORDER = ['walls', 'door', 'window', 'roof', 'chimney']
 
 
+def poly(mask, eps=2.5):
+    cnts, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(cnts, key=cv2.contourArea)
+    return cv2.approxPolyDP(c, eps, True)[:, 0, :].tolist()
+
+
+def zones(done, P):
+    """Зоны тапа частей дома (координаты картинки дома 720×693), вырезка двери, свет в окне, точки привязки."""
+    import json
+    al = done[..., 3] > 40
+    out = {'size': [done.shape[1], done.shape[0]]}
+    for k in ['door', 'window', 'roof', 'chimney']:
+        out[k] = poly(P[k])
+    out['walls'] = poly(al)  # стены — весь контур дома; дверь, окно, крыша и труба лежат поверх
+    # дверь отдельным слоем (открывается), проём под ней — тёмный
+    door = P['door'] & al
+    ys, xs = np.where(door)
+    x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    a = done.copy()
+    a[..., 3] = np.where(door, done[..., 3], 0)
+    Image.fromarray(a[y0:y1, x0:x1]).save(os.path.join(DIR, 'door.webp'), 'WEBP', quality=92)
+    gap = np.zeros_like(done)
+    gap[..., :3] = (58, 36, 18)
+    gap[..., 3] = np.where(door, 255, 0)
+    Image.fromarray(gap[y0:y1, x0:x1]).save(os.path.join(DIR, 'door_gap.webp'), 'WEBP', quality=92)
+    out['doorBox'] = [x0, y0, x1 - x0, y1 - y0]
+    # тёплый свет в окне: только стёкла (голубые), мягкий край
+    H, S, V = hsv(done[..., :3].astype(np.float32))
+    glass = (H > 180) & (H < 220) & (S > 0.25) & P['window']
+    soft = gauss(dilate(glass, 1), 2.0)
+    light = np.zeros_like(done)
+    light[..., :3] = (255, 214, 110)
+    light[..., 3] = np.clip(soft * 255, 0, 255).astype(np.uint8)
+    ys, xs = np.where(P['window'])
+    wx0, wy0, wx1, wy1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    Image.fromarray(light[wy0:wy1, wx0:wx1]).save(os.path.join(DIR, 'window_light.webp'), 'WEBP', quality=92)
+    out['windowBox'] = [wx0, wy0, wx1 - wx0, wy1 - wy0]
+    ys, xs = np.where(P['chimney'])
+    out['chimneyTop'] = [int(xs.mean()), int(ys.min())]
+    ys, xs = np.where(P['roof'])
+    top = ys.min()
+    out['roofTop'] = [int(xs[ys < top + 6].mean()), int(top)]
+    path = os.path.join(ROOT, 'src/meta/house-parts.json')
+    with open(path, 'w') as fh:
+        fh.write(json.dumps(out, separators=(',', ':')) + '\n')
+    print('зоны:', path, {k: len(v) for k, v in out.items() if isinstance(v, list) and v and isinstance(v[0], list)})
+
+
+def bike():
+    """Колёса велосипеда: середина колеса крутится в плоскости колеса, рама над ней стоит на месте."""
+    import json
+    im = np.asarray(Image.open(os.path.join(DIR, 'bike.webp')).convert('RGBA'))
+    rgb, al = im[..., :3], im[..., 3]
+    hsv8 = cv2.cvtColor(np.ascontiguousarray(rgb[..., ::-1]), cv2.COLOR_BGR2HSV).astype(int)
+    hh, ss, vv = hsv8[..., 0], hsv8[..., 1], hsv8[..., 2]
+    tire = (vv < 140) & (ss > 50) & (hh > 100) & (hh < 130) & (al > 128)
+    frame = dilate((ss > 110) & (vv > 140) & (al > 128), 2)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(tire.astype(np.uint8))
+    comps = sorted(np.argsort(-st[1:, 4])[:2] + 1, key=lambda i: st[i, 0])  # слева направо
+    out = []
+    clear = np.zeros(al.shape, bool)
+    for wi, ci in enumerate(comps, 1):
+        # шина → внешний эллипс; середина колеса — светлое внутри него (рама и шина не в счёт)
+        eo = cv2.fitEllipse(cv2.convexHull(np.column_stack(np.where(lab == ci))[:, ::-1].astype(np.float32)))
+        outer = np.zeros(al.shape, np.uint8)
+        cv2.ellipse(outer, eo, 1, -1)
+        light = (outer > 0) & ~tire & ~frame & (vv > 150) & (ss < 80) & (al > 128)
+        nn, l2, s2, _ = cv2.connectedComponentsWithStats(light.astype(np.uint8))
+        hole = l2 == (np.argmax(s2[1:, 4]) + 1)
+        (cx, cy), (ew, eh), ang = cv2.fitEllipse(cv2.convexHull(np.column_stack(np.where(hole))[:, ::-1].astype(np.float32)))
+        ew, eh = ew + 3, eh + 3  # до края шины, без щели
+        inner = np.zeros(al.shape, np.uint8)
+        cv2.ellipse(inner, ((cx, cy), (ew, eh), ang), 1, -1)
+        inner = inner > 0
+        # круг ↔ эллипс колеса
+        t = np.deg2rad(ang)
+        R = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+        M = R @ np.diag([ew / 2, eh / 2])  # единичный круг → эллипс
+        N = 256
+        # картинка колеса в круге N×N (развёрнутая в плоскость колеса)
+        A = np.hstack([M * (2 / N), np.array([[cx], [cy]]) - M @ np.array([[1], [1]])])  # круг (px) → картинка
+        warp = lambda img, flags=cv2.INTER_LINEAR: cv2.warpAffine(img, A, (N, N), flags=flags | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        # премультиплицированный RGBA, чтобы прозрачные щели между спицами не давали каймы
+        pm = np.dstack([rgb.astype(np.float32) * (al[..., None] / 255.), al.astype(np.float32)])
+        c_pm = warp(np.ascontiguousarray(pm))
+        c_hole = warp((frame & inner).astype(np.uint8) * 255, cv2.INTER_NEAREST) > 0
+        yy, xx = np.mgrid[0:N, 0:N]
+        rr = np.hypot(xx - N / 2 + .5, yy - N / 2 + .5)
+        circle = rr < N / 2 - 1
+        ctr = (N / 2 - .5, N / 2 - .5)
+        # число спиц: поворот на 360/k лучше всего совпадает сам с собой
+        best = None
+        for k in range(4, 13):
+            Rm = cv2.getRotationMatrix2D(ctr, 360 / k, 1)
+            rot = cv2.warpAffine(c_pm, Rm, (N, N))
+            rh = cv2.warpAffine(c_hole.astype(np.uint8), Rm, (N, N), borderValue=1) > 0
+            ok = circle & ~c_hole & ~rh & (rr < N / 2 - 8) & (rr > 12)
+            d = np.abs(rot - c_pm)[ok].mean()
+            if best is None or d < best[0]:
+                best = (d, k)
+        k = best[1]
+        # закрытое рамой — по симметрии спиц
+        fill = c_pm.copy()
+        left = c_hole.copy()
+        for j in range(1, k):
+            Rm = cv2.getRotationMatrix2D(ctr, 360 * j / k, 1)
+            rot = cv2.warpAffine(c_pm, Rm, (N, N))
+            rh = cv2.warpAffine(c_hole.astype(np.uint8), Rm, (N, N), borderValue=1) > 0
+            take = left & ~rh
+            fill[take] = rot[take]
+            left &= ~take
+        if left.any():  # середина (под втулкой) — по соседям
+            lm = dilate(left, 2).astype(np.uint8)
+            fill = np.dstack([cv2.inpaint(np.clip(fill[..., :3], 0, 255).astype(np.uint8), lm, 5, cv2.INPAINT_TELEA).astype(np.float32),
+                              np.where(lm > 0, 255, fill[..., 3])])
+        # кадр колеса: bbox эллипса + 2; круг → кадр
+        ys, xs = np.where(inner)
+        x0, y0, x1, y1 = xs.min() - 2, ys.min() - 2, xs.max() + 3, ys.max() + 3
+        to_crop = (np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1]]) @ np.vstack([A, [0, 0, 1]]))[:2]
+        wh = (int(x1 - x0), int(y1 - y0))
+        w_pm = cv2.warpAffine(fill, to_crop, wh, flags=cv2.INTER_LINEAR)
+        edge = cv2.warpAffine(gauss(circle, .8), to_crop, wh, flags=cv2.INTER_LINEAR)
+        a = np.clip(w_pm[..., 3] * edge, 0, 255)
+        col = np.where(w_pm[..., 3:4] > 1, w_pm[..., :3] / np.maximum(w_pm[..., 3:4], 1) * 255, 0)
+        wheel = np.dstack([np.clip(col, 0, 255), a]).astype(np.uint8)
+        Image.fromarray(wheel).save(os.path.join(DIR, f'bike_wheel{wi}.webp'), 'WEBP', quality=92, method=6)
+        clear |= erode(inner, 1) & ~frame
+        out.append({'box': [int(x0), int(y0), int(x1 - x0), int(y1 - y0)], 'c': [round(cx - x0, 1), round(cy - y0, 1)],
+                    'angle': round(ang, 2), 'k': round(eh / ew, 4), 'spokes': k})
+        print(f'колесо {wi}: центр ({cx:.0f}, {cy:.0f}), оси {ew:.0f}×{eh:.0f}, наклон {ang:.1f}°, спиц {k}, под рамой {int(c_hole.sum())} px')
+    # велосипед без середины колёс (рама остаётся): во время оживления колёса лежат под ним
+    spin = im.copy()
+    spin[..., 3] = (spin[..., 3] * (1 - np.clip(gauss(clear, .6), 0, 1))).astype(np.uint8)
+    Image.fromarray(spin).save(os.path.join(DIR, 'bike_spin.webp'), 'WEBP', quality=92, method=6)
+    path = os.path.join(ROOT, 'src/meta/bike-wheels.json')
+    with open(path, 'w') as fh:
+        fh.write(json.dumps(out, separators=(',', ':')) + '\n')
+
+
 def main():
+    if '--bike' in sys.argv:
+        bike()
+        return
     done = np.asarray(Image.open(os.path.join(DIR, 'house_done.webp')).convert('RGBA'))
     P = parts(done)
+    if '--zones' in sys.argv:
+        zones(done, P)
+        return
     if '--check' in sys.argv:
         mine = np.asarray(pale(done, P['top'])).astype(int)
         ref = np.asarray(Image.open(os.path.join(DIR, 'house_35.webp')).convert('RGBA')).astype(int)
