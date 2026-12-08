@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDbForTests } from '../src/progress/db.ts';
 import {
   HOUSE_STATES, LINES, MyHome, THINGS, TOTAL_COINS, TOTAL_THINGS, addCoin, allDone, choose, coinLine, houseImage,
-  initialState, lowerTitle, needsChoice, offer, type MyHomeState,
+  initialState, lowerTitle, needsChoice, offer, sfx, SFX_IDS, type MyHomeState,
 } from '../src/meta/myhome.ts';
 
 const coins = (s: MyHomeState, n: number) => Array.from({ length: n }).reduce<MyHomeState>((x) => addCoin(x, 1), s);
@@ -144,6 +144,15 @@ describe('реплики Мо', () => {
       LINES.house, LINES.oneMoreCoin, LINES.halfway, LINES.oneMoreToGo, LINES.wellDone, LINES.hello,
     ];
     const missing = all.filter((l) => !existsSync(join(import.meta.dirname, '..', l.audio))).map((l) => l.audio);
+    expect(missing).toEqual([]);
+  });
+
+  it('звуки двора: 17 файлов, у всех вещей кроме стен, плюс монета и покупка', () => {
+    expect(SFX_IDS.length).toBe(17);
+    expect(sfx('walls')).toBeUndefined();
+    expect(Object.keys(THINGS).filter((id) => !sfx(id))).toEqual(['walls']);
+    expect([sfx('coin'), sfx('buy')]).toEqual(['assets/myhome/audio/sfx_coin.mp3', 'assets/myhome/audio/sfx_buy.mp3']);
+    const missing = SFX_IDS.map((id) => sfx(id)!).filter((f) => !existsSync(join(import.meta.dirname, '..', f)));
     expect(missing).toEqual([]);
   });
 });

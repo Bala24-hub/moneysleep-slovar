@@ -1,7 +1,9 @@
 // Глава 1 «My Home» v2: полный путь в браузере — от стен до машины, 41 монета.
 // Монета приходит (как после занятия), ребёнок возвращается на экран желания, события проигрываются;
-// на экране выбора жмём Choose. Проверяется: каждое событие играет свой файл, пузырь совпадает со звуком,
-// все файлы есть, прогресс переживает перезапуск.  node scripts/e2e-myhome.mjs [url]   (нужен npm run dev)
+// на экране выбора жмём Choose. Проверяется: каждое событие играет свой файл, эффект звучит перед репликой
+// (монета — sfx_coin на каждую, покупка — sfx_buy), пузырь появляется вместе с голосом и совпадает с ним,
+// все файлы есть, прогресс переживает перезапуск; в конце — тап по каждой вещи (sfx_<id>, затем «My X.»).
+//   node scripts/e2e-myhome.mjs [url]   (нужен npm run dev)
 import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -15,14 +17,19 @@ p.on('pageerror', (e) => errors.push(e.message));
 async function boot() {
   await p.goto(APP);
   await p.waitForFunction(() => !!window.__ms);
-  // звук: записываем, что играет и что в пузыре в этот момент (сам звук не ждём — быстрый прогон)
+  // звук: записываем каждый сегмент и что в пузыре в момент его начала (сам звук не ждём — быстрый прогон)
   await p.evaluate(() => {
     const app = window.__ms.app;
     window.__log = window.__log ?? [];
-    app.audio.play = async (segs) => {
-      const bub = document.querySelector('.screen.mh:not(.screen-out) .mh-bub2 span')?.textContent ?? null;
-      window.__log.push({ bub, segs: segs.map((s) => ({ url: s.url, text: s.text })) });
-      await new Promise((r) => setTimeout(r, 40));
+    app.audio.play = async (segs, onSeg) => {
+      const rec = [];
+      for (let i = 0; i < segs.length; i++) {
+        onSeg?.(i);
+        const bub = document.querySelector('.screen.mh:not(.screen-out) .mh-bub2 span')?.textContent ?? null;
+        rec.push({ url: segs[i].url, text: segs[i].text, bub });
+        await new Promise((r) => setTimeout(r, 30));
+      }
+      window.__log.push(rec);
       return true;
     };
   });
@@ -76,19 +83,47 @@ while (true) {
   await p.waitForTimeout(700);
 }
 const st = await p.evaluate(() => window.__ms.app.meta.state);
-const log = await p.evaluate(() => window.__log);
 console.log('монет:', coins, 'earned:', st.earned, 'куплено:', st.bought.length, '— порядок:', st.bought.map((b) => b.id).join(' '));
-// пузырь = текст последнего сегмента; у каждой реплики файл
+
+// тап по каждой вещи на экране «всё куплено»
+const n0 = await p.evaluate(() => window.__log.length);
+const tapped = [];
+for (const id of ['walls', 'door', 'window', 'roof', 'chimney', 'flowers', 'mailbox', 'fence', 'doghouse', 'puppy', 'bench', 'lamp', 'apple_tree', 'telescope', 'bike', 'car']) {
+  const pt = await p.evaluate((id) => {
+    const scr = document.querySelector('.screen.mh:not(.screen-out) .mh-scr');
+    const el = scr.querySelector(`polygon[data-part="${id}"]`) ?? [...scr.querySelectorAll('img.mh-tap')].find((i) => i.src.includes(`/${id}.webp`));
+    const r = el.getBoundingClientRect();
+    for (let fy = 0.5; fy < 0.95; fy += 0.07) for (let fx = 0.3; fx < 0.75; fx += 0.07) {
+      const x = r.left + r.width * fx, y = r.top + r.height * fy;
+      if (document.elementFromPoint(x, y) === el) return { x, y };
+    }
+    return null;
+  }, id);
+  const k = await p.evaluate(() => window.__log.length);
+  await p.mouse.click(pt.x, pt.y);
+  await p.waitForFunction((k) => window.__log.length > k && !document.querySelector('.mh-bub2') && !document.querySelector('.mh-live'), k, { timeout: 10000 });
+  await p.waitForTimeout(900); // оживление закончилось — экран снова принимает тапы
+  tapped.push(id);
+}
+
+const log = await p.evaluate(() => window.__log);
+const file = (u) => (u ? u.split('/').pop() : null);
 let bad = 0;
 const urls = new Set();
-for (const e of log) {
-  const line = e.segs[e.segs.length - 1];
-  if (!line.url || e.bub !== line.text) { bad++; console.log('✗', e); }
-  for (const s of e.segs) if (s.url) urls.add(s.url);
+const calls = log.map((rec) => rec.map((x) => file(x.url)).join(' + '));
+for (const rec of log) {
+  for (const x of rec) if (x.url) urls.add(x.url);
+  const voice = rec.findIndex((x) => x.text);
+  const ok = rec.every((x, i) =>
+    i === voice ? x.url && x.bub === x.text // пузырь появился с голосом и совпадает
+      : x.url && /\/sfx_/.test(x.url) && x.bub === null && (voice < 0 || i < voice)); // эффект до голоса, без пузыря
+  if (!ok) { bad++; console.log('✗', JSON.stringify(rec)); }
 }
-const files = log.map((e) => e.segs.at(-1).url.split('/').pop());
-const count = (re) => files.filter((f) => re.test(f)).length;
-console.log('реплик:', log.length, '| choose:', count(/^mo_choose_/), '| bought:', count(/^mo_my_/), '| coin:', count(/^mo_(one_more_coin|halfway|one_more_to_go)/), '| well done:', count(/^mo_well_done/), '| пузырь ≠ звук:', bad);
+const count = (re) => calls.slice(0, n0).filter((c) => re.test(c)).length;
+console.log('путь:', n0, 'звуков | choose:', count(/^mo_choose_/), '| монета:', count(/^sfx_coin/), '(с репликой:', count(/^sfx_coin\.mp3 \+ mo_/) + ')',
+  '| покупка:', count(/^sfx_buy\.mp3 \+ mo_my_/), '| well done:', count(/mo_well_done/), '| ошибок порядка/пузыря:', bad);
+console.log('тапы:');
+calls.slice(n0).forEach((c, i) => console.log('  ', tapped[i].padEnd(11), c));
 let missing = 0;
 for (const u of urls) {
   const r = await p.request.fetch(new URL(u, APP).href, { method: 'HEAD' });

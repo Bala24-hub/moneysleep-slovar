@@ -100,8 +100,10 @@ export function coinLine(coins: number, price: number): Line {
   return LINES.oneMoreCoin;
 }
 
-/** Звуковой эффект вещи, если файл будет добавлен (играет перед репликой Мо). */
-export const sfx = (id: string) => `${AU}sfx_${id}.mp3`;
+/** Звуковые эффекты (утверждены 08.12.2026): у всех вещей, кроме стен, и общие coin, buy. */
+export const SFX_IDS: readonly string[] = [...HOUSE_PARTS.filter((p) => p !== 'walls'), ...YARD, 'coin', 'buy'];
+/** Файл эффекта или undefined, если у вещи его нет. Играет перед репликой Мо, не одновременно с ней. */
+export const sfx = (id: string): string | undefined => (SFX_IDS.includes(id) ? `${AU}sfx_${id}.mp3` : undefined);
 
 // ---------------------------------------------------------------- состояние
 /** Что видно на экране желания в данный момент. */

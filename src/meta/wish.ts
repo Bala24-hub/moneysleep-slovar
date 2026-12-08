@@ -205,14 +205,15 @@ export class WishScreen extends MetaScreen {
         await this.say(LINES.choose(ev.id));
         break;
       case 'coin': {
-        await this.dropCoin(ev.coins);
-        this.setCount(ev.coins);
-        if (ev.coins < ev.price) await this.say(coinLine(ev.coins, ev.price));
+        // монета падает в ряд со звуком sfx_coin (на каждую), затем реплика Мо, если вещь ещё не набрана
+        const line = ev.coins < ev.price ? coinLine(ev.coins, ev.price) : null;
+        const drop = this.dropCoin(ev.coins).then(() => this.setCount(ev.coins));
+        await Promise.all([drop, line ? this.say(line, sfx('coin')) : this.bubble.effect(sfx('coin'))]);
         break;
       }
       case 'bought':
-        await this.boughtAnim(ev.id, after);
-        await this.say(LINES.bought(ev.id), sfx(ev.id));
+        // появление с искрами под sfx_buy, затем «My puppy!»
+        await Promise.all([this.boughtAnim(ev.id, after), this.say(LINES.bought(ev.id), sfx('buy'))]);
         this.mo.setAttribute('src', A('assets/myhome/mo_wave.webp'));
         break;
       case 'chapterDone':

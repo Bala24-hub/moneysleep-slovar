@@ -4,17 +4,6 @@ import { h } from '../ui/dom.ts';
 import { A, SPK } from './base.ts';
 import type { Line } from './myhome.ts';
 
-const known = new Map<string, Promise<boolean>>();
-/** Есть ли файл (для необязательных звуковых эффектов sfx_<id>.mp3). */
-export function audioExists(path: string): Promise<boolean> {
-  let p = known.get(path);
-  if (!p) {
-    p = fetch(A(path), { method: 'HEAD' }).then((r) => r.ok && !(r.headers.get('content-type') ?? '').includes('text/html'), () => false);
-    known.set(path, p);
-  }
-  return p;
-}
-
 export interface Anchor {
   /** Куда смотрит хвостик пузыря (кадр 393×760). */
   x: number;
@@ -27,18 +16,34 @@ export class Bubble {
 
   constructor(private host: HTMLElement, private app: App) {}
 
-  /** Показать реплику и проиграть её звук (перед ним — эффект, если файл есть). Ждёт конца звука. */
+  /**
+   * Реплика Мо: сначала звуковой эффект (если файл есть), затем голос; пузырь появляется вместе с голосом,
+   * не раньше, и прячется после него. Ждёт конца звука.
+   */
   async say(line: Line, at: Anchor, opts: { sfx?: string } = {}): Promise<void> {
     const my = ++this.token;
     this.app.audio.unlock();
-    this.show(line.text, at);
+    this.el?.remove();
+    this.el = null;
     const segs = [];
-    if (opts.sfx && (await audioExists(opts.sfx))) segs.push({ url: A(opts.sfx), text: '' });
+    if (opts.sfx) segs.push({ url: A(opts.sfx), text: '' });
     segs.push({ url: A(line.audio), text: line.text });
-    await this.app.audio.play(segs);
+    const voice = segs.length - 1;
+    await this.app.audio.play(segs, (i) => {
+      if (i === voice && my === this.token) this.show(line.text, at);
+    });
     if (my !== this.token) return;
     await new Promise((r) => setTimeout(r, 700));
     if (my === this.token) this.hide();
+  }
+
+  /** Только звуковой эффект (монета без реплики). */
+  async effect(path?: string): Promise<void> {
+    ++this.token;
+    this.app.audio.unlock();
+    this.el?.remove();
+    this.el = null;
+    if (path) await this.app.audio.play([{ url: A(path), text: '' }]);
   }
 
   show(text: string, at: Anchor) {
