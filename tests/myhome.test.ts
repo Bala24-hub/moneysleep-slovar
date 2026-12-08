@@ -147,15 +147,16 @@ describe('реплики Мо', () => {
     expect(missing).toEqual([]);
   });
 
-  it('озвучка двора (tools/voice): 50 реплик, по одной на файл, файлы есть, «My X.» с точкой', () => {
+  it('озвучка (tools/voice): 50 реплик двора и точка карты, по одной на файл, файлы есть, «My X.» с точкой', () => {
     const v = voiceLines();
-    expect(v.length).toBe(50);
-    expect(new Set(v.map((l) => l.audio)).size).toBe(50);
+    expect(v.length).toBe(51);
+    expect(new Set(v.map((l) => l.audio)).size).toBe(51);
     expect(v.filter((l) => !existsSync(join(import.meta.dirname, '..', l.audio)))).toEqual([]);
     const byFile = new Map(v.map((l) => [l.audio, l.text]));
     expect(byFile.get(LINES.my('puppy').audio)).toBe('My puppy.');
     expect(byFile.get(LINES.bought('car').audio)).toBe('My car!');
     expect(byFile.get('assets/myhome/audio/mo_a_coin.mp3')).toBe('A coin!');
+    expect(byFile.get('assets/myhome/audio/mo_point1_we_are_here.mp3')).toBe('We are here!');
     // каждая реплика, которую говорит приложение, озвучена тем же текстом (кроме «My X!» при покупке — тот же файл)
     for (const id of Object.keys(THINGS)) {
       expect(byFile.get(LINES.choose(id).audio)).toBe(LINES.choose(id).text);

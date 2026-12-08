@@ -1,6 +1,6 @@
 {
   "voiceId": "VZecfgmpcTkkHNOiQKWr",
-  "modelId": "eleven_multilingual_v2",
+  "modelId": "eleven_v4",
   "outputFormat": "mp3_44100_128",
   "targetLufs": -16,
   "peakLimit": 0.84,

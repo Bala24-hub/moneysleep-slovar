@@ -66,6 +66,8 @@ const num = (n: string, d: number) => {
 };
 const YES = flag('--yes');
 const MAX = num('--max-chars', CFG.maxChars);
+/** Лимит кредитов по ответам API (заголовок character-cost); перед каждой строкой — с запасом «1 знак = 1 кредит». */
+const MAX_CREDITS = num('--max-credits', Infinity);
 const ONLY = list('--only');
 const FORCE = new Set(list('--force') ?? []);
 /** Реплики двора: не языковой пакет, а свой источник (assets/myhome/audio). */
@@ -106,15 +108,16 @@ function source(lang: string): Src[] {
 }
 
 /**
- * Пакеты: озвучить, если файла нет (готовые файлы не трогаем без --force).
- * Двор: озвучить всё, что ещё не озвучено этим скриптом текущим голосом и моделью с тем же текстом
- * (старые файлы двора записаны другим голосом — они перезаписываются; прерванный прогон продолжается с места).
+ * Озвучить, если файла нет или он записан этим скриптом другим голосом, моделью или текстом (по журналу).
+ * Готовые файлы пакетов без журнала — эталон из ассетов, их не трогаем без --force.
+ * Двор: файлы без журнала — старая запись другим голосом, они перезаписываются. Прерванный прогон продолжается с места.
  */
 function needed(lang: string, x: Src, log: Log): boolean {
   if (!existsSync(join(ROOT, x.file)) || FORCE.has(x.id)) return true;
-  if (lang !== MYHOME) return false;
   const e = log[x.id];
-  return !e || e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text;
+  // файл без записи в журнале: в пакетах это готовые ассеты (эталон, не трогаем), во дворе — старая запись другим голосом
+  if (!e) return lang === MYHOME;
+  return e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text;
 }
 
 function plan(lang: string): { items: Item[]; noText: string[] } {
@@ -352,7 +355,7 @@ async function main() {
     all.push(...items);
   }
   const total = all.reduce((s, x) => s + x.chars, 0);
-  console.log(`\nИтого: ${all.length} строк, ${total} знаков ≈ ${total} кредитов (1 знак = 1 кредит). Лимит --max-chars ${MAX}.`);
+  console.log(`\nИтого: ${all.length} строк, ${total} знаков ≈ ${Math.ceil(total / 2)} кредитов (ElevenLabs списывает около 0,5 кредита за знак). Лимит --max-chars ${MAX}${Number.isFinite(MAX_CREDITS) ? `, --max-credits ${MAX_CREDITS}` : ''}.`);
 
   if (!YES) {
     console.log('Сухой прогон: ничего не отправлено и не потрачено. Для генерации добавьте --yes.');
@@ -366,15 +369,16 @@ async function main() {
   }
 
   let spent = 0;
-  let apiCost = 0;
+  let apiCost = 0; // по ответам API; если заголовка нет — считаем знаки
   let done = 0;
   const touched = new Set<string>();
   const tmp = mkdtempSync(join(tmpdir(), 'ms-tts-'));
   try {
     for (const x of all) {
+      if (apiCost + x.chars > MAX_CREDITS) throw new Stop(`дальше лимит кредитов: списано ${apiCost}, следующая строка до ${x.chars}, лимит --max-credits ${MAX_CREDITS}`);
       const { audio, cost } = await tts(x.text);
       spent += x.chars;
-      if (cost != null) apiCost += cost;
+      apiCost += cost ?? x.chars;
       const raw = join(tmp, 'raw.mp3');
       writeFileSync(raw, audio);
       const final = join(ROOT, x.file);
@@ -396,7 +400,7 @@ async function main() {
     process.exitCode = 1;
   } finally {
     rmSync(tmp, { recursive: true, force: true });
-    console.log(`\nСгенерировано файлов: ${done} из ${all.length}; знаков отправлено: ${spent}${apiCost ? `; по ответу API списано: ${apiCost}` : ''}.`);
+    console.log(`\nСгенерировано файлов: ${done} из ${all.length}; знаков отправлено: ${spent}; по ответу API списано: ${apiCost}.`);
     for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
     const packs = [...touched].filter((l) => l !== MYHOME);
     if (packs.length) {

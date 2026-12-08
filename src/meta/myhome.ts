@@ -58,6 +58,8 @@ export const CHAPTER1 = {
   mapSub: 'Learn, play and build with Mo.',
   /** Голос Мо на точке карты; для следующих точек меняется только этот файл. */
   pointAudio: `${AU}mo_point1_we_are_here.mp3`,
+  /** Текст этой реплики (Герхард, 08.12.2026) — для озвучки. */
+  pointText: 'We are here!',
   next: 'My Farm',
 };
 
@@ -97,7 +99,7 @@ export const LINES = {
 };
 
 /**
- * Все 50 реплик двора для озвучки (tools/voice, источник myhome): по одной на файл.
+ * Все реплики Мо главы для озвучки (tools/voice, источник myhome): 50 реплик двора и точка карты, по одной на файл.
  * «My X.» и «My X!» при покупке — один файл, он озвучен с точкой; у машины покупка — свой файл «My car!».
  */
 export function voiceLines(): Line[] {
@@ -114,6 +116,7 @@ export function voiceLines(): Line[] {
     LINES.wellDone,
     LINES.hello,
     LINES.aCoin,
+    { text: CHAPTER1.pointText, audio: CHAPTER1.pointAudio },
   ];
 }
 
