@@ -1,0 +1,56 @@
+{
+  "voiceId": "VZecfgmpcTkkHNOiQKWr",
+  "modelId": "eleven_v4",
+  "prefix": "",
+  "apiCost": 36,
+  "items": [
+    {
+      "file": "A_1.mp3",
+      "text": "Show me the fridge!",
+      "sent": "Show me the fridge!",
+      "chars": 19,
+      "cost": 9,
+      "lufs": -16
+    },
+    {
+      "file": "A_2.mp3",
+      "text": "Where's the cup?",
+      "sent": "Where's the cup?",
+      "chars": 16,
+      "cost": 8,
+      "lufs": -16.2
+    },
+    {
+      "file": "A_3.mp3",
+      "text": "Try again.",
+      "sent": "Try again.",
+      "chars": 10,
+      "cost": 5,
+      "lufs": -16
+    },
+    {
+      "file": "A_4.mp3",
+      "text": "a fridge",
+      "sent": "a fridge",
+      "chars": 8,
+      "cost": 4,
+      "lufs": -16.1
+    },
+    {
+      "file": "A_5.mp3",
+      "text": "What's next?",
+      "sent": "What's next?",
+      "chars": 12,
+      "cost": 6,
+      "lufs": -16
+    },
+    {
+      "file": "A_6.mp3",
+      "text": "My puppy.",
+      "sent": "My puppy.",
+      "chars": 9,
+      "cost": 4,
+      "lufs": -16.1
+    }
+  ]
+}

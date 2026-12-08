@@ -6,6 +6,8 @@
 //   npm run voice -- --force mo.thank_you --yes     перезаписать эти id, даже если файл есть
 //   npm run voice -- --lang myhome                  реплики двора (assets/myhome/audio, тексты из src/meta/myhome.ts)
 //   npm run voice -- --ping                         проверка связи и ключа без кредитов (пустой текст)
+//   npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --prefix "[warmly] " --texts "Hi!|Try again." --yes
+//                                                   проба в тестовую папку (ассеты не трогает): <name>_1.mp3 …, <name>.json, <name>_all.mp3
 //
 // Ключа в коде нет: прокси среды подставляет заголовок xi-api-key для api.elevenlabs.io (сетевой секрет).
 // NODE_USE_ENV_PROXY=1 (в npm-скрипте) — чтобы fetch в Node ходил через HTTPS_PROXY.
@@ -70,6 +72,13 @@ const FORCE = new Set(list('--force') ?? []);
 const MYHOME = 'myhome';
 const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME];
 const PING = flag('--ping');
+/** Значение флага как есть (без разбиения по запятым): для --texts и --prefix. */
+const raw = (n: string): string | null => {
+  const i = argv.indexOf(n);
+  return i >= 0 && i + 1 < argv.length ? argv[i + 1] : null;
+};
+const SAMPLE = raw('--sample');
+const MODEL = raw('--model') ?? CFG.modelId;
 /** Только обработать уже лежащие файлы (обрезка + громкость), без ElevenLabs и без кредитов. */
 const RESHAPE = list('--reshape');
 const chars = (t: string) => [...t].length;
@@ -139,7 +148,7 @@ function netCause(e: unknown): string {
   return parts.join(' → ');
 }
 
-async function tts(text: string): Promise<{ audio: Buffer; cost: number | null }> {
+async function tts(text: string, model = CFG.modelId): Promise<{ audio: Buffer; cost: number | null }> {
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}?output_format=${CFG.outputFormat}`;
   for (let attempt = 1; ; attempt++) {
     let res: Response;
@@ -147,7 +156,7 @@ async function tts(text: string): Promise<{ audio: Buffer; cost: number | null }
       res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
-        body: JSON.stringify({ text, model_id: CFG.modelId }),
+        body: JSON.stringify({ text, model_id: model }),
       });
     } catch (e) {
       throw new Stop(`нет связи с api.elevenlabs.io (${netCause(e)}).\n${CLOSED}`);
@@ -274,9 +283,62 @@ async function reshapeExisting(ids: string[]) {
   console.log(`Обработано файлов: ${n}. Запросов к ElevenLabs: 0, кредиты не тратились.`);
 }
 
+// ---------------------------------------------------------------- проба
+/**
+ * --sample <папка>: озвучить --texts "a|b|…" моделью --model с префиксом --prefix в тестовую папку под docs/audio-preview/.
+ * Обработка обычная (обрезка, громкость); ассеты, журнал и дорожки рта не трогаются. Стоп, если по ответу API списано больше --max-chars.
+ */
+async function sample(dir: string) {
+  const out = join(ROOT, dir);
+  if (!out.startsWith(join(ROOT, 'docs/audio-preview') + '/')) throw new Error('--sample пишет только в docs/audio-preview/<папка>');
+  const name = raw('--name') ?? 'S';
+  const prefix = raw('--prefix') ?? '';
+  const texts = (raw('--texts') ?? '').split('|').map((t) => t.trim()).filter(Boolean);
+  if (!texts.length) throw new Error('нет --texts "строка 1|строка 2"');
+  const sent = texts.map((t) => prefix + t);
+  const total = sent.reduce((n, t) => n + chars(t), 0);
+  console.log(`Проба ${name}: голос ${CFG.voiceId} · модель ${MODEL} · префикс ${JSON.stringify(prefix)} → ${dir}`);
+  sent.forEach((t, i) => console.log(`  ${name}_${i + 1}  ${String(chars(t)).padStart(3)}  ${t}`));
+  console.log(`Итого: ${sent.length} строк, ${total} знаков. Лимит --max-chars ${MAX}.`);
+  if (!YES) return console.log('Сухой прогон: ничего не отправлено. Для генерации добавьте --yes.');
+  if (total > MAX) {
+    process.exitCode = 2;
+    return console.log(`Стоп: ${total} знаков больше лимита ${MAX}.`);
+  }
+  mkdirSync(out, { recursive: true });
+  const tmp = mkdtempSync(join(tmpdir(), 'ms-sample-'));
+  const items: { file: string; text: string; sent: string; chars: number; cost: number | null; lufs: number }[] = [];
+  let apiCost = 0;
+  try {
+    for (const [i, t] of sent.entries()) {
+      const { audio, cost } = await tts(t, MODEL);
+      if (cost != null) apiCost += cost;
+      const rawFile = join(tmp, 'raw.mp3');
+      writeFileSync(rawFile, audio);
+      const file = `${name}_${i + 1}.mp3`;
+      const lufs = await shape(rawFile, join(out, file), CFG);
+      items.push({ file, text: texts[i], sent: t, chars: chars(t), cost, lufs });
+      console.log(`  ✓ ${file} (${chars(t)} зн., по API ${cost ?? '?'}, ${lufs.toFixed(1)} LUFS)`);
+      if (apiCost > MAX) throw new Stop(`по ответу API списано ${apiCost}, больше лимита ${MAX}`);
+    }
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    console.log(`\nОстановлено: ${e.message}`);
+    process.exitCode = 1;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+    if (items.length) {
+      writeFileSync(join(out, `${name}.json`), JSON.stringify({ voiceId: CFG.voiceId, modelId: MODEL, prefix, apiCost, items }, null, 2) + '\n');
+      await concatWithGaps(items.map((x) => join(out, x.file)), join(out, `${name}_all.mp3`), CFG.previewGapSec);
+    }
+    console.log(`\nГотово ${items.length} из ${sent.length}; знаков отправлено ${items.reduce((n, x) => n + x.chars, 0)}; по ответу API списано ${apiCost}.`);
+  }
+}
+
 // ---------------------------------------------------------------- main
 async function main() {
   if (PING) return ping();
+  if (SAMPLE) return sample(SAMPLE);
   if (RESHAPE) return reshapeExisting(RESHAPE);
   console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}`);
   const all: Item[] = [];

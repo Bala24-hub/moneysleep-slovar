@@ -1,0 +1,56 @@
+{
+  "voiceId": "VZecfgmpcTkkHNOiQKWr",
+  "modelId": "eleven_v4",
+  "prefix": "[warmly] ",
+  "apiCost": 62,
+  "items": [
+    {
+      "file": "B_1.mp3",
+      "text": "Show me the fridge!",
+      "sent": "[warmly] Show me the fridge!",
+      "chars": 28,
+      "cost": 14,
+      "lufs": -16
+    },
+    {
+      "file": "B_2.mp3",
+      "text": "Where's the cup?",
+      "sent": "[warmly] Where's the cup?",
+      "chars": 25,
+      "cost": 12,
+      "lufs": -16.1
+    },
+    {
+      "file": "B_3.mp3",
+      "text": "Try again.",
+      "sent": "[warmly] Try again.",
+      "chars": 19,
+      "cost": 9,
+      "lufs": -16
+    },
+    {
+      "file": "B_4.mp3",
+      "text": "a fridge",
+      "sent": "[warmly] a fridge",
+      "chars": 17,
+      "cost": 8,
+      "lufs": -16
+    },
+    {
+      "file": "B_5.mp3",
+      "text": "What's next?",
+      "sent": "[warmly] What's next?",
+      "chars": 21,
+      "cost": 10,
+      "lufs": -16
+    },
+    {
+      "file": "B_6.mp3",
+      "text": "My puppy.",
+      "sent": "[warmly] My puppy.",
+      "chars": 18,
+      "cost": 9,
+      "lufs": -16.1
+    }
+  ]
+}
