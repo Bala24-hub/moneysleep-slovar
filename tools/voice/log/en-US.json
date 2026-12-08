@@ -28,8 +28,10 @@
     "chars": 13,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:33:35.218Z"
+    "lufs": -16.1,
+    "at": "2026-12-08T21:49:13.930Z",
+    "f0": 102,
+    "take": "1/3"
   },
   "form.kitchen.kitchen_towel": {
     "text": "a kitchen towel",
@@ -37,7 +39,9 @@
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:33:36.039Z"
+    "at": "2026-12-08T21:49:28.525Z",
+    "f0": 114,
+    "take": "1/3"
   },
   "kitchen.chair": {
     "text": "chair",
@@ -45,7 +49,9 @@
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:33:36.712Z"
+    "at": "2026-12-08T21:49:56.973Z",
+    "f0": 139,
+    "take": "1/3"
   },
   "form.kitchen.chair": {
     "text": "a chair",
@@ -60,8 +66,10 @@
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.3,
-    "at": "2026-12-08T21:33:38.320Z"
+    "lufs": -16.2,
+    "at": "2026-12-08T21:49:16.941Z",
+    "f0": 104,
+    "take": "1/3"
   },
   "form.kitchen.table": {
     "text": "a table",
@@ -84,16 +92,20 @@
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.6,
-    "at": "2026-12-08T21:33:40.633Z"
+    "lufs": -16.5,
+    "at": "2026-12-08T21:50:13.736Z",
+    "f0": 181,
+    "take": "1/1"
   },
   "kitchen.stove": {
     "text": "stove",
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:33:41.346Z"
+    "lufs": -16.1,
+    "at": "2026-12-08T21:49:19.865Z",
+    "f0": 140,
+    "take": "3/3"
   },
   "form.kitchen.stove": {
     "text": "a stove",
@@ -108,8 +120,10 @@
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:33:43.010Z"
+    "lufs": -16.3,
+    "at": "2026-12-08T21:49:10.956Z",
+    "f0": 111,
+    "take": "3/3"
   },
   "form.kitchen.oven": {
     "text": "an oven",
@@ -125,7 +139,9 @@
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:33:44.523Z"
+    "at": "2026-12-08T21:49:49.922Z",
+    "f0": 136,
+    "take": "1/3"
   },
   "form.kitchen.window": {
     "text": "a window",
@@ -165,7 +181,9 @@
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:33:49.467Z"
+    "at": "2026-12-08T21:49:22.668Z",
+    "f0": 109,
+    "take": "2/3"
   },
   "form.kitchen.spoon": {
     "text": "a spoon",
@@ -245,15 +263,19 @@
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:33:57.281Z"
+    "at": "2026-12-08T21:49:44.234Z",
+    "f0": 115,
+    "take": "2/3"
   },
   "form.kitchen.cutting_board": {
     "text": "a cutting board",
     "chars": 15,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:33:58.123Z"
+    "lufs": -16,
+    "at": "2026-12-08T21:50:03.010Z",
+    "f0": 141,
+    "take": "1/3"
   },
   "kitchen.trash_can": {
     "text": "trash can",
@@ -268,16 +290,20 @@
     "chars": 11,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:33:59.866Z"
+    "lufs": -16,
+    "at": "2026-12-08T21:49:54.481Z",
+    "f0": 193,
+    "take": "2/2"
   },
   "kitchen.dishwasher": {
     "text": "dishwasher",
     "chars": 10,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:34:00.763Z"
+    "lufs": -16,
+    "at": "2026-12-08T21:49:41.568Z",
+    "f0": 133,
+    "take": "3/3"
   },
   "form.kitchen.dishwasher": {
     "text": "a dishwasher",
@@ -292,8 +318,10 @@
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.3,
-    "at": "2026-12-08T21:34:02.554Z"
+    "lufs": -16.4,
+    "at": "2026-12-08T21:50:08.290Z",
+    "f0": 169,
+    "take": "1/3"
   },
   "form.kitchen.sink": {
     "text": "a sink",
@@ -324,8 +352,10 @@
     "chars": 6,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:34:06.002Z"
+    "lufs": -16.2,
+    "at": "2026-12-08T21:50:05.597Z",
+    "f0": 158,
+    "take": "3/3"
   },
   "form.bathroom.shower": {
     "text": "a shower",
@@ -421,7 +451,9 @@
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:34:16.204Z"
+    "at": "2026-12-08T21:50:12.757Z",
+    "f0": 154,
+    "take": "1/2"
   },
   "form.bathroom.bath_mat": {
     "text": "a bath mat",
@@ -452,8 +484,10 @@
     "chars": 5,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:34:19.455Z"
+    "lufs": -16.1,
+    "at": "2026-12-08T21:49:35.135Z",
+    "f0": 157,
+    "take": "3/3"
   },
   "form.bathroom.stool": {
     "text": "a stool",
@@ -548,8 +582,10 @@
     "chars": 4,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:34:29.279Z"
+    "lufs": -16.2,
+    "at": "2026-12-08T21:49:25.329Z",
+    "f0": 126,
+    "take": "2/3"
   },
   "form.bathroom.comb": {
     "text": "a comb",
@@ -1620,8 +1656,10 @@
     "chars": 14,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:30.122Z"
+    "lufs": -16.1,
+    "at": "2026-12-08T21:49:38.694Z",
+    "f0": 126,
+    "take": "2/3"
   },
   "matrix.kitchen.18": {
     "text": "All done!",
@@ -1716,8 +1754,10 @@
     "chars": 31,
     "voiceId": "VZecfgmpcTkkHNOiQKWr",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:41.906Z"
+    "lufs": -16.1,
+    "at": "2026-12-08T21:49:32.227Z",
+    "f0": 108,
+    "take": "3/3"
   },
   "matrix.kitchen.full": {
     "text": "This is my kitchen! I love my kitchen. I open the fridge. Mmm, milk! I close the fridge. The pot is on the stove. The frying pan is hot. Something yummy is in the oven! I look out the window. What a nice day! Now I set the table. I put the placemat on the table. I put the plate on the placemat. Here is my fork, my knife and my spoon. Here is my cup and my bowl. I sit on my chair. Yum, yum, yum! All done! Time to clean up! I clear the table. I scrape my plate into the trash can. I load the dishwasher. I wash the pot in the sink and dry it with the kitchen towel. The cutting board goes back in its place. I wipe the table. I push in my chair. Then I take out the trash. Look! My kitchen is clean. I always clean up after myself.",

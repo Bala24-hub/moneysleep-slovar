@@ -1,0 +1,446 @@
+{
+  "at": "2026-12-08T21:50:15.982Z",
+  "median": 188,
+  "below": 150,
+  "apiCost": 299,
+  "report": [
+    {
+      "lang": "en-US",
+      "id": "kitchen.oven",
+      "text": "oven",
+      "before": 97,
+      "after": 111,
+      "takes": 3,
+      "kept": "дубль 3",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.kitchen_towel",
+      "text": "kitchen towel",
+      "before": 101,
+      "after": 102,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.table",
+      "text": "table",
+      "before": 102,
+      "after": 104,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.stove",
+      "text": "stove",
+      "before": 105,
+      "after": 140,
+      "takes": 3,
+      "kept": "дубль 3",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.spoon",
+      "text": "spoon",
+      "before": 105,
+      "after": 109,
+      "takes": 3,
+      "kept": "дубль 2",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "bathroom.comb",
+      "text": "comb",
+      "before": 107,
+      "after": 126,
+      "takes": 3,
+      "kept": "дубль 2",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "form.kitchen.kitchen_towel",
+      "text": "a kitchen towel",
+      "before": 107,
+      "after": 114,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "matrix.kitchen.29",
+      "text": "I always clean up after myself.",
+      "before": 108,
+      "after": 108,
+      "takes": 3,
+      "kept": "дубль 3",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "bathroom.stool",
+      "text": "stool",
+      "before": 109,
+      "after": 157,
+      "takes": 3,
+      "kept": "дубль 3",
+      "allLow": false
+    },
+    {
+      "lang": "en-US",
+      "id": "matrix.kitchen.17",
+      "text": "Yum, yum, yum!",
+      "before": 109,
+      "after": 126,
+      "takes": 3,
+      "kept": "дубль 2",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.dishwasher",
+      "text": "dishwasher",
+      "before": 109,
+      "after": 133,
+      "takes": 3,
+      "kept": "дубль 3",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.cutting_board",
+      "text": "cutting board",
+      "before": 110,
+      "after": 115,
+      "takes": 3,
+      "kept": "дубль 2",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "matrix.kitchen.02",
+      "text": "I love my kitchen.",
+      "before": 115,
+      "after": 115,
+      "takes": 3,
+      "kept": "исходник",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.window",
+      "text": "window",
+      "before": 118,
+      "after": 136,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.bowl",
+      "text": "bowl",
+      "before": 121,
+      "after": 121,
+      "takes": 3,
+      "kept": "исходник",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "form.kitchen.trash_can",
+      "text": "a trash can",
+      "before": 122,
+      "after": 193,
+      "takes": 2,
+      "kept": "дубль 2",
+      "allLow": false
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.chair",
+      "text": "chair",
+      "before": 123,
+      "after": 139,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "mo.this_is_not",
+      "text": "This is not",
+      "before": 123,
+      "after": 123,
+      "takes": 3,
+      "kept": "исходник",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "form.kitchen.cutting_board",
+      "text": "a cutting board",
+      "before": 123,
+      "after": 141,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "bathroom.shower",
+      "text": "shower",
+      "before": 124,
+      "after": 158,
+      "takes": 3,
+      "kept": "дубль 3",
+      "allLow": false
+    },
+    {
+      "lang": "en-US",
+      "id": "kitchen.sink",
+      "text": "sink",
+      "before": 126,
+      "after": 169,
+      "takes": 3,
+      "kept": "дубль 1",
+      "allLow": false
+    },
+    {
+      "lang": "en-US",
+      "id": "bathroom.towel",
+      "text": "towel",
+      "before": 127,
+      "after": 127,
+      "takes": 3,
+      "kept": "исходник",
+      "allLow": true
+    },
+    {
+      "lang": "en-US",
+      "id": "bathroom.bath_mat",
+      "text": "bath mat",
+      "before": 128,
+      "after": 154,
+      "takes": 2,
+      "kept": "дубль 1",
+      "allLow": false
+    },
+    {
+      "lang": "en-US",
+      "id": "form.kitchen.pot",
+      "text": "a pot",
+      "before": 132,
+      "after": 181,
+      "takes": 1,
+      "kept": "дубль 1",
+      "allLow": false
+    }
+  ],
+  "notReached": [
+    {
+      "id": "matrix.kitchen.21",
+      "f0": 128
+    },
+    {
+      "id": "action.bathroom.wash_hands",
+      "f0": 129
+    },
+    {
+      "id": "action.kitchen.scrape_plate",
+      "f0": 129
+    },
+    {
+      "id": "matrix.kitchen.06",
+      "f0": 129
+    },
+    {
+      "id": "form.kitchen.dishwasher",
+      "f0": 129
+    },
+    {
+      "id": "bathroom.laundry_basket",
+      "f0": 130
+    },
+    {
+      "id": "form.bathroom.sink",
+      "f0": 130
+    },
+    {
+      "id": "form.kitchen.bowl",
+      "f0": 130
+    },
+    {
+      "id": "matrix.kitchen.07",
+      "f0": 130
+    },
+    {
+      "id": "form.kitchen.sink",
+      "f0": 131
+    },
+    {
+      "id": "form.kitchen.stove",
+      "f0": 132
+    },
+    {
+      "id": "matrix.kitchen.13",
+      "f0": 132
+    },
+    {
+      "id": "form.kitchen.knife",
+      "f0": 134
+    },
+    {
+      "id": "matrix.kitchen.12",
+      "f0": 135
+    },
+    {
+      "id": "matrix.kitchen.23",
+      "f0": 136
+    },
+    {
+      "id": "bathroom.sink",
+      "f0": 137
+    },
+    {
+      "id": "form.kitchen.oven",
+      "f0": 137
+    },
+    {
+      "id": "action.bathroom.rinse_off",
+      "f0": 137
+    },
+    {
+      "id": "matrix.kitchen.16",
+      "f0": 137
+    },
+    {
+      "id": "kitchen.knife",
+      "f0": 138
+    },
+    {
+      "id": "bathroom.mirror",
+      "f0": 138
+    },
+    {
+      "id": "matrix.kitchen.24",
+      "f0": 138
+    },
+    {
+      "id": "bathroom.toilet_paper",
+      "f0": 139
+    },
+    {
+      "id": "action.kitchen.wipe_table",
+      "f0": 139
+    },
+    {
+      "id": "form.kitchen.spoon",
+      "f0": 139
+    },
+    {
+      "id": "form.bathroom.comb",
+      "f0": 139
+    },
+    {
+      "id": "mo.try_again",
+      "f0": 140
+    },
+    {
+      "id": "action.kitchen.wash_dishes",
+      "f0": 140
+    },
+    {
+      "id": "matrix.kitchen.26",
+      "f0": 141
+    },
+    {
+      "id": "form.kitchen.fridge",
+      "f0": 141
+    },
+    {
+      "id": "form.bathroom.shower",
+      "f0": 141
+    },
+    {
+      "id": "form.kitchen.frying_pan",
+      "f0": 142
+    },
+    {
+      "id": "matrix.kitchen.full",
+      "f0": 142
+    },
+    {
+      "id": "mo_my_walls",
+      "f0": 142
+    },
+    {
+      "id": "mo.this_is",
+      "f0": 142
+    },
+    {
+      "id": "bathroom.washcloth",
+      "f0": 144
+    },
+    {
+      "id": "action.kitchen.put_plate_on_placemat",
+      "f0": 144
+    },
+    {
+      "id": "matrix.kitchen.09",
+      "f0": 144
+    },
+    {
+      "id": "mo_my_fence",
+      "f0": 144
+    },
+    {
+      "id": "mo_my_door",
+      "f0": 145
+    },
+    {
+      "id": "matrix.kitchen.25",
+      "f0": 146
+    },
+    {
+      "id": "matrix.kitchen.20",
+      "f0": 146
+    },
+    {
+      "id": "form.bathroom.bath_mat",
+      "f0": 147
+    },
+    {
+      "id": "form.kitchen.placemat",
+      "f0": 147
+    },
+    {
+      "id": "mo_my_chimney",
+      "f0": 148
+    },
+    {
+      "id": "bathroom.shampoo",
+      "f0": 148
+    },
+    {
+      "id": "action.bathroom.put_towel_in_basket",
+      "f0": 150
+    },
+    {
+      "id": "bathroom.faucet",
+      "f0": 150
+    },
+    {
+      "id": "form.bathroom.washcloth",
+      "f0": 150
+    }
+  ]
+}
