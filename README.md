@@ -12,6 +12,11 @@ npm run validate     # пропуски в языковых пакетах
 npm run build        # dist/ для Vercel (service worker собирается сам)
 ```
 
+## Сборка для iPhone и iPad
+
+Vercel: проект `moneysleep-slovar` (команда Bala24), адрес https://moneysleep-slovar.vercel.app.
+Рабочая ветка — `claude/adoring-gates-lfur8h` (в `main` приложения пока нет). Сборка — `npm run build` → `dist/` по `vercel.json`, Vercel собирает сам при каждом пуше.
+
 ## Устройство
 
 | Где | Что |
