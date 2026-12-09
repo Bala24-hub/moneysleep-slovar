@@ -10,6 +10,8 @@ export interface RoomLike {
 
 /** Реплики Mo, общие для всех комнат. Ответ на ошибку склеивается из try_again / this_is_not / this_is. */
 export const MO_LINES = [
+  // приветствие на старте (Герхард, 09.12.2026); прежнее learn_english_with_me — запасное, файл не удалять
+  'mo.hello',
   'mo.learn_english_with_me',
   'mo.thank_you',
   'mo.try_again',

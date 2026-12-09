@@ -1,4 +1,5 @@
 // Стартовый экран: Mo и большая кнопка «играть». Нажатие включает звук (требование iPad Safari).
+// Приветствие «Hello! I'm Mo. Let's have fun and learn English together!» (mo.hello, согласовано 09.12.2026).
 // Мо тот же, что во дворе и в занятиях (одобрено 09.12.2026): поза stand со слоем рта, рот по дорожке голоса,
 // на приветствии — жест up (правило жестов: приветствие и похвала — up). Рост — 33 % высоты экрана, под ступнями тень.
 import type { App, Screen } from '../app.ts';
@@ -16,7 +17,7 @@ export class StartScreen implements Screen {
   private mo: MoStage;
 
   constructor(app: App) {
-    const line = app.speech.mo('mo.learn_english_with_me');
+    const line = app.speech.greeting();
     if (line.url) void loadTrack(line.url);
     this.mo = new MoStage(app.audio, 'mo-start');
     const play = h('button', { class: 'big-play', 'aria-label': 'play', html: ICON.play });

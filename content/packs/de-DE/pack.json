@@ -677,6 +677,10 @@
     }
   },
   "mo": {
+    "mo.hello": {
+      "text": "",
+      "audio": "mo.hello.mp3"
+    },
     "mo.learn_english_with_me": {
       "text": "",
       "audio": "mo.learn_english_with_me.mp3"

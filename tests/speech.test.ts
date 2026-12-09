@@ -31,3 +31,11 @@ describe('вопрос «Проверки»', () => {
     expect([1, 2].map(() => both.checkQuestion(R, 'kitchen.chair').text)).toEqual(['¡Muéstrame la silla!', '¿Dónde está la silla?']);
   });
 });
+
+describe('приветствие на старте', () => {
+  it('mo.hello, если озвучено; иначе прежнее mo.learn_english_with_me', () => {
+    expect(speech(en, ['mo.hello.mp3', 'mo.learn_english_with_me.mp3']).greeting().id).toBe('mo.hello');
+    expect(speech(en, ['mo.learn_english_with_me.mp3']).greeting().id).toBe('mo.learn_english_with_me');
+    expect((en as { mo: Record<string, { text: string }> }).mo['mo.hello'].text).toBe("Hello! I'm Mo. Let's have fun and learn English together!");
+  });
+});

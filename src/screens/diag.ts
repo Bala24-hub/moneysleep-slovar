@@ -59,7 +59,7 @@ export class DiagScreen implements Screen {
           this.note('элемент audio: play() ok');
         }),
         btn('4. Голос Мо (как в приложении)', async () => {
-          const ok = await app.audio.play([app.speech.mo('mo.learn_english_with_me')]);
+          const ok = await app.audio.play([app.speech.greeting()]);
           this.note(`голос Мо: ${ok ? 'проигран' : 'прерван'}`);
         }),
         keepBtn,

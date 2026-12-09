@@ -28,6 +28,11 @@ export class Speech {
   mo(id: MoLine): Said {
     return this.seg(id, this.c.pack.mo[id]);
   }
+  /** Приветствие на старте: «Hello! I'm Mo…» (mo.hello); если в языке оно ещё не озвучено — прежнее mo.learn_english_with_me. */
+  greeting(): Said {
+    const hello = this.mo('mo.hello');
+    return hello.url ? hello : this.mo('mo.learn_english_with_me');
+  }
   phrase(type: string, wordId: string): Said {
     const id = phraseId(type, wordId);
     return this.seg(id, this.c.pack.phrases[id]);

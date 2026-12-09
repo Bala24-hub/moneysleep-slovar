@@ -669,6 +669,10 @@
     }
   },
   "mo": {
+    "mo.hello": {
+      "text": "Hello! I'm Mo. Let's have fun and learn English together!",
+      "audio": "mo.hello.mp3"
+    },
     "mo.learn_english_with_me": {
       "text": "Learn English with me!",
       "audio": "mo.learn_english_with_me.mp3"

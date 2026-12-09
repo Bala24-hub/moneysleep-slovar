@@ -1806,5 +1806,13 @@
     "modelId": "eleven_v4",
     "lufs": -16,
     "at": "2026-12-08T21:36:58.665Z"
+  },
+  "mo.hello": {
+    "text": "Hello! I'm Mo. Let's have fun and learn English together!",
+    "chars": 57,
+    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-09T07:20:41.715Z"
   }
 }

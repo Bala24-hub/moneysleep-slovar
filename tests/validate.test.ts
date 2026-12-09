@@ -25,7 +25,9 @@ describe('es-419 по таблице Герхарда (кухня; действ�
     const r = validateLang('es-419');
     // испанские фразы-действия и новые реплики Mo Герхард пришлёт отдельно
     const pending = (id: string) =>
-      id.startsWith('action.') || id.startsWith('matrix.') || id.includes('bathroom.') || id === 'mo.whats_next' || id === 'mo.now_you_tell_mo';
+      id.startsWith('action.') || id.startsWith('matrix.') || id.includes('bathroom.') || id === 'mo.whats_next' || id === 'mo.now_you_tell_mo' ||
+      // испанский на запуск отложен (Герхард, 09.12.2026): нового приветствия в es-419 нет
+      id === 'mo.hello';
     expect(r.errors.filter((e) => e.what !== 'audio' && !pending(e.id))).toEqual([]);
     expect(r.errors.filter((e) => e.what === 'text').map((e) => e.id)).toContain('action.kitchen.open_fridge');
   });
