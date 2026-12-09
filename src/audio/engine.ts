@@ -1,6 +1,8 @@
 // Звук через Web Audio: mp3/m4a → AudioBuffer → Analyser → динамики.
 // Анализатор даёт громкость голоса в полосе 250–3000 Гц — по ней открывается рот Mo.
-// На iPad Safari AudioContext можно запустить только из нажатия: unlock() зовём из кнопки «старт».
+// iOS Safari запускает AudioContext только внутри жеста, и pointerdown касанием жестом НЕ считается
+// (только pointerup / touchend / click). Поэтому listenForGestures() включает звук на этих событиях,
+// а play() никогда не висит: resume ждёт не дольше 1 с, сегмент — не дольше своей длины + 0,5 с.
 
 export interface Segment {
   /** URL файла или null, если озвучки ещё нет (тогда пауза по длине текста). */
@@ -20,9 +22,22 @@ export class AudioEngine {
   /** Что звучит сейчас и когда началось (время AudioContext) — для дорожки рта. */
   private playing: { url: string; at: number } | null = null;
   speaking = false;
+  /** Досрочно закончить текущий сегмент (stop): ожидание в play() не остаётся висеть. */
+  private cut: (() => void) | null = null;
 
-  /** Вызывать из обработчика нажатия. */
+  constructor() {
+    if (typeof navigator !== 'undefined') playbackSession();
+  }
+
+  /** Включать звук на каждом жесте, который iOS принимает (pointerup / touchend / click / keydown). Вызвать один раз. */
+  listenForGestures(target: EventTarget = document): void {
+    const fn = () => this.unlock();
+    for (const t of GESTURES) target.addEventListener(t, fn, { capture: true, passive: true });
+  }
+
+  /** Создать и запустить AudioContext. Сработает только внутри жеста; вне жеста контекст создаётся и ждёт. */
   unlock(): void {
+    playbackSession();
     if (!this.ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new AC();
@@ -34,14 +49,19 @@ export class AudioEngine {
       const hz = this.ctx.sampleRate / this.analyser.fftSize;
       this.lo = Math.max(1, Math.floor(250 / hz));
       this.hi = Math.min(this.analyser.frequencyBinCount - 1, Math.ceil(3000 / hz));
-      // «пустой» звук, чтобы iOS разрешил дальнейшее воспроизведение
-      const b = this.ctx.createBuffer(1, 1, 22050);
-      const src = this.ctx.createBufferSource();
-      src.buffer = b;
-      src.connect(this.ctx.destination);
-      src.start(0);
     }
-    if (this.ctx.state !== 'running') void this.ctx.resume();
+    if (this.ctx.state !== 'running') {
+      // «пустой» звук и resume — внутри жеста iOS разрешает дальнейшее воспроизведение
+      try {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.ctx.createBuffer(1, 1, 22050);
+        src.connect(this.ctx.destination);
+        src.start(0);
+      } catch {
+        /* контекст закрыт */
+      }
+      void this.ctx.resume().catch(() => {});
+    }
   }
 
   get unlocked(): boolean {
@@ -79,6 +99,9 @@ export class AudioEngine {
 
   stop(): void {
     this.token++;
+    const cut = this.cut;
+    this.cut = null;
+    cut?.();
     if (this.current) {
       try {
         this.current.onended = null;
@@ -106,19 +129,42 @@ export class AudioEngine {
   async play(segs: Segment[], onSegment?: (i: number) => void): Promise<boolean> {
     this.stop();
     const my = this.token;
-    const bufs = await Promise.all(segs.map((s) => (s.url ? this.load(s.url) : Promise.resolve(null))));
+    const bufs = await Promise.all(segs.map((s) => (s.url ? within(this.load(s.url), LOAD_MS, null) : Promise.resolve(null))));
     if (my !== this.token) return false;
     for (let i = 0; i < segs.length; i++) {
       if (my !== this.token) return false;
       onSegment?.(i);
       const buf = bufs[i];
       if (buf && this.ctx && this.analyser) {
-        if (this.ctx.state !== 'running') await this.ctx.resume().catch(() => {});
+        // вне жеста iOS не даёт запустить контекст, и resume() может не закончиться никогда
+        if (this.ctx.state !== 'running') await within(this.ctx.resume().then(() => true), RESUME_MS, false);
+        if (my !== this.token) return false;
+        if (this.ctx.state !== 'running') {
+          // звук не включился — не висим: пауза длиной с реплику, дальше по сценарию
+          await wait(Math.min(buf.duration * 1000, 3000));
+          continue;
+        }
         await new Promise<void>((resolve) => {
           const src = this.ctx!.createBufferSource();
+          let timer = 0;
+          const finish = () => {
+            clearTimeout(timer);
+            if (this.cut === finish) this.cut = null;
+            resolve();
+          };
           src.buffer = buf;
           src.connect(this.analyser!);
-          src.onended = () => resolve();
+          src.onended = finish;
+          // onended может не прийти (контекст прервали): не дольше длины буфера + 0,5 с
+          timer = window.setTimeout(() => {
+            try {
+              src.stop();
+            } catch {
+              /* уже остановлен */
+            }
+            finish();
+          }, buf.duration * 1000 + TAIL_MS);
+          this.cut = finish;
           this.current = src;
           this.speaking = true;
           const at = this.ctx!.currentTime;
@@ -149,3 +195,34 @@ export class AudioEngine {
 }
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Обещание или value по истечении ms — что раньше. */
+function within<T>(p: Promise<T>, ms: number, value: T): Promise<T> {
+  return new Promise<T>((resolve) => {
+    const t = setTimeout(() => resolve(value), ms);
+    p.then(
+      (v) => (clearTimeout(t), resolve(v)),
+      () => (clearTimeout(t), resolve(value)),
+    );
+  });
+}
+
+/** События, которые iOS Safari считает жестом для запуска звука. */
+const GESTURES = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+export const RESUME_MS = 1000;
+export const TAIL_MS = 500;
+const LOAD_MS = 6000;
+
+/**
+ * Звук как у плеера, а не «рингтона»: Web Audio на iPhone иначе молчит при выключенном звонке.
+ * navigator.audioSession — Safari 16.4+; где его нет, ничего не делаем.
+ */
+function playbackSession(): void {
+  const s = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+  if (!s || s.type === 'playback') return;
+  try {
+    s.type = 'playback';
+  } catch {
+    /* не поддерживается */
+  }
+}

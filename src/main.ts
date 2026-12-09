@@ -35,6 +35,8 @@ async function boot() {
   ]);
   document.documentElement.lang = lang;
   const audio = new AudioEngine();
+  // iOS: звук включается только на pointerup / touchend / click, не на pointerdown
+  audio.listenForGestures();
   let lastTouch = 0;
   const app: App = {
     root,
