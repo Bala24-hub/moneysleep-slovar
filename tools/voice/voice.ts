@@ -12,6 +12,8 @@
 //   npm run voice -- --lang hints                   подсказки экранов (content/hints.json, en-US) → assets/audio/en-US/hint.*.mp3
 //   npm run voice -- --story mo-and-the-storm --level 1 --yes
 //                                                   рассказчик сказки: реплики уровня + тайминги слов (/with-timestamps)
+//   npm run voice -- --story mo-and-the-storm --level 1 --rate 0.85 --yes
+//                                                   замедленные копии (atempo, высота голоса та же), тайминги × 1/0,85
 //   npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --prefix "[warmly] " --texts "Hi!|Try again." --yes
 //                                                   проба в тестовую папку (ассеты не трогает): <name>_1.mp3 …, <name>.json, <name>_all.mp3
 //
@@ -112,6 +114,8 @@ const SAMPLE = raw('--sample');
 /** --story <id> --level 1: рассказчик сказки с таймингами слов. */
 const STORY = raw('--story');
 const LEVEL = num('--level', 1) as Level;
+/** --story <id> --level 1 --rate 0.85: замедлить готовые записи рассказчика (без ElevenLabs, без кредитов). */
+const RATE = raw('--rate');
 /** --sample --as <id>: обработать дубли как эту строку (тишина в начале из leadSilenceSec) и положить рядом дорожку рта — готово к замене. */
 const AS = raw('--as');
 /** --sample --voice <id>: проба другим голосом (только в тестовую папку; config.json и ассеты не меняются). */
@@ -730,6 +734,43 @@ interface StoryVoice {
  * (у реплик с пропуском — a + слово + b, без «…»). Переозвучивается реплика, у которой поменялись текст, голос или модель.
  * Тайминги из ответа сдвигаются на срезанную тишину в начале (после обработки голос начинается ровно через STORY_LEAD).
  */
+/**
+ * --rate 0.85: замедлить записи рассказчика уровня без смены высоты голоса (ffmpeg atempo), без запросов к ElevenLabs.
+ * Оригиналы (1,0) остаются; копии — assets/stories/<id>/<lang>/<rate>/l<уровень>_NN.mp3; тайминги и длительности × 1/rate
+ * → voice.json: rates[rate].l<уровень>; rate по умолчанию для приложения — voice.json → rate (решение Герхарда 10.12.2026: 0,85).
+ */
+async function storyRate(id: string, level: Level, rate: string) {
+  const k = Number(rate);
+  if (!(k > 0.5 && k < 2)) throw new Error(`--rate ${rate}: нужна скорость от 0,5 до 2`);
+  const cat = JSON.parse(readFileSync(join(ROOT, 'content/stories/catalog.json'), 'utf8')) as StoryCatalog;
+  const meta = cat.stories.find((x) => x.id === id);
+  if (!meta) throw new Error(`нет сказки ${id} в content/stories/catalog.json`);
+  const vPath = join(ROOT, `content/stories/${meta.lang}/${id}.voice.json`);
+  if (!existsSync(vPath)) throw new Error(`нет ${relative(ROOT, vPath)}: сначала записать рассказчика (--story … --yes)`);
+  const voice = JSON.parse(readFileSync(vPath, 'utf8')) as StoryVoice & { rates?: Record<string, Record<string, Record<string, StoryVoiceLine>>>; rate?: string };
+  const lk = `l${level}`;
+  const src = (voice[lk] ?? {}) as Record<string, StoryVoiceLine>;
+  const nos = Object.keys(src).sort();
+  console.log(`Замедление «${id}», уровень ${level}: ${nos.length} реплик × ${rate} (atempo, без ElevenLabs) → ${meta.images}/${meta.lang}/${rate}/`);
+  if (!YES) return console.log('Сухой прогон: ничего не сделано. Для обработки добавьте --yes.');
+  const out: Record<string, StoryVoiceLine> = {};
+  for (const no of nos) {
+    const from = join(ROOT, `${meta.images}/${meta.lang}/${lk}_${no}.mp3`);
+    const to = join(ROOT, `${meta.images}/${meta.lang}/${rate}/${lk}_${no}.mp3`);
+    mkdirSync(dirname(to), { recursive: true });
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', from, '-af', `atempo=${rate}`, '-ar', '44100', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', to]);
+    const e = src[no];
+    const r2 = (t: number) => Math.round((t / k) * 100) / 100;
+    const dur = Math.round(((await decode(to, 16000)).length / 16000) * 100) / 100;
+    out[no] = { text: e.text, dur, wt: e.wt.map(([a, b]) => [r2(a), r2(b)]) };
+    console.log(`  ✓ ${lk}_${no}: ${e.dur} → ${dur} с`);
+  }
+  voice.rates = { ...(voice.rates ?? {}), [rate]: { ...(voice.rates?.[rate] ?? {}), [lk]: out } };
+  voice.rate = rate;
+  writeFileSync(vPath, JSON.stringify(voice, null, 1) + '\n');
+  console.log(`Готово: ${nos.length} файлов, кредиты не тратились. Скорость по умолчанию в ${relative(ROOT, vPath)}: ${rate}.`);
+}
+
 async function story(id: string, level: Level) {
   const cat = JSON.parse(readFileSync(join(ROOT, 'content/stories/catalog.json'), 'utf8')) as StoryCatalog;
   const meta = cat.stories.find((x) => x.id === id);
@@ -782,6 +823,8 @@ async function story(id: string, level: Level) {
       const dur = Math.round(((await decode(final, 16000)).length / 16000) * 100) / 100;
       lines[x.no] = { text: x.text, dur, wt };
       out[lk] = Object.fromEntries(Object.entries(lines).sort(([a], [b]) => a.localeCompare(b)));
+      // замедленные копии этой реплики устарели: убрать (приложение играет 1,0), заново — --rate
+      for (const r of Object.values((out.rates ?? {}) as unknown as Record<string, Record<string, Record<string, unknown>>>)) delete r[lk]?.[x.no];
       writeFileSync(vPath, JSON.stringify(out, null, 1) + '\n');
       console.log(`  ✓ ${lk}_${x.no} (${chars(x.text)} зн., по API ${cost ?? '?'}, ${lufs.toFixed(1)} LUFS, ${dur} с, слов ${wt.length})`);
     }
@@ -818,6 +861,7 @@ async function balance() {
 async function main() {
   if (PING) return ping();
   if (BALANCE) return balance();
+  if (STORY && RATE) return storyRate(STORY, LEVEL, RATE);
   if (STORY) return story(STORY, LEVEL);
   if (SAMPLE) return sample(SAMPLE);
   if (RETAKE) return retake();

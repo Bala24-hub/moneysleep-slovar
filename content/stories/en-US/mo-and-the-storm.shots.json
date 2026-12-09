@@ -1,0 +1,1395 @@
+{
+ "note": "Кадр = (cx, cy, w): центр и ширина в долях картинки 800x1200. Высота кадра = ширина / пропорция рамки на экране. Кадр прижимается внутрь картинки.",
+ "frames": {
+  "1": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "mo": [
+    0.45,
+    0.42,
+    0.62
+   ],
+   "sun": [
+    0.3,
+    0.2,
+    0.5
+   ],
+   "bag": [
+    0.68,
+    0.67,
+    0.45
+   ]
+  },
+  "2": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "mo": [
+    0.5,
+    0.45,
+    0.62
+   ],
+   "leaves": [
+    0.68,
+    0.2,
+    0.45
+   ],
+   "sky": [
+    0.4,
+    0.22,
+    0.5
+   ],
+   "feet": [
+    0.4,
+    0.78,
+    0.55
+   ]
+  },
+  "3": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "beaver": [
+    0.25,
+    0.56,
+    0.45
+   ],
+   "dam": [
+    0.42,
+    0.42,
+    0.6
+   ],
+   "mo": [
+    0.72,
+    0.52,
+    0.5
+   ]
+  },
+  "4": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "hands": [
+    0.45,
+    0.62,
+    0.6
+   ],
+   "beaver": [
+    0.3,
+    0.42,
+    0.55
+   ],
+   "mo": [
+    0.72,
+    0.45,
+    0.5
+   ],
+   "dam": [
+    0.5,
+    0.75,
+    0.8
+   ]
+  },
+  "5": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "family": [
+    0.47,
+    0.3,
+    0.42
+   ],
+   "beaver": [
+    0.25,
+    0.5,
+    0.5
+   ],
+   "mo": [
+    0.68,
+    0.5,
+    0.5
+   ],
+   "dam": [
+    0.4,
+    0.75,
+    0.8
+   ]
+  },
+  "6": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "two": [
+    0.465,
+    0.546,
+    0.825
+   ],
+   "owl": [
+    0.244,
+    0.583,
+    0.54
+   ],
+   "owlclose": [
+    0.222,
+    0.573,
+    0.41
+   ],
+   "mo": [
+    0.58,
+    0.5,
+    0.55
+   ]
+  },
+  "7": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "owl": [
+    0.3,
+    0.52,
+    0.42
+   ],
+   "mo": [
+    0.5,
+    0.4,
+    0.6
+   ],
+   "bag": [
+    0.72,
+    0.62,
+    0.45
+   ]
+  },
+  "8": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "owl": [
+    0.3,
+    0.32,
+    0.45
+   ],
+   "nest": [
+    0.2,
+    0.4,
+    0.5
+   ],
+   "mo": [
+    0.58,
+    0.45,
+    0.55
+   ]
+  },
+  "9": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "station": [
+    0.62,
+    0.2,
+    0.65
+   ],
+   "mo": [
+    0.52,
+    0.45,
+    0.5
+   ],
+   "trio": [
+    0.5,
+    0.52,
+    0.9
+   ],
+   "beaver": [
+    0.2,
+    0.52,
+    0.45
+   ],
+   "owl": [
+    0.86,
+    0.54,
+    0.4
+   ]
+  },
+  "10": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "pair": [
+    0.45,
+    0.52,
+    0.75
+   ],
+   "mo": [
+    0.42,
+    0.42,
+    0.5
+   ],
+   "beaver": [
+    0.72,
+    0.6,
+    0.5
+   ],
+   "fish": [
+    0.7,
+    0.85,
+    0.55
+   ],
+   "station": [
+    0.5,
+    0.2,
+    0.7
+   ]
+  },
+  "11": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "owl": [
+    0.6,
+    0.33,
+    0.4
+   ],
+   "owl_driver": [
+    0.68,
+    0.33,
+    0.6
+   ],
+   "mo": [
+    0.35,
+    0.62,
+    0.6
+   ],
+   "train": [
+    0.65,
+    0.3,
+    0.7
+   ]
+  },
+  "12": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "mo": [
+    0.63,
+    0.52,
+    0.6
+   ],
+   "friends": [
+    0.25,
+    0.42,
+    0.42
+   ],
+   "window": [
+    0.4,
+    0.35,
+    0.8
+   ]
+  },
+  "13": {
+   "wide": [
+    0.5,
+    0.5,
+    1
+   ],
+   "window": [
+    0.41,
+    0.28,
+    0.78
+   ],
+   "mo": [
+    0.5,
+    0.53,
+    0.6
+   ],
+   "bottle": [
+    0.75,
+    0.68,
+    0.51
+   ],
+   "sandwich": [
+    0.525,
+    0.6,
+    0.5
+   ],
+   "berries": [
+    0.74,
+    0.73,
+    0.375
+   ]
+  }
+ },
+ "levels": {
+  "l1": [
+   {
+    "replica": 1,
+    "picture": 1,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 6,
+      "text": "Mo is walking in the forest.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 6,
+      "words": 7,
+      "text": "The sun is peeking through the trees.",
+      "shot": "sun"
+     },
+     {
+      "firstWord": 13,
+      "words": 8,
+      "text": "He has berries and nuts in his bag.",
+      "shot": "bag"
+     }
+    ]
+   },
+   {
+    "replica": 2,
+    "picture": 1,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 7,
+      "text": "They are for his best friend, Lu.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 7,
+      "words": 14,
+      "text": "Lu lives far away, so Mo wants to take the train to see her.",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 3,
+    "picture": 2,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 11,
+      "text": "Suddenly, a strong wind starts blowing, and rain begins to fall.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 11,
+      "words": 7,
+      "text": "It looks like a storm is coming!",
+      "shot": "sky"
+     }
+    ]
+   },
+   {
+    "replica": 4,
+    "picture": 2,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 4,
+      "text": "It is getting cold.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 4,
+      "words": 6,
+      "text": "Leaves are flying through the air.",
+      "shot": "leaves"
+     },
+     {
+      "firstWord": 10,
+      "words": 8,
+      "text": "Mo has to hurry before he gets wet.",
+      "shot": "feet"
+     }
+    ]
+   },
+   {
+    "replica": 5,
+    "picture": 3,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 8,
+      "text": "But at the river, Mo sees a beaver.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 8,
+      "words": 4,
+      "text": "The beaver is crying.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 12,
+      "words": 4,
+      "text": "“My dam is broken!”",
+      "shot": "dam"
+     }
+    ]
+   },
+   {
+    "replica": 6,
+    "picture": 4,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 2,
+      "text": "Mo stops.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 2,
+      "words": 5,
+      "text": "“I can help,” he says.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 7,
+      "words": 10,
+      "text": "Now Mo and the beaver are building the dam again.",
+      "shot": "hands"
+     },
+     {
+      "firstWord": 17,
+      "words": 7,
+      "text": "They are using sticks, bark and mud.",
+      "shot": "dam"
+     }
+    ]
+   },
+   {
+    "replica": 7,
+    "picture": 5,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 5,
+      "text": "Soon the dam is ready.",
+      "shot": "dam"
+     },
+     {
+      "firstWord": 5,
+      "words": 5,
+      "text": "The beaver’s family is happy.",
+      "shot": "family"
+     },
+     {
+      "firstWord": 10,
+      "words": 12,
+      "text": "Their home is safe, and now they can hide from the storm.",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 8,
+    "picture": 6,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 5,
+      "text": "Then Mo sees an owl.",
+      "shot": "two"
+     },
+     {
+      "firstWord": 5,
+      "words": 6,
+      "text": "She is sitting in the rain.",
+      "shot": "owl"
+     },
+     {
+      "firstWord": 11,
+      "words": 8,
+      "text": "Her feathers are wet, so she cannot fly.",
+      "shot": "owlclose"
+     }
+    ]
+   },
+   {
+    "replica": 9,
+    "picture": 7,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 4,
+      "text": "“Come here,” says Mo.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 4,
+      "words": 8,
+      "text": "He has a spare cap in his bag.",
+      "shot": "bag"
+     },
+     {
+      "firstWord": 12,
+      "words": 2,
+      "text": "“Climb in!”",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 14,
+      "words": 8,
+      "text": "“It is warm in here,” says the owl.",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 10,
+    "picture": 8,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 18,
+      "text": "Mo is taking the owl to her nest up in a tree, so that she can get dry.",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 11,
+    "picture": 9,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 11,
+      "text": "Now the rain is lighter, and the owl’s feathers are dry.",
+      "shot": "owl"
+     },
+     {
+      "firstWord": 11,
+      "words": 8,
+      "text": "But helping takes time, and Mo is late!",
+      "shot": "trio"
+     },
+     {
+      "firstWord": 19,
+      "words": 4,
+      "text": "“My train!” says Mo.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 23,
+      "words": 11,
+      "text": "“I may miss it, because the station is across the river!”",
+      "shot": "station"
+     }
+    ]
+   },
+   {
+    "replica": 12,
+    "picture": 9,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 3,
+      "text": "“You helped us.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 3,
+      "words": 11,
+      "text": "Now we can help you!” say the beaver and the owl.",
+      "shot": "trio"
+     }
+    ]
+   },
+   {
+    "replica": 13,
+    "picture": 10,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 7,
+      "text": "The beaver is swimming across the river.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 7,
+      "words": 6,
+      "text": "Mo is sitting on his back.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 13,
+      "words": 7,
+      "text": "He can see fish in the water.",
+      "shot": "fish"
+     },
+     {
+      "firstWord": 20,
+      "words": 5,
+      "text": "“Hold on!” says the beaver.",
+      "shot": "beaver"
+     }
+    ]
+   },
+   {
+    "replica": 14,
+    "picture": 11,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 11,
+      "text": "The owl is flying to the station to stop the train.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 11,
+      "words": 6,
+      "text": "“Wait for Mo!” she shouts loudly.",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 15,
+    "picture": 12,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 8,
+      "text": "Mo gets on the train just in time.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 8,
+      "words": 8,
+      "text": "He waves to the beaver and the owl.",
+      "shot": "friends"
+     },
+     {
+      "firstWord": 16,
+      "words": 4,
+      "text": "“Thank you, my friends!”",
+      "shot": "mo"
+     }
+    ]
+   },
+   {
+    "replica": 16,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 12,
+      "text": "The storm is raging outside, but it is warm and quiet inside.",
+      "shot": "window"
+     }
+    ]
+   },
+   {
+    "replica": 17,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 16,
+      "text": "Mo feels thirsty, so he takes a bottle out of his bag and drinks some water.",
+      "shot": "bottle"
+     }
+    ]
+   },
+   {
+    "replica": 18,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 14,
+      "text": "Now he feels hungry too, so he takes out a sandwich and eats it.",
+      "shot": "sandwich"
+     }
+    ]
+   },
+   {
+    "replica": 19,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 5,
+      "text": "And the berries and nuts?",
+      "shot": "berries"
+     },
+     {
+      "firstWord": 5,
+      "words": 8,
+      "text": "Mo will share them with his best friend.",
+      "shot": "wide"
+     }
+    ]
+   }
+  ],
+  "l2": [
+   {
+    "replica": 1,
+    "picture": 1,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 10,
+      "text": "Mo was following a narrow, winding trail through the forest.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 10,
+      "words": 12,
+      "text": "Sunlight filtered through the branches, casting patches of gold along the path.",
+      "shot": "sun"
+     }
+    ]
+   },
+   {
+    "replica": 2,
+    "picture": 1,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 16,
+      "text": "He was heading for the station to catch a train to see his best friend, Lu.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 16,
+      "words": 12,
+      "text": "She lived a long way off, and a visit was long overdue.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 28,
+      "words": 18,
+      "text": "His bag hung at his side, with berries and nuts inside—a little treat to share when he arrived.",
+      "shot": "bag"
+     }
+    ]
+   },
+   {
+    "replica": 3,
+    "picture": 2,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 10,
+      "text": "Suddenly, the wind picked up, scattering leaves across the trail.",
+      "shot": "leaves"
+     },
+     {
+      "firstWord": 10,
+      "words": 11,
+      "text": "Dark clouds rolled in, and within moments, rain was pouring down.",
+      "shot": "sky"
+     }
+    ]
+   },
+   {
+    "replica": 4,
+    "picture": 2,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 7,
+      "text": "A cold chill crept through the forest.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 7,
+      "words": 26,
+      "text": "Mo pulled his cap down over his ears and quickened his pace, hoping to make it to the station before he got soaked to the skin.",
+      "shot": "mo"
+     }
+    ]
+   },
+   {
+    "replica": 5,
+    "picture": 3,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 14,
+      "text": "As the river came into view, Mo spotted a beaver beside a damaged dam.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 14,
+      "words": 14,
+      "text": "Water was rushing through a gap in the branches, washing away clumps of mud.",
+      "shot": "dam"
+     }
+    ]
+   },
+   {
+    "replica": 6,
+    "picture": 3,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 11,
+      "text": "“The storm’s torn a hole in my dam!” the beaver cried.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 11,
+      "words": 7,
+      "text": "“I can’t keep up with the water.",
+      "shot": "dam"
+     },
+     {
+      "firstWord": 18,
+      "words": 11,
+      "text": "If we don’t do something, the whole thing could give way!”",
+      "shot": "mo"
+     }
+    ]
+   },
+   {
+    "replica": 7,
+    "picture": 4,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 14,
+      "text": "Mo had a train to catch, but he couldn’t leave the beaver in trouble.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 14,
+      "words": 7,
+      "text": "“Let’s build it back up,” he said.",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 8,
+    "picture": 4,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 5,
+      "text": "They got straight to work.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 5,
+      "words": 12,
+      "text": "The beaver dragged over sturdy branches while Mo gathered strips of bark.",
+      "shot": "hands"
+     },
+     {
+      "firstWord": 17,
+      "words": 22,
+      "text": "Working side by side, they pushed the branches into the gap and packed mud around them until the water stopped rushing through.",
+      "shot": "dam"
+     }
+    ]
+   },
+   {
+    "replica": 9,
+    "picture": 5,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 6,
+      "text": "At last, the dam held firm.",
+      "shot": "dam"
+     },
+     {
+      "firstWord": 6,
+      "words": 13,
+      "text": "The water behind it settled, and the beaver checked their work for leaks.",
+      "shot": "beaver"
+     }
+    ]
+   },
+   {
+    "replica": 10,
+    "picture": 5,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 11,
+      "text": "His family peered out of their home and gave a cheer.",
+      "shot": "family"
+     },
+     {
+      "firstWord": 11,
+      "words": 9,
+      "text": "The beaver let out a long sigh of relief.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 20,
+      "words": 13,
+      "text": "“That should do the trick—I don’t know what we’d have done without you!”",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 11,
+    "picture": 6,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 15,
+      "text": "Mo was just about to set off again when a faint voice caught his attention.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 15,
+      "words": 18,
+      "text": "Beneath a low branch, a little owl was sitting close to the trunk, water dripping from her feathers.",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 12,
+    "picture": 6,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 6,
+      "text": "“I’m soaked through,” she said, shivering.",
+      "shot": "owlclose"
+     },
+     {
+      "firstWord": 6,
+      "words": 5,
+      "text": "“My wings feel so heavy.",
+      "shot": "two"
+     },
+     {
+      "firstWord": 11,
+      "words": 7,
+      "text": "I can’t fly back to my nest.”",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 13,
+    "picture": 7,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 11,
+      "text": "Mo reached into his bag and pulled out a spare cap.",
+      "shot": "bag"
+     },
+     {
+      "firstWord": 11,
+      "words": 9,
+      "text": "“Hop in—you can hide from the rain in here.”",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 14,
+    "picture": 7,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 12,
+      "text": "The owl nestled inside, tucking her wet wings close to her body.",
+      "shot": "owl"
+     },
+     {
+      "firstWord": 12,
+      "words": 4,
+      "text": "“Ouch, mind those claws!”",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 16,
+      "words": 2,
+      "text": "Mo said.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 18,
+      "words": 11,
+      "text": "“Sorry—it’s much cosier in here!” she replied, peeking over the edge.",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 15,
+    "picture": 8,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 18,
+      "text": "Mo carried her to a hollow tree overlooking the river and gently lifted her up to the nest.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 18,
+      "words": 5,
+      "text": "“There you go—home at last.”",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 16,
+    "picture": 8,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 14,
+      "text": "The owl shook the droplets from her feathers and settled into the dry nest.",
+      "shot": "nest"
+     },
+     {
+      "firstWord": 14,
+      "words": 5,
+      "text": "Outside, the rain eased off.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 19,
+      "words": 18,
+      "text": "A break in the clouds let through a little sunshine, and she stretched out her wings to dry.",
+      "shot": "owl"
+     }
+    ]
+   },
+   {
+    "replica": 17,
+    "picture": 9,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 10,
+      "text": "A sharp whistle cut through the air, and Mo froze.",
+      "shot": "station"
+     },
+     {
+      "firstWord": 10,
+      "words": 4,
+      "text": "“My train!” he cried.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 14,
+      "words": 5,
+      "text": "“I’ve lost track of time!”",
+      "shot": "trio"
+     }
+    ]
+   },
+   {
+    "replica": 18,
+    "picture": 9,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 16,
+      "text": "The station was across the river, and taking the path around would mean missing the train.",
+      "shot": "station"
+     },
+     {
+      "firstWord": 16,
+      "words": 6,
+      "text": "The beaver caught his worried look.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 22,
+      "words": 12,
+      "text": "“You came to our rescue—now let us return the favour,” he said.",
+      "shot": "trio"
+     }
+    ]
+   },
+   {
+    "replica": 19,
+    "picture": 10,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 4,
+      "text": "“I know a shortcut.",
+      "shot": "beaver"
+     },
+     {
+      "firstWord": 4,
+      "words": 6,
+      "text": "Climb on and hold on tight!”",
+      "shot": "pair"
+     },
+     {
+      "firstWord": 10,
+      "words": 5,
+      "text": "Mo scrambled onto his back.",
+      "shot": "mo"
+     }
+    ]
+   },
+   {
+    "replica": 20,
+    "picture": 10,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 18,
+      "text": "With a powerful push, the beaver swam out across the river, leaving a trail of ripples behind them.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 18,
+      "words": 10,
+      "text": "Below the surface, silver fish darted out of their way.",
+      "shot": "fish"
+     },
+     {
+      "firstWord": 28,
+      "words": 12,
+      "text": "In no time, they reached the opposite bank, and Mo jumped ashore.",
+      "shot": "station"
+     }
+    ]
+   },
+   {
+    "replica": 21,
+    "picture": 11,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 8,
+      "text": "Meanwhile, the owl gave her wings a shake.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 8,
+      "words": 3,
+      "text": "Dry at last!",
+      "shot": "owl"
+     },
+     {
+      "firstWord": 11,
+      "words": 10,
+      "text": "She spread them wide and flew straight for the station.",
+      "shot": "train"
+     }
+    ]
+   },
+   {
+    "replica": 22,
+    "picture": 11,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 13,
+      "text": "“Hold on—there’s one more passenger on his way!” she shouted to the driver.",
+      "shot": "owl_driver"
+     },
+     {
+      "firstWord": 13,
+      "words": 12,
+      "text": "Mo came charging along the platform, his bag bouncing against his side.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 25,
+      "words": 13,
+      "text": "Out of breath, he reached the carriage with barely a moment to spare.",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 23,
+    "picture": 12,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 9,
+      "text": "Mo climbed aboard and leaned towards the open window.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 9,
+      "words": 8,
+      "text": "“Thank you, both of you!” he called, waving.",
+      "shot": "mo"
+     }
+    ]
+   },
+   {
+    "replica": 24,
+    "picture": 12,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 15,
+      "text": "The beaver and the owl waved back as the train pulled out of the station.",
+      "shot": "friends"
+     },
+     {
+      "firstWord": 15,
+      "words": 9,
+      "text": "Mo sank into his seat, still catching his breath.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 24,
+      "words": 5,
+      "text": "That was a close call!",
+      "shot": "wide"
+     }
+    ]
+   },
+   {
+    "replica": 25,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 7,
+      "text": "Outside, the storm was gathering strength again.",
+      "shot": "window"
+     },
+     {
+      "firstWord": 7,
+      "words": 14,
+      "text": "Rain drummed against the windows, but inside the carriage, Mo was warm and snug.",
+      "shot": "mo"
+     }
+    ]
+   },
+   {
+    "replica": 26,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 7,
+      "text": "Mo drank deeply from his water bottle.",
+      "shot": "bottle"
+     },
+     {
+      "firstWord": 7,
+      "words": 15,
+      "text": "His stomach gave a loud rumble—all that rushing around had worked up quite an appetite.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 22,
+      "words": 7,
+      "text": "He unwrapped a sandwich and tucked in.",
+      "shot": "sandwich"
+     }
+    ]
+   },
+   {
+    "replica": 27,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 5,
+      "text": "And the berries and nuts?",
+      "shot": "berries"
+     },
+     {
+      "firstWord": 5,
+      "words": 8,
+      "text": "Those were tucked away to share with Lu.",
+      "shot": "mo"
+     },
+     {
+      "firstWord": 13,
+      "words": 9,
+      "text": "Mo smiled as the forest slipped past the window.",
+      "shot": "window"
+     }
+    ]
+   },
+   {
+    "replica": 28,
+    "picture": 13,
+    "beats": [
+     {
+      "firstWord": 0,
+      "words": 16,
+      "text": "He would arrive with muddy hands, a bag of treats and quite a story to tell.",
+      "shot": "wide"
+     },
+     {
+      "firstWord": 16,
+      "words": 23,
+      "text": "He’d lent his friends a hand when they needed it—and when his own plans nearly fell apart, they’d been there for him, too.",
+      "shot": "mo"
+     }
+    ]
+   }
+  ]
+ },
+ "effects": {
+  "rain": {
+   "heavy": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "light": [
+    5,
+    8,
+    9
+   ]
+  },
+  "blink": {
+   "6": {
+    "lid": "#fee2c9",
+    "eyes": [
+     [
+      0.2225,
+      0.55,
+      0.0262,
+      0.0175
+     ],
+     [
+      0.2888,
+      0.5417,
+      0.0225,
+      0.0158
+     ]
+    ],
+    "note": "cx, cy, rx, ry в долях картинки; моргает совёнок"
+   }
+  }
+ }
+}

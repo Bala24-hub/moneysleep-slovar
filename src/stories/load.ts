@@ -1,7 +1,7 @@
 // Загрузка сказок и место, где ребёнок остановился (IndexedDB, отдельно для каждой сказки и уровня).
 import { json } from '../content/loader.ts';
 import { getKv, setKv } from '../progress/db.ts';
-import type { Level, Pos, StoryCatalog, StoryFile, StoryMeta, StoryVoice } from './story.ts';
+import type { Level, Pos, StoryCatalog, StoryFile, StoryMeta, StoryShots, StoryVoice } from './story.ts';
 
 let catalog: Promise<StoryCatalog> | null = null;
 const files = new Map<string, Promise<StoryFile>>();
@@ -23,6 +23,15 @@ export function storyVoice(m: StoryMeta): Promise<StoryVoice | null> {
   const k = `${m.lang}/${m.id}`;
   if (!voices.has(k)) voices.set(k, json<StoryVoice>(`content/stories/${k}.voice.json`).catch(() => null));
   return voices.get(k)!;
+}
+
+const shotsFiles = new Map<string, Promise<StoryShots | null>>();
+
+/** Кадры и биты сказки (content/stories/<lang>/<id>.shots.json); нет файла — null: общий план, своя разбивка. */
+export function storyShots(m: StoryMeta): Promise<StoryShots | null> {
+  const k = `${m.lang}/${m.id}`;
+  if (!shotsFiles.has(k)) shotsFiles.set(k, json<StoryShots>(`content/stories/${k}.shots.json`).catch(() => null));
+  return shotsFiles.get(k)!;
 }
 
 const posKey = (id: string, level: Level) => `story.pos.${id}.${level}`;

@@ -122,7 +122,7 @@ describe('рассказчик l1', () => {
     F.l1.forEach((l, r) => {
       const e = narration(V, 1, r, lineText(l));
       expect(e, `l1 №${r + 1}`).not.toBeNull();
-      expect(e!.wt).toHaveLength((lineText(l).match(WORD) ?? []).length);
+      expect(e!.line.wt).toHaveLength((lineText(l).match(WORD) ?? []).length);
       expect(existsSync(join(ROOT, narrationUrl(M, 1, r)))).toBe(true);
     });
   });
@@ -145,3 +145,71 @@ describe('рассказчик l1', () => {
     expect(firstWordOf(counts, 1)).toBe(2);
   });
 });
+
+import shotsJson from '../content/stories/en-US/mo-and-the-storm.shots.json';
+import { frameOf, frameRect, type StoryShots } from '../src/stories/story.ts';
+
+describe('кадры и биты (Дополнение 2)', () => {
+  const S = shotsJson as unknown as StoryShots;
+  it('биты сходятся с текстом: l1 48, l2 73; предложения экрана = биты, у каждого свой кадр на своей картинке', () => {
+    const l1 = prepare(F.l1, 'ru', S, 1), l2 = prepare(F.l2, 'ru', S, 2);
+    expect(l1.reduce((n, l) => n + l.sentences.length, 0)).toBe(48);
+    expect(l2.reduce((n, l) => n + l.sentences.length, 0)).toBe(73);
+    for (const [lv, ls] of [['l1', l1], ['l2', l2]] as const)
+      ls.forEach((l, r) => {
+        expect(l.sentences).toEqual(S.levels[lv]![r].beats.map((b) => b.text));
+        for (const name of l.shots) expect(S.frames[String(l.p)][name], `${lv} №${r + 1} ${name}`).toBeDefined();
+        expect(l.tr.every(Boolean)).toBe(true);
+      });
+  });
+  it('реплика автора склеена с цитатой в один бит', () => {
+    const l = prepare(F.l1, 'ru', S, 1)[10];
+    expect(l.sentences).toContain('“My train!” says Mo.');
+  });
+  it('номер первого слова бита по таймингам (WORD) совпадает с началом бита на l1', () => {
+    prepare(F.l1, 'ru', S, 1).forEach((l, r) => {
+      const counts = wordCounts(l.sentences);
+      S.levels.l1![r].beats.forEach((b, i) => expect(firstWordOf(counts, i)).toBe(b.firstWord));
+    });
+  });
+  it('нет разметки — своя разбивка и общий план', () => {
+    const l = prepare(F.l1, 'ru', null, 1)[0];
+    expect(l.shots).toEqual(['wide', 'wide', 'wide']);
+    expect(frameOf(null, 1, 'x')).toEqual([0.5, 0.5, 1]);
+  });
+  it('кадр заполняет рамку: общий план — во всю ширину, лишнее сверху и снизу обрезается', () => {
+    const f = frameRect([0.5, 0.5, 1], 800, 1200, 361 / 470);
+    expect(f.w).toBe(800);
+    expect(f.h).toBeCloseTo(800 / (361 / 470));
+    expect(f.y).toBeCloseTo((1200 - f.h) / 2);
+  });
+  it('кадр у края прижимается внутрь; не помещается по высоте — уже', () => {
+    const edge = frameRect([0.05, 0.98, 0.4], 800, 1200, 0.75);
+    expect(edge.x).toBe(0);
+    expect(edge.y + edge.h).toBeCloseTo(1200);
+    const tall = frameRect([0.5, 0.5, 1], 800, 1200, 0.5);
+    expect(tall.h).toBe(1200);
+    expect(tall.w).toBe(600);
+  });
+});
+
+describe('рассказчик 0,85 (Дополнение 2)', () => {
+  const V = voice as unknown as StoryVoice;
+  it('по умолчанию 0,85: замедленные копии есть, тайминги и длительности × 1/0,85, оригиналы 1,0 на месте', () => {
+    expect(V.rate).toBe('0.85');
+    F.l1.forEach((l, r) => {
+      const slow = narration(V, 1, r, lineText(l))!, orig = narration(V, 1, r, lineText(l), '1')!;
+      expect(slow.rate).toBe('0.85');
+      expect(orig.rate).toBe('1');
+      expect(existsSync(join(ROOT, narrationUrl(M0, 1, r, '0.85')))).toBe(true);
+      expect(existsSync(join(ROOT, narrationUrl(M0, 1, r)))).toBe(true);
+      expect(slow.line.dur).toBeCloseTo(orig.line.dur / 0.85, 1);
+      slow.line.wt.forEach(([a], i) => expect(a).toBeCloseTo(orig.line.wt[i][0] / 0.85, 1));
+    });
+  });
+  it('нет замедленной копии реплики — звучит оригинал', () => {
+    const v = { ...V, rates: { '0.85': { l1: {} } } } as StoryVoice;
+    expect(narration(v, 1, 0, lineText(F.l1[0]))?.rate).toBe('1');
+  });
+});
+const M0 = C.stories[0];

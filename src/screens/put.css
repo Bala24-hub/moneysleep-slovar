@@ -348,7 +348,7 @@
   opacity: 0.38;
   pointer-events: none;
 }
-/* картинка целиком (fit) поверх своей размытой копии */
+/* картинка по кадрам (src/ui/story-picture.ts): кадр заполняет рамку, смена — растворение 280 мс; поверх — дождь и моргание */
 .st-pic {
   position: relative;
   flex: 1 1 calc(391 * var(--u));
@@ -361,26 +361,27 @@
 .st-layer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   opacity: 0;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.28s ease;
 }
 .st-layer.on {
   opacity: 1;
 }
-.st-blur {
+.st-media {
   position: absolute;
-  inset: -12%;
-  background: center / cover no-repeat;
-  filter: blur(calc(22 * var(--u))) saturate(1.1);
-  opacity: 0.85;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  -webkit-user-drag: none;
 }
-.st-img {
+.st-fx {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  -webkit-user-drag: none;
+  pointer-events: none;
 }
 .st-body {
   flex: none;
@@ -407,11 +408,12 @@
   padding: calc(1 * var(--u)) 0;
   cursor: pointer;
 }
-/* слово, которое сейчас читает рассказчик */
+/* слово, которое сейчас читает рассказчик (как в принятой пробе: синее на светло-синем) */
 .st-x.now {
-  background: #ffe9a3;
+  background: var(--p-blue-l);
+  color: var(--p-blue);
   border-radius: calc(7 * var(--u));
-  box-shadow: 0 0 0 calc(3 * var(--u)) #ffe9a3;
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--p-blue-l);
 }
 .st-w.sel {
   background: var(--p-blue-l);

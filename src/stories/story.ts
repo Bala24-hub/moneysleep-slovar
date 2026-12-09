@@ -33,6 +33,8 @@ export interface StoryMeta {
   pictures: number;
   /** Папка с картинками 01.webp … NN.webp. */
   images: string;
+  /** Размер картинки, px (кадры заданы в долях); по умолчанию 800×1200. */
+  size?: [number, number];
 }
 
 export interface StoryCatalog {
@@ -114,19 +116,75 @@ export function alignTr(en: string[], tr: string[]): string[] {
   return out;
 }
 
-/** Реплика, готовая к показу: предложения и перевод под каждым. */
+/** Реплика, готовая к показу: предложения (биты) с кадром и перевод под каждым. */
 export interface ShownLine {
   p: number;
   sentences: string[];
+  /** Имя кадра картинки для каждого предложения (shots.json; без разметки — общий план wide). */
+  shots: string[];
   tr: string[];
 }
 
-export function prepare(lines: StoryLine[], parent: string): ShownLine[] {
-  return lines.map((l) => {
-    const sentences = sentencesEn(lineText(l));
+// ---------------------------------------------------------------- кадры (Дополнение 2, 10.12.2026)
+/** Кадр: центр и ширина в долях картинки [cx, cy, w]. */
+export type Frame = [number, number, number];
+/** Бит — одно предложение реплики: слова считаются по пробелам (без «…»), авторская реплика склеена с цитатой. */
+export interface Beat {
+  firstWord: number;
+  words: number;
+  text: string;
+  shot: string;
+}
+export interface StoryShots {
+  /** Номер картинки → имя кадра → [cx, cy, w]. */
+  frames: Record<string, Record<string, Frame>>;
+  levels: Partial<Record<'l1' | 'l2', { replica: number; picture: number; beats: Beat[] }[]>>;
+  effects?: {
+    rain?: { heavy?: number[]; light?: number[] };
+    /** Номер картинки → моргание: цвет век и глаза [cx, cy, rx, ry] в долях картинки. */
+    blink?: Record<string, { lid: string; eyes: [number, number, number, number][] }>;
+  };
+}
+
+/** Биты реплики, если они сходятся с текстом (иначе — своя разбивка, кадр wide). */
+function beatsOf(shots: StoryShots | null | undefined, level: Level, r: number, text: string): Beat[] | null {
+  const bs = shots?.levels[`l${level}`]?.[r]?.beats;
+  return bs && bs.map((b) => b.text).join(' ') === text ? bs : null;
+}
+
+export function prepare(lines: StoryLine[], parent: string, shots?: StoryShots | null, level: Level = 1): ShownLine[] {
+  return lines.map((l, r) => {
+    const text = lineText(l);
+    const bs = beatsOf(shots, level, r, text);
+    const sentences = bs ? bs.map((b) => b.text) : sentencesEn(text);
     const t = typeof l[parent] === 'string' ? (l[parent] as string) : '';
-    return { p: l.p, sentences, tr: alignTr(sentences, sentencesTr(t)) };
+    return { p: l.p, sentences, shots: bs ? bs.map((b) => b.shot) : sentences.map(() => 'wide'), tr: alignTr(sentences, sentencesTr(t)) };
   });
+}
+
+/** Кадр картинки p по имени; нет такого — общий план. */
+export function frameOf(shots: StoryShots | null | undefined, p: number, name: string): Frame {
+  return shots?.frames[String(p)]?.[name] ?? [0.5, 0.5, 1];
+}
+
+/**
+ * Прямоугольник кадра в пикселях картинки (iw×ih) для рамки с пропорцией aspect (ширина/высота):
+ * кадр всегда заполняет рамку; не помещается по высоте — уже; вылезает за край — прижать внутрь.
+ */
+export function frameRect(f: Frame, iw: number, ih: number, aspect: number): { x: number; y: number; w: number; h: number } {
+  let w = Math.min(1, f[2]) * iw;
+  let h = w / aspect;
+  if (h > ih) {
+    h = ih;
+    w = h * aspect;
+  }
+  if (w > iw) {
+    w = iw;
+    h = w / aspect;
+  }
+  const x = Math.max(0, Math.min(iw - w, f[0] * iw - w / 2));
+  const y = Math.max(0, Math.min(ih - h, f[1] * ih - h / 2));
+  return { x, y, w, h };
 }
 
 /** Место в сказке: реплика r, предложение s. */
@@ -177,25 +235,34 @@ export function wordAt(wt: [number, number][], t: number): number {
   return i;
 }
 
-/** Рассказчик: content/stories/<lang>/<id>.voice.json (пишет tools/voice --story). */
+/** Рассказчик: content/stories/<lang>/<id>.voice.json (пишет tools/voice --story, замедление — --rate). */
 export interface StoryVoiceLine {
   text: string;
   dur: number;
   /** Слова реплики по порядку WORD: [начало, конец], с от начала файла. */
   wt: [number, number][];
 }
-export interface StoryVoice {
+type VoiceLevels = { l1?: Record<string, StoryVoiceLine>; l2?: Record<string, StoryVoiceLine> };
+export interface StoryVoice extends VoiceLevels {
   voiceId: string;
   modelId: string;
-  l1?: Record<string, StoryVoiceLine>;
-  l2?: Record<string, StoryVoiceLine>;
+  /** Замедленные копии (без смены высоты голоса): «0.85» → уровни; файлы — в папке <lang>/0.85/. */
+  rates?: Record<string, VoiceLevels>;
+  /** Скорость по умолчанию (Герхард 10.12.2026: 0,85); нет — 1,0. */
+  rate?: string;
 }
-/** Файл реплики рассказчика: assets/stories/<id>/<lang>/l1_01.mp3. */
-export const narrationUrl = (m: StoryMeta, level: Level, r: number) => `${m.images}/${m.lang}/l${level}_${String(r + 1).padStart(2, '0')}.mp3`;
-/** Запись реплики, если она сделана по нынешнему тексту. */
-export function narration(v: StoryVoice | null, level: Level, r: number, text: string): StoryVoiceLine | null {
-  const e = v?.[`l${level}`]?.[String(r + 1).padStart(2, '0')];
-  return e && e.text === text ? e : null;
+const no2 = (r: number) => String(r + 1).padStart(2, '0');
+
+/** Файл реплики рассказчика: assets/stories/<id>/<lang>/l1_01.mp3, замедленный — …/<lang>/0.85/l1_01.mp3. */
+export const narrationUrl = (m: StoryMeta, level: Level, r: number, rate = '1') =>
+  `${m.images}/${m.lang}/${rate === '1' ? '' : `${rate}/`}l${level}_${no2(r)}.mp3`;
+/** Запись реплики на скорости rate (по умолчанию — rate из файла), если она сделана по нынешнему тексту. */
+export function narration(v: StoryVoice | null, level: Level, r: number, text: string, rate = v?.rate): { line: StoryVoiceLine; rate: string } | null {
+  const base = v?.[`l${level}`]?.[no2(r)];
+  if (!base || base.text !== text) return null;
+  // замедленной копии нет (или она по старому тексту) — звучит исходная запись 1,0
+  const slow = rate && rate !== '1' ? v?.rates?.[rate]?.[`l${level}`]?.[no2(r)] : undefined;
+  return slow && slow.text === text ? { line: slow, rate: rate! } : { line: base, rate: '1' };
 }
 
 /** Перевод слова из словаря сказки; притяжательное ’s и формы — по самому слову, потом без ’s. */
