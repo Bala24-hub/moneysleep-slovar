@@ -5,7 +5,7 @@ import { url } from '../content/loader.ts';
 import { STAGES } from '../progress/stages.ts';
 import { h, onTap, playClass } from '../ui/dom.ts';
 import { COIN, ICON } from '../ui/icons.ts';
-import { Mo } from '../ui/mo.ts';
+import { MoStage } from '../ui/mo-stage.ts';
 import { MapScreen } from '../meta/screens.ts';
 import { RoomScreen } from './room.ts';
 
@@ -14,10 +14,10 @@ const PLANNED_ROOMS = 10;
 
 export class HomeScreen implements Screen {
   el: HTMLElement;
-  private mo: Mo;
+  private mo: MoStage;
 
   constructor(app: App) {
-    this.mo = new Mo(app.audio, 'mo-home');
+    this.mo = new MoStage(app.audio, 'mo-home');
     const grid = h('div', { class: 'rooms' });
     const { catalog, rooms, pack } = app.content;
     // комната без картинок (черновик: слова и озвучка уже есть) показывается как «скоро»

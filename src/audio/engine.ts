@@ -1,5 +1,4 @@
-// Звук через Web Audio: mp3/m4a → AudioBuffer → Analyser → динамики.
-// Анализатор даёт громкость голоса в полосе 250–3000 Гц — по ней открывается рот Mo.
+// Звук через Web Audio: mp3/m4a → AudioBuffer → динамики. Рот Мо идёт по дорожкам рта (clock() + *.mouth.json).
 // iOS Safari запускает AudioContext только внутри жеста, и pointerdown касанием жестом НЕ считается
 // (только pointerup / touchend / click). Поэтому listenForGestures() включает звук на этих событиях,
 // а play() никогда не висит: resume ждёт не дольше 1 с, сегмент — не дольше своей длины + 0,5 с.
@@ -13,12 +12,9 @@ export interface Segment {
 export class AudioEngine {
   private ctx: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
-  private bins: Uint8Array<ArrayBuffer> | null = null;
   private buffers = new Map<string, Promise<AudioBuffer | null>>();
   private current: AudioBufferSourceNode | null = null;
   private token = 0;
-  private lo = 0;
-  private hi = 0;
   /** Что звучит сейчас и когда началось (время AudioContext) — для дорожки рта. */
   private playing: { url: string; at: number } | null = null;
   speaking = false;
@@ -45,10 +41,6 @@ export class AudioEngine {
       this.analyser.fftSize = 1024;
       this.analyser.smoothingTimeConstant = 0.35;
       this.analyser.connect(this.ctx.destination);
-      this.bins = new Uint8Array(new ArrayBuffer(this.analyser.frequencyBinCount));
-      const hz = this.ctx.sampleRate / this.analyser.fftSize;
-      this.lo = Math.max(1, Math.floor(250 / hz));
-      this.hi = Math.min(this.analyser.frequencyBinCount - 1, Math.ceil(3000 / hz));
     }
     if (this.ctx.state !== 'running') {
       // «пустой» звук и resume — внутри жеста iOS разрешает дальнейшее воспроизведение
@@ -181,16 +173,6 @@ export class AudioEngine {
       }
     }
     return my === this.token;
-  }
-
-  /** Громкость голоса 0..1 в полосе 250–3000 Гц. */
-  level(): number {
-    if (!this.analyser || !this.bins || !this.speaking) return 0;
-    this.analyser.getByteFrequencyData(this.bins);
-    let sum = 0;
-    for (let i = this.lo; i <= this.hi; i++) sum += this.bins[i];
-    const avg = sum / (this.hi - this.lo + 1);
-    return Math.max(0, Math.min(1, (avg - 90) / 100));
   }
 }
 

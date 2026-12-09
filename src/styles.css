@@ -86,41 +86,9 @@ svg {
   justify-content: center;
   gap: 3vh;
 }
-/* Мо из слоёв (src/screens/start.ts): рост 33 % высоты экрана, рамка = рост × (1 + 1 % над помпоном + 7 % под тень) */
 .mo-start {
-  --body: 33vh;
-  position: relative;
-  flex: none;
-  height: calc(var(--body) * 1.08);
-  width: calc(var(--body) * var(--mo-w));
-  cursor: pointer;
-}
-.mo-start-body {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 93.5%;
-  animation: bob 2.8s ease-in-out infinite;
-}
-.mo-start-body.jump {
-  animation: jump 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
-/* мягкая тень под ступнями: на земле, не качается вместе с Мо, только чуть дышит */
-.mo-start-shadow {
-  position: absolute;
-  left: 50%;
-  top: calc(100% * 1.01 / 1.08);
-  width: calc(var(--body) * 0.56);
-  height: calc(var(--body) * 0.075);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #0009, #0005 55%, #0000);
-  animation: shadow-bob 2.8s ease-in-out infinite;
-}
-@keyframes shadow-bob {
-  50% {
-    transform: translate(-50%, -50%) scale(0.9);
-    opacity: 0.8;
-  }
+  /* рост 33 % высоты экрана */
+  height: calc(33vh * 1.08);
 }
 .big-play {
   width: 20vh;
@@ -156,10 +124,9 @@ svg {
   align-items: center;
   justify-content: space-between;
 }
-.mo.mo-home {
-  position: relative;
+.mo-home {
+  /* место и размер как у прежнего Мо: 90 % высоты верхней полосы */
   height: 90%;
-  aspect-ratio: 182 / 194;
 }
 .rooms {
   flex: 1;
@@ -690,17 +657,43 @@ svg {
   transform-origin: 50% 90%;
   animation: bob 2.8s ease-in-out infinite;
 }
-.mo svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  transition: transform 0.3s ease;
-}
 .mo.jump {
   animation: jump 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.mo.sad svg {
-  transform: rotate(-5deg) translateY(3%);
+/* Мо на своём месте экрана (src/ui/mo-stage.ts: старт, комнаты): рамка = рост × 1,08, ступни по центру низа,
+   ширина — под самую широкую позу (--mo-w в долях роста); высоту рамки задаёт класс экрана */
+.mo-stage {
+  position: relative;
+  flex: none;
+  aspect-ratio: var(--mo-w) / 1.08;
+  cursor: pointer;
+}
+.mo-stage-body {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 93.5%;
+  animation: bob 2.8s ease-in-out infinite;
+}
+.mo-stage-body.jump {
+  animation: jump 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* мягкая тень под ступнями: на земле, не качается вместе с Мо, только чуть дышит */
+.mo-stage-shadow {
+  position: absolute;
+  left: 50%;
+  top: calc(101% / 1.08);
+  width: calc(56% / var(--mo-w));
+  height: calc(7.5% / 1.08);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0009, #0005 55%, #0000);
+  animation: shadow-bob 2.8s ease-in-out infinite;
+}
+@keyframes shadow-bob {
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.8;
+  }
 }
 /* Мо из слоёв (src/ui/mo-figure.ts): позы по ступням, рот — накладка по координатам позы */
 .mo-fig {
