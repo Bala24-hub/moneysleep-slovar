@@ -66,6 +66,12 @@ async function boot() {
     dev.install(app);
   }
 
+  // скрытая диагностика звука: адрес с ?diag=1 (ребёнку не видна, ссылки на неё в приложении нет)
+  if (new URLSearchParams(location.search).has('diag')) {
+    const { DiagScreen } = await import('./screens/diag.ts');
+    app.show(new DiagScreen(app));
+    return;
+  }
   app.show(new StartScreen(app));
 }
 

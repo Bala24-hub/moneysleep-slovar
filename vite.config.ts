@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -60,8 +61,21 @@ function content(): Plugin {
   };
 }
 
+/** Версия сборки для страницы диагностики (?diag=1): коммит (на Vercel — VERCEL_GIT_COMMIT_SHA) и время сборки. */
+function buildId(): string {
+  let sha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? '';
+  if (!sha)
+    try {
+      sha = execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    } catch {
+      sha = 'local';
+    }
+  return `${sha} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+}
+
 export default defineConfig({
   plugins: [content()],
+  define: { __BUILD__: JSON.stringify(buildId()) },
   build: {
     assetsDir: 'app',
     target: 'safari15',

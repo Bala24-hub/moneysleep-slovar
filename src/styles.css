@@ -731,6 +731,47 @@ svg {
   inset: 0;
 }
 
+/* ---------------------------------------------------------------- диагностика звука (?diag=1, только для взрослых) */
+.screen.diag {
+  overflow-y: auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px 24px;
+  gap: 12px;
+  font: 500 14px/1.4 Onest, system-ui, sans-serif;
+  color: var(--white);
+  background: var(--bg);
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: pan-y;
+}
+.diag > * {
+  flex: none;
+}
+.diag h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.diag pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: inherit;
+  background: #ffffff10;
+  border-radius: 12px;
+  padding: 12px;
+}
+.diag-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.diag-btn {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 15px/1.2 Onest, system-ui, sans-serif;
+}
+
 /* ---------------------------------------------------------------- эффекты поверх всего */
 .fx-layer {
   position: fixed;

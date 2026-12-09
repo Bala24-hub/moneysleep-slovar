@@ -2,6 +2,10 @@
 // iOS Safari запускает AudioContext только внутри жеста, и pointerdown касанием жестом НЕ считается
 // (только pointerup / touchend / click). Поэтому listenForGestures() включает звук на этих событиях,
 // а play() никогда не висит: resume ждёт не дольше 1 с, сегмент — не дольше своей длины + 0,5 с.
+// Беззвучный режим iPhone глушит Web Audio («рингтон»). Чтобы звук шёл как у плеера, в том же жесте и ДО
+// AudioContext: navigator.audioSession.type = 'playback' (где есть) и тихий зацикленный <audio> (работает и без
+// audioSession). Тихий audio стоит, пока приложение на экране; при уходе с экрана — пауза, запуск — на следующем жесте.
+import silenceUrl from './silence.mp3?url';
 
 export interface Segment {
   /** URL файла или null, если озвучки ещё нет (тогда пауза по длине текста). */
@@ -20,6 +24,13 @@ export class AudioEngine {
   speaking = false;
   /** Досрочно закончить текущий сегмент (stop): ожидание в play() не остаётся висеть. */
   private cut: (() => void) | null = null;
+  /** Тихий зацикленный <audio>, который держит аудиосессию iOS в режиме плеера. */
+  private keep: HTMLAudioElement | null = null;
+  /** Для страницы диагностики (?diag=1): можно выключить тихий audio и сравнить. */
+  keepEnabled = true;
+  /** Первый и последний декодированные буферы — для диагностики: длина и пик (0 — тишина). */
+  first: BufInfo | null = null;
+  last: BufInfo | null = null;
 
   constructor() {
     if (typeof navigator !== 'undefined') playbackSession();
@@ -29,11 +40,55 @@ export class AudioEngine {
   listenForGestures(target: EventTarget = document): void {
     const fn = () => this.unlock();
     for (const t of GESTURES) target.addEventListener(t, fn, { capture: true, passive: true });
+    // ушли с экрана — тихий audio на паузу (не держим сессию и экран блокировки); вернулись — запустится на жесте
+    if (typeof document !== 'undefined')
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) this.keep?.pause();
+      });
+  }
+
+  /** Тихий зацикленный <audio> в жесте: iOS переводит аудиосессию в режим плеера, и Web Audio слышно без звонка. */
+  private keepAlive(): void {
+    if (!this.keepEnabled || typeof Audio === 'undefined' || (typeof document !== 'undefined' && document.hidden)) return;
+    if (!this.keep) {
+      const a = new Audio();
+      a.loop = true;
+      a.preload = 'auto';
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.setAttribute('x-webkit-airplay', 'deny');
+      (a as HTMLAudioElement & { disableRemotePlayback?: boolean }).disableRemotePlayback = true;
+      a.src = silenceUrl;
+      this.keep = a;
+    }
+    if (this.keep.paused) void this.keep.play().catch(() => {});
+  }
+
+  /** Диагностика: выключить / включить тихий audio. */
+  setKeepAlive(on: boolean): void {
+    this.keepEnabled = on;
+    if (!on) this.keep?.pause();
+  }
+
+  /** Состояние звука для страницы диагностики. */
+  diag() {
+    const s = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    const c = this.ctx as (AudioContext & { outputLatency?: number }) | null;
+    const k = this.keep;
+    return {
+      session: s ? s.type : null,
+      ctx: c ? { state: c.state as string, sampleRate: c.sampleRate, baseLatency: c.baseLatency, outputLatency: c.outputLatency ?? null, time: c.currentTime } : null,
+      keep: k ? { enabled: this.keepEnabled, paused: k.paused, readyState: k.readyState, time: k.currentTime, error: k.error?.code ?? null } : { enabled: this.keepEnabled, paused: true, readyState: 0, time: 0, error: null },
+      first: this.first,
+      last: this.last,
+    };
   }
 
   /** Создать и запустить AudioContext. Сработает только внутри жеста; вне жеста контекст создаётся и ждёт. */
   unlock(): void {
+    // порядок важен: сначала режим плеера (тип сессии и тихий audio), потом AudioContext и resume
     playbackSession();
+    this.keepAlive();
     if (!this.ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new AC();
@@ -66,6 +121,13 @@ export class AudioEngine {
       p = fetch(url)
         .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
         .then((data) => this.decode(data))
+        .then((buf) => {
+          let peak = 0;
+          for (let ch = 0; ch < buf.numberOfChannels; ch++) for (const v of buf.getChannelData(ch)) peak = Math.max(peak, Math.abs(v));
+          this.last = { url, duration: buf.duration, length: buf.length, sampleRate: buf.sampleRate, peak };
+          this.first ??= this.last;
+          return buf;
+        })
         .catch((e) => {
           console.warn('[audio] не загрузился', url, e);
           this.buffers.delete(url);
@@ -177,6 +239,14 @@ export class AudioEngine {
 }
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+interface BufInfo {
+  url: string;
+  duration: number;
+  length: number;
+  sampleRate: number;
+  peak: number;
+}
 
 /** Обещание или value по истечении ms — что раньше. */
 function within<T>(p: Promise<T>, ms: number, value: T): Promise<T> {

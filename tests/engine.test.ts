@@ -6,6 +6,10 @@ import { AudioEngine, RESUME_MS, TAIL_MS } from '../src/audio/engine.ts';
 class FakeCtx {
   static resumes: 'never' | 'ok' = 'never';
   static ends: 'never' | 'ok' = 'ok';
+  static log: string[] | null = null;
+  constructor() {
+    FakeCtx.log?.push('ctx');
+  }
   state: 'suspended' | 'running' = 'suspended';
   currentTime = 0;
   sampleRate = 44100;
@@ -30,6 +34,7 @@ class FakeCtx {
     return src;
   }
   resume() {
+    FakeCtx.log?.push('resume');
     if (FakeCtx.resumes === 'never') return new Promise<void>(() => {});
     this.state = 'running';
     return Promise.resolve();
@@ -50,6 +55,11 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
+  const g = globalThis as unknown as Record<string, unknown>;
+  delete g.Audio;
+  delete g.document;
+  FakeCtx.log = null;
+  if ('audioSession' in navigator) delete (navigator as unknown as Record<string, unknown>).audioSession;
 });
 
 /** Сколько миллисекунд (по поддельным часам) прошло до конца play(). */
@@ -114,5 +124,55 @@ describe('звук без зависаний (iOS)', () => {
     expect(a.unlocked).toBe(false);
     t.dispatchEvent(new Event('pointerup'));
     expect(a.unlocked).toBe(true);
+  });
+
+  it('беззвучный режим iPhone: тип сессии и тихий audio включаются ДО создания и resume AudioContext', () => {
+    const log: string[] = [];
+    FakeCtx.log = log;
+    FakeCtx.resumes = 'ok';
+    const listeners: Record<string, () => void> = {};
+    const doc = { hidden: false, addEventListener: (t: string, f: () => void) => (listeners[t] = f) };
+    class FakeAudio {
+      paused = true;
+      loop = false;
+      preload = '';
+      src = '';
+      setAttribute() {}
+      play() {
+        log.push(`audio.play loop=${this.loop}`);
+        this.paused = false;
+        return Promise.resolve();
+      }
+      pause() {
+        log.push('audio.pause');
+        this.paused = true;
+      }
+    }
+    let type = 'auto';
+    Object.defineProperty(navigator, 'audioSession', {
+      configurable: true,
+      value: {
+        get type() {
+          return type;
+        },
+        set type(v: string) {
+          log.push(`session=${v}`);
+          type = v;
+        },
+      },
+    });
+    const g = globalThis as unknown as Record<string, unknown>;
+    g.Audio = FakeAudio;
+    g.document = doc;
+    const a = new AudioEngine();
+    a.listenForGestures(new EventTarget());
+    a.unlock();
+    expect(log).toEqual(['session=playback', 'audio.play loop=true', 'ctx', 'resume']);
+    // ушли с экрана — тихий audio на паузу; следующий жест запускает снова
+    doc.hidden = true;
+    listeners.visibilitychange();
+    doc.hidden = false;
+    a.unlock();
+    expect(log.slice(4)).toEqual(['audio.pause', 'audio.play loop=true']);
   });
 });
