@@ -9,6 +9,9 @@
 //   npm run voice -- --balance                      остаток кредитов (без трат)
 //   VOICE_PYTHON=.venv-voice/bin/python npm run voice -- --lang en-US,myhome --retake --below 150 --takes 3 --max-credits 300 --yes
 //                                                   дубли для строк ниже 150 Гц (замер Praat), остаётся дубль ближе к медиане набора
+//   npm run voice -- --lang hints                   подсказки экранов (content/hints.json, en-US) → assets/audio/en-US/hint.*.mp3
+//   npm run voice -- --story mo-and-the-storm --level 1 --yes
+//                                                   рассказчик сказки: реплики уровня + тайминги слов (/with-timestamps)
 //   npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --prefix "[warmly] " --texts "Hi!|Try again." --yes
 //                                                   проба в тестовую папку (ассеты не трогает): <name>_1.mp3 …, <name>.json, <name>_all.mp3
 //
@@ -17,9 +20,10 @@
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, relative } from 'node:path';
 import { formId } from '../../src/content/keys.ts';
 import { voiceLines } from '../../src/meta/myhome.ts';
+import { WORD, lineText, linesOf, type Level, type StoryCatalog, type StoryFile } from '../../src/stories/story.ts';
 import type { Line, Pack } from '../../src/content/types.ts';
 import { ROOT, loadCatalog, loadPack } from '../../scripts/packs-lib.ts';
 import { writeMouthTrack } from '../../scripts/mouth-tracks.ts';
@@ -82,7 +86,10 @@ const ONLY = list('--only');
 const FORCE = new Set(list('--force') ?? []);
 /** Реплики двора: не языковой пакет, а свой источник (assets/myhome/audio). */
 const MYHOME = 'myhome';
-const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME];
+/** Подсказки экранов (content/hints.json): запись Мо на изучаемом языке, en-US. */
+const HINTS = 'hints';
+const HINTS_LANG = 'en-US';
+const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME, HINTS];
 const PING = flag('--ping');
 const BALANCE = flag('--balance');
 /** Значение флага как есть (без разбиения по запятым): для --texts и --prefix. */
@@ -91,6 +98,9 @@ const raw = (n: string): string | null => {
   return i >= 0 && i + 1 < argv.length ? argv[i + 1] : null;
 };
 const SAMPLE = raw('--sample');
+/** --story <id> --level 1: рассказчик сказки с таймингами слов. */
+const STORY = raw('--story');
+const LEVEL = num('--level', 1) as Level;
 /** --sample --as <id>: обработать дубли как эту строку (тишина в начале из leadSilenceSec) и положить рядом дорожку рта — готово к замене. */
 const AS = raw('--as');
 /** --sample --voice <id>: проба другим голосом (только в тестовую папку; config.json и ассеты не меняются). */
@@ -123,6 +133,11 @@ interface Src {
 /** Все записи источника: языковой пакет (порядок pack.json) или реплики двора (порядок voiceLines). */
 function source(lang: string): Src[] {
   if (lang === MYHOME) return voiceLines().map((l) => ({ id: basename(l.audio, '.mp3'), text: l.text, file: l.audio }));
+  if (lang === HINTS) {
+    const f = JSON.parse(readFileSync(join(ROOT, 'content/hints.json'), 'utf8')) as { hints: Record<string, Record<string, { text: string }>> };
+    const dir = loadPack(HINTS_LANG)!.audioDir;
+    return Object.entries(f.hints).map(([id, h]) => ({ id, text: h[HINTS_LANG]?.text?.trim() ?? '', file: join(dir, `${id}.mp3`) }));
+  }
   const pack = loadPack(lang);
   if (!pack) throw new Error(`нет пакета content/packs/${lang}/pack.json`);
   return entries(pack).map(([id, line]) => ({ id, text: line?.text?.trim() ?? '', file: join(pack.audioDir, line?.audio || `${id}.mp3`) }));
@@ -136,8 +151,8 @@ function source(lang: string): Src[] {
 function needed(lang: string, x: Src, log: Log): boolean {
   if (!existsSync(join(ROOT, x.file)) || FORCE.has(x.id)) return true;
   const e = log[x.id];
-  // файл без записи в журнале: в пакетах это готовые ассеты (эталон, не трогаем), во дворе — старая запись другим голосом
-  if (!e) return lang === MYHOME;
+  // файл без записи в журнале: в пакетах — готовые ассеты (без --force не трогаем); во дворе и в подсказках — перезаписать
+  if (!e) return lang === MYHOME || lang === HINTS;
   return e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text;
 }
 
@@ -270,6 +285,7 @@ const writeLog = (lang: string, log: Log) => {
 
 /** docs/audio-preview/<lang>-<комната>.mp3 — всё, что озвучено скриптом, в порядке pack.json. */
 async function buildPreviews(lang: string): Promise<string[]> {
+  if (lang === HINTS) return [];
   if (lang === MYHOME) {
     const log = readLog(lang);
     const files = source(lang)
@@ -674,6 +690,95 @@ async function batchFix() {
   }
 }
 
+// ---------------------------------------------------------------- рассказчик сказки
+/** Тишина перед голосом в файле реплики сказки, с: старт сразу, без щелчка. */
+const STORY_LEAD = 0.1;
+
+interface StoryVoiceLine {
+  text: string;
+  /** Длина файла, с. */
+  dur: number;
+  /** Слова реплики по порядку (как WORD в src/stories/story.ts): [начало, конец], с от начала файла. */
+  wt: [number, number][];
+}
+interface StoryVoice {
+  voiceId: string;
+  modelId: string;
+  /** l1 / l2 → номер реплики «01» … → запись. */
+  [level: string]: string | Record<string, StoryVoiceLine>;
+}
+
+/**
+ * --story <id> --level 1: реплики уровня голосом Mo через /with-timestamps. Файл — assets/stories/<id>/<lang>/l<уровень>_NN.mp3,
+ * тайминги слов — content/stories/<lang>/<id>.voice.json (по ним экран подсвечивает слова). Текст — реплика целиком
+ * (у реплик с пропуском — a + слово + b, без «…»). Переозвучивается реплика, у которой поменялись текст, голос или модель.
+ * Тайминги из ответа сдвигаются на срезанную тишину в начале (после обработки голос начинается ровно через STORY_LEAD).
+ */
+async function story(id: string, level: Level) {
+  const cat = JSON.parse(readFileSync(join(ROOT, 'content/stories/catalog.json'), 'utf8')) as StoryCatalog;
+  const meta = cat.stories.find((x) => x.id === id);
+  if (!meta) throw new Error(`нет сказки ${id} в content/stories/catalog.json`);
+  const file = JSON.parse(readFileSync(join(ROOT, `content/stories/${meta.lang}/${id}.json`), 'utf8')) as StoryFile;
+  const vPath = join(ROOT, `content/stories/${meta.lang}/${id}.voice.json`);
+  const voice: StoryVoice = existsSync(vPath) ? JSON.parse(readFileSync(vPath, 'utf8')) : { voiceId: CFG.voiceId, modelId: CFG.modelId };
+  const lk = `l${level}`;
+  const sameVoice = voice.voiceId === CFG.voiceId && voice.modelId === CFG.modelId;
+  const done = (sameVoice ? (voice[lk] as Record<string, StoryVoiceLine> | undefined) : undefined) ?? {};
+  const audioOf = (no: string) => `${meta.images}/${meta.lang}/${lk}_${no}.mp3`;
+  const items = linesOf(file, level)
+    .map((l, i) => ({ no: String(i + 1).padStart(2, '0'), text: lineText(l) }))
+    .filter((x) => (!ONLY || ONLY.includes(x.no)) && (FORCE.has(x.no) || done[x.no]?.text !== x.text || !existsSync(join(ROOT, audioOf(x.no)))));
+  const total = items.reduce((n, x) => n + chars(x.text), 0);
+  console.log(`Рассказчик «${id}», уровень ${level}: голос ${CFG.voiceId} · ${CFG.modelId} → ${meta.images}/${meta.lang}/`);
+  for (const x of items) console.log(`  ${lk}_${x.no}  ${String(chars(x.text)).padStart(4)}  ${x.text}`);
+  console.log(`Итого: ${items.length} реплик, ${total} знаков ≈ ${Math.ceil(total / 2)} кредитов. Лимит --max-chars ${MAX}${Number.isFinite(MAX_CREDITS) ? `, --max-credits ${MAX_CREDITS}` : ''}.`);
+  if (!YES) return console.log('Сухой прогон: ничего не отправлено. Для генерации добавьте --yes.');
+  if (!items.length) return console.log('Озвучивать нечего.');
+  if (total > MAX) {
+    process.exitCode = 2;
+    return console.log(`Стоп: ${total} знаков больше лимита ${MAX}.`);
+  }
+  const out: StoryVoice = sameVoice ? voice : { voiceId: CFG.voiceId, modelId: CFG.modelId };
+  const lines: Record<string, StoryVoiceLine> = { ...done };
+  let apiCost = 0;
+  const tmp = mkdtempSync(join(tmpdir(), 'ms-story-'));
+  try {
+    for (const x of items) {
+      if (apiCost + chars(x.text) > MAX_CREDITS) throw new Stop(`дальше лимит кредитов: списано ${apiCost}, лимит --max-credits ${MAX_CREDITS}`);
+      const { audio, align, cost } = await ttsTimed(x.text);
+      apiCost += cost ?? chars(x.text);
+      if (align.characters.join('') !== x.text) throw new Stop(`${lk}_${x.no}: выравнивание не совпало с текстом`);
+      const rawFile = join(tmp, 'raw.mp3');
+      writeFileSync(rawFile, audio);
+      // где в сыром файле начинается голос (тот же порог, что у обрезки тишины)
+      const pcm = await decode(rawFile, 44100);
+      const thr = 10 ** (CFG.silenceThresholdDb / 20);
+      let first = 0;
+      while (first < pcm.length && Math.abs(pcm[first]) <= thr) first++;
+      const shift = first / 44100 - STORY_LEAD;
+      const final = join(ROOT, audioOf(x.no));
+      mkdirSync(dirname(final), { recursive: true });
+      const lufs = await shape(rawFile, final + '.part.mp3', { ...CFG, leadSec: STORY_LEAD });
+      renameSync(final + '.part.mp3', final);
+      const st = align.character_start_times_seconds, en = align.character_end_times_seconds;
+      const r2 = (t: number) => Math.round(Math.max(0, t - shift) * 100) / 100;
+      const wt = [...x.text.matchAll(WORD)].map((m): [number, number] => [r2(st[m.index!]), r2(en[m.index! + m[0].length - 1])]);
+      const dur = Math.round(((await decode(final, 16000)).length / 16000) * 100) / 100;
+      lines[x.no] = { text: x.text, dur, wt };
+      out[lk] = Object.fromEntries(Object.entries(lines).sort(([a], [b]) => a.localeCompare(b)));
+      writeFileSync(vPath, JSON.stringify(out, null, 1) + '\n');
+      console.log(`  ✓ ${lk}_${x.no} (${chars(x.text)} зн., по API ${cost ?? '?'}, ${lufs.toFixed(1)} LUFS, ${dur} с, слов ${wt.length})`);
+    }
+  } catch (e) {
+    if (!(e instanceof Stop)) throw e;
+    console.log(`\nОстановлено: ${e.message}`);
+    process.exitCode = 1;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+    console.log(`\nПо ответу API списано ${apiCost}. Тайминги: ${relative(ROOT, vPath)}`);
+  }
+}
+
 /** --balance: остаток кредитов (GET /v1/user/subscription), кредиты не тратит. Ключ подставляет прокси среды. */
 async function balance() {
   let res: Response;
@@ -697,6 +802,7 @@ async function balance() {
 async function main() {
   if (PING) return ping();
   if (BALANCE) return balance();
+  if (STORY) return story(STORY, LEVEL);
   if (SAMPLE) return sample(SAMPLE);
   if (RETAKE) return retake();
   if (BATCH_TEST) return batchTest(BATCH_TEST);
@@ -761,7 +867,7 @@ async function main() {
     rmSync(tmp, { recursive: true, force: true });
     console.log(`\nСгенерировано файлов: ${done} из ${all.length}; знаков отправлено: ${spent}; по ответу API списано: ${apiCost}.`);
     for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
-    const packs = [...touched].filter((l) => l !== MYHOME);
+    const packs = [...touched].filter((l) => l !== MYHOME && l !== HINTS);
     if (packs.length) {
       console.log('\nВалидатор:');
       try {

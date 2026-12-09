@@ -5,18 +5,22 @@
 // Картинка целиком (fit) с размытым фоном по бокам. Звучащее предложение — чёрным, остальные — серым;
 // слово по нажатию — подсказка с переводом (без значка звука, пока нет записей слов). Строка перевода
 // под текстом; внизу — перевод вкл/выкл, назад, пауза/плей, вперёд, скорость.
-// Пока рассказчика нет: «вперёд»/«назад» листают по предложению; пауза/плей и скорость приглушены и без действия.
-// В конце — storyEnding() (временная монета → карта My Journey).
+// «Вперёд»/«назад» листают по предложению. Рассказчик (если записан для уровня — content/stories/<lang>/<id>.voice.json):
+// сказка читается сама сразу при открытии, с текущего предложения; звучащее слово подсвечивается по таймингам,
+// текущее предложение и перевод идут за голосом; после реплики — следующая. Пауза/плей — стоп/продолжить с начала
+// текущего предложения. Скорость пока приглушена и без действия. Механика «твоя очередь» — позже (сейчас чтение целиком).
+// Нет записи у реплики — плей приглушён, листание по нажатию. В конце — storyEnding() (временная монета → карта).
 import type { App, Screen } from '../app.ts';
 import { url } from '../content/loader.ts';
 import { PARENT_LANG, t } from '../i18n.ts';
 import { getKv, setKv } from '../progress/db.ts';
-import { helloDone, savePos, savedPos, setHelloDone, storyFile, storyToOpen } from '../stories/load.ts';
+import { helloDone, savePos, savedPos, setHelloDone, storyFile, storyToOpen, storyVoice } from '../stories/load.ts';
 import {
-  START, WORD, linesOf, lookup, nextPos, pictureUrl, prepare, prevPos, validPos,
-  type Level, type Pos, type ShownLine, type StoryFile, type StoryMeta,
+  START, WORD, firstWordOf, lineText, linesOf, lookup, narration, narrationUrl, nextPos, pictureUrl, prepare, prevPos,
+  sentenceOfWord, validPos, wordAt, wordCounts,
+  type Level, type Pos, type ShownLine, type StoryFile, type StoryMeta, type StoryVoice, type StoryVoiceLine,
 } from '../stories/story.ts';
-import { h, nextFrame, onTap } from '../ui/dom.ts';
+import { h, nextFrame, onTap, sleep } from '../ui/dom.ts';
 import { PI } from '../ui/put-icons.ts';
 import { layoutPut } from './put-layout.ts';
 import { storyEnding } from './story-end.ts';
@@ -25,6 +29,8 @@ import './put.css';
 const TR_KV = 'story.tr';
 /** Подсказка слова сама прячется через … мс. */
 const TIP_MS = 6000;
+/** Пауза между репликами рассказчика, мс. */
+const GAP_MS = 900;
 
 export class StoryScreen implements Screen {
   el: HTMLElement;
@@ -44,6 +50,12 @@ export class StoryScreen implements Screen {
   private tipTimer = 0;
   private ending = false;
   private gone = false;
+  private playBtn: HTMLButtonElement;
+  private playing = false;
+  /** Номер прохода чтения: смена (пауза, листание, уход) обрывает прежний. */
+  private run = 0;
+  private raf = 0;
+  private texts: string[];
 
   /** Заранее загрузить сказку уровня 1 (первый экран): по нажатию она откроется сразу. */
   static async preload(app: App): Promise<void> {
@@ -56,8 +68,8 @@ export class StoryScreen implements Screen {
 
   static async open(app: App, level: Level): Promise<StoryScreen> {
     const meta = await storyToOpen(level, app.content.pack.lang);
-    const [file, pos, showTr] = await Promise.all([storyFile(meta), savedPos(meta.id, level), getKv(TR_KV, true)]);
-    return new StoryScreen(app, meta, file, level, pos, showTr);
+    const [file, pos, showTr, voice] = await Promise.all([storyFile(meta), savedPos(meta.id, level), getKv(TR_KV, true), storyVoice(meta)]);
+    return new StoryScreen(app, meta, file, level, pos, showTr, voice);
   }
 
   constructor(
@@ -67,8 +79,10 @@ export class StoryScreen implements Screen {
     private level: Level,
     saved: Pos | null,
     private showTr: boolean,
+    private voice: StoryVoice | null = null,
   ) {
     this.lines = prepare(linesOf(file, level), PARENT_LANG);
+    this.texts = linesOf(file, level).map(lineText);
     this.pos = validPos(this.lines, saved);
 
     const btn = (cls: string, icon: string, label: string, fn?: () => void) => {
@@ -99,10 +113,11 @@ export class StoryScreen implements Screen {
 
     this.trBtn = btn('st-trb', PI.translate, t('story.tr'), () => void this.toggleTr());
     this.prevBtn = btn('st-nav', PI.prev, t('story.prev'), () => this.go(-1));
+    this.playBtn = btn('st-play', PI.play, t('story.play'), () => (this.playing ? this.pause() : void this.read()));
     const ctl = h('div', { class: 'st-ctl' },
       this.trBtn,
       this.prevBtn,
-      btn('st-play dim', PI.play, t('story.play')), // рассказчика пока нет: без действия
+      this.playBtn,
       btn('st-nav', PI.next, t('story.next'), () => this.go(1)),
       btn('st-round dim', PI.speed, t('story.speed'))); // скорость — вместе с рассказчиком
 
@@ -129,7 +144,100 @@ export class StoryScreen implements Screen {
       const hello = this.app.speech.greeting();
       if (hello.url && !this.gone) await this.app.audio.play([hello]);
     }
-    if (!this.gone) void this.app.hints.play(this.app.audio, 'hint.story');
+    if (this.gone) return;
+    await this.app.hints.play(this.app.audio, 'hint.story');
+    // «нажал — сразу идёт сказка»: если рассказчик записан, читаем сами
+    if (!this.gone && !this.playing && !this.ending && this.rec(this.pos.r)) void this.read();
+  }
+
+  // ------------------------------------------------------------------ рассказчик
+  /** Запись реплики r (по нынешнему тексту) или null. */
+  private rec(r: number): StoryVoiceLine | null {
+    return narration(this.voice, this.level, r, this.texts[r]);
+  }
+
+  private setPlaying(on: boolean) {
+    this.playing = on;
+    this.playBtn.innerHTML = on ? PI.pause : PI.play;
+    this.playBtn.classList.toggle('on', on);
+  }
+
+  /** Читать с текущего предложения: реплика за репликой до конца сказки (или до паузы / листания). */
+  private async read() {
+    const my = ++this.run;
+    this.setPlaying(true);
+    this.app.touched();
+    this.app.audio.unlock();
+    this.hideTip();
+    this.follow(my);
+    while (my === this.run && !this.gone) {
+      const r = this.pos.r;
+      const rec = this.rec(r);
+      if (!rec) break;
+      const counts = wordCounts(this.lines[r].sentences);
+      const w = firstWordOf(counts, this.pos.s);
+      const from = this.pos.s > 0 && rec.wt[w] ? Math.max(0, rec.wt[w][0] - 0.12) : 0;
+      const ok = await this.app.audio.play([{ url: url(narrationUrl(this.meta, this.level, r)), text: '', from }]);
+      if (!ok || my !== this.run || this.gone) return;
+      const next = this.lines[r + 1] ? { r: r + 1, s: 0 } : null;
+      if (!next) {
+        this.stopReading();
+        void this.finish();
+        return;
+      }
+      await sleep(GAP_MS);
+      if (my !== this.run || this.gone) return;
+      this.pos = next;
+      this.render();
+      void savePos(this.meta.id, this.level, next);
+    }
+    if (my === this.run) this.stopReading();
+  }
+
+  /** Подсветка звучащего слова; предложение и перевод идут за голосом. */
+  private follow(my: number) {
+    cancelAnimationFrame(this.raf);
+    const tick = () => {
+      if (my !== this.run || this.gone) return;
+      const c = this.app.audio.clock();
+      const r = this.pos.r;
+      const rec = this.rec(r);
+      if (c && rec && c.url.endsWith(narrationUrl(this.meta, this.level, r))) {
+        const i = wordAt(rec.wt, c.t);
+        if (i >= 0) {
+          const s = sentenceOfWord(wordCounts(this.lines[r].sentences), i);
+          if (s !== this.pos.s) {
+            this.pos = { r, s };
+            this.render();
+            void savePos(this.meta.id, this.level, this.pos);
+          }
+          this.markWord(i);
+        }
+      }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+
+  private markWord(i: number) {
+    const cur = this.en.querySelector('.st-x.now');
+    const want = this.en.querySelector(`.st-x[data-i="${i}"]`);
+    if (cur === want) return;
+    cur?.classList.remove('now');
+    want?.classList.add('now');
+  }
+
+  private stopReading() {
+    this.run++;
+    cancelAnimationFrame(this.raf);
+    this.setPlaying(false);
+    this.en.querySelector('.st-x.now')?.classList.remove('now');
+  }
+
+  private pause() {
+    this.app.touched();
+    this.stopReading();
+    this.app.audio.stop();
   }
 
   // ------------------------------------------------------------------ показ
@@ -137,25 +245,28 @@ export class StoryScreen implements Screen {
     const line = this.lines[this.pos.r];
     this.cnt.textContent = t('story.count', { n: line.p, m: this.meta.pictures });
     this.setPicture(line.p);
-    this.en.replaceChildren(...line.sentences.map((s, i) => this.sentence(s, i === this.pos.s)));
+    const counts = wordCounts(line.sentences);
+    this.en.replaceChildren(...line.sentences.map((s, i) => this.sentence(s, i === this.pos.s, firstWordOf(counts, i))));
     const tr = line.tr[this.pos.s] ?? '';
     this.trText.textContent = tr;
     this.tr.classList.toggle('off', !this.showTr || !tr);
     this.trBtn.classList.toggle('on', this.showTr);
     this.trBtn.setAttribute('aria-pressed', String(this.showTr));
     this.prevBtn.classList.toggle('dim', !prevPos(this.lines, this.pos));
+    this.playBtn.classList.toggle('dim', !this.rec(this.pos.r));
     // следующие картинки — заранее
     for (const l of this.lines.slice(this.pos.r + 1, this.pos.r + 4)) if (l.p !== line.p) new Image().src = url(pictureUrl(this.meta, l.p));
   }
 
-  /** Предложение: слова из словаря — нажимаются (подсказка с переводом). */
-  private sentence(text: string, cur: boolean): HTMLElement {
+  /** Предложение: каждое слово — span с номером в реплике (подсветка голоса); слова из словаря нажимаются. */
+  private sentence(text: string, cur: boolean, first: number): HTMLElement {
     const el = h('span', { class: `st-s${cur ? ' cur' : ''}` });
     let last = 0;
+    let i = first;
     for (const m of text.matchAll(WORD)) {
       const at = m.index ?? 0;
       if (at > last) el.append(text.slice(last, at));
-      el.append(lookup(this.file.dict, m[0]) ? h('span', { class: 'st-w' }, m[0]) : m[0]);
+      el.append(h('span', { class: `st-x${lookup(this.file.dict, m[0]) ? ' st-w' : ''}`, 'data-i': String(i++) }, m[0]));
       last = at + m[0].length;
     }
     if (last < text.length) el.append(text.slice(last));
@@ -189,6 +300,11 @@ export class StoryScreen implements Screen {
   private go(d: 1 | -1) {
     if (this.ending) return;
     this.hideTip();
+    const was = this.playing;
+    if (was) {
+      this.stopReading();
+      this.app.audio.stop();
+    }
     const p = d > 0 ? nextPos(this.lines, this.pos) : prevPos(this.lines, this.pos);
     if (!p) {
       if (d > 0) void this.finish();
@@ -197,11 +313,15 @@ export class StoryScreen implements Screen {
     this.pos = p;
     this.render();
     void savePos(this.meta.id, this.level, p);
+    // читали — читаем дальше с нового предложения
+    if (was && this.rec(p.r)) void this.read();
   }
 
   /** Конец сказки: следующий вход — сначала; монета (временная концовка) и карта. */
   private async finish() {
+    if (this.ending) return;
     this.ending = true;
+    this.stopReading();
     this.el.classList.add('ending');
     await savePos(this.meta.id, this.level, START);
     await storyEnding(this.app, this.el);
@@ -215,6 +335,7 @@ export class StoryScreen implements Screen {
 
   private async close() {
     this.hideTip();
+    this.stopReading();
     this.app.audio.stop();
     const { FirstScreen } = await import('./first.ts');
     this.app.show(new FirstScreen(this.app));
@@ -258,6 +379,8 @@ export class StoryScreen implements Screen {
 
   destroy() {
     this.gone = true;
+    this.run++;
+    cancelAnimationFrame(this.raf);
     this.hideTip();
   }
 }

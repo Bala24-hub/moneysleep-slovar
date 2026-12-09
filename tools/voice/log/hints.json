@@ -1,0 +1,42 @@
+{
+  "hint.story": {
+    "text": "Listen to the story. Tap a word to hear it.",
+    "chars": 43,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-09T22:31:41.787Z"
+  },
+  "hint.story_end": {
+    "text": "You got a coin! Tap the coin.",
+    "chars": 29,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-09T22:31:43.397Z"
+  },
+  "hint.yard": {
+    "text": "Choose what to buy.",
+    "chars": 19,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-09T22:31:44.636Z"
+  },
+  "hint.rooms": {
+    "text": "Choose a room.",
+    "chars": 14,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-09T22:31:45.673Z"
+  },
+  "hint.room": {
+    "text": "Tap a thing and listen.",
+    "chars": 23,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-09T22:31:47.053Z"
+  }
+}

@@ -11,6 +11,8 @@ export interface Segment {
   /** URL файла или null, если озвучки ещё нет (тогда пауза по длине текста). */
   url: string | null;
   text: string;
+  /** С какой секунды файла начать (рассказчик сказки: с текущего предложения). */
+  from?: number;
 }
 
 export class AudioEngine {
@@ -227,6 +229,7 @@ export class AudioEngine {
           src.buffer = buf;
           src.connect(this.analyser!);
           src.onended = finish;
+          const from = Math.min(Math.max(0, segs[i].from ?? 0), buf.duration);
           // onended может не прийти (контекст прервали): не дольше длины буфера + 0,5 с
           timer = window.setTimeout(() => {
             try {
@@ -235,13 +238,14 @@ export class AudioEngine {
               /* уже остановлен */
             }
             finish();
-          }, buf.duration * 1000 + TAIL_MS);
+          }, (buf.duration - from) * 1000 + TAIL_MS);
           this.cut = finish;
           this.current = src;
           this.speaking = true;
           const at = this.ctx!.currentTime;
-          src.start(at);
-          this.playing = { url: segs[i].url!, at };
+          src.start(at, from);
+          // часы (clock) считают от начала файла, а не от точки запуска
+          this.playing = { url: segs[i].url!, at: at - from };
         });
         this.speaking = false;
         if (my === this.token) this.playing = null;

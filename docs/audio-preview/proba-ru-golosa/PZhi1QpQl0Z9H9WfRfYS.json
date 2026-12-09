@@ -1,0 +1,24 @@
+{
+  "voiceId": "PZhi1QpQl0Z9H9WfRfYS",
+  "modelId": "eleven_v4",
+  "prefix": "",
+  "apiCost": 31,
+  "items": [
+    {
+      "file": "PZhi1QpQl0Z9H9WfRfYS_1.mp3",
+      "text": "Слушай сказку. Нажми на слово, и услышишь перевод.",
+      "sent": "Слушай сказку. Нажми на слово, и услышишь перевод.",
+      "chars": 50,
+      "cost": 24,
+      "lufs": -16.1
+    },
+    {
+      "file": "PZhi1QpQl0Z9H9WfRfYS_2.mp3",
+      "text": "Выбери комнату.",
+      "sent": "Выбери комнату.",
+      "chars": 15,
+      "cost": 7,
+      "lufs": -16
+    }
+  ]
+}

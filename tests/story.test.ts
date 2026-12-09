@@ -111,3 +111,37 @@ describe('словарь', () => {
     expect(lookup(F.dict, 'zzzz')).toBeNull();
   });
 });
+
+import voice from '../content/stories/en-US/mo-and-the-storm.voice.json';
+import { firstWordOf, narration, narrationUrl, sentenceOfWord, wordAt, wordCounts, type StoryVoice } from '../src/stories/story.ts';
+
+describe('рассказчик l1', () => {
+  const V = voice as unknown as StoryVoice;
+  const M = C.stories[0];
+  it('у каждой реплики l1 есть запись по нынешнему тексту и тайминг каждого слова', () => {
+    F.l1.forEach((l, r) => {
+      const e = narration(V, 1, r, lineText(l));
+      expect(e, `l1 №${r + 1}`).not.toBeNull();
+      expect(e!.wt).toHaveLength((lineText(l).match(WORD) ?? []).length);
+      expect(existsSync(join(ROOT, narrationUrl(M, 1, r)))).toBe(true);
+    });
+  });
+  it('l2 не озвучен (текст не подтверждён)', () => {
+    expect(narration(V, 2, 0, lineText(F.l2[0]))).toBeNull();
+  });
+  it('поменялся текст — запись не считается', () => {
+    expect(narration(V, 1, 0, 'Another text.')).toBeNull();
+  });
+  it('слово по времени и предложение по слову', () => {
+    const wt: [number, number][] = [[0.1, 0.3], [0.35, 0.6], [0.7, 0.9]];
+    expect(wordAt(wt, 0)).toBe(-1);
+    expect(wordAt(wt, 0.08)).toBe(0);
+    expect(wordAt(wt, 0.65)).toBe(1);
+    expect(wordAt(wt, 5)).toBe(2);
+    const counts = wordCounts(['Mo stops.', '“I can help,” he says.']);
+    expect(counts).toEqual([2, 5]);
+    expect(sentenceOfWord(counts, 1)).toBe(0);
+    expect(sentenceOfWord(counts, 2)).toBe(1);
+    expect(firstWordOf(counts, 1)).toBe(2);
+  });
+});

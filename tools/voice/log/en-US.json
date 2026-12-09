@@ -1634,140 +1634,138 @@
   "matrix.kitchen.19": {
     "text": "Time to clean up!",
     "chars": 17,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:36:31.815Z"
+    "at": "2026-12-09T22:28:20.649Z"
   },
   "matrix.kitchen.20": {
     "text": "I clear the table.",
     "chars": 18,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:36:32.738Z"
+    "lufs": -16.2,
+    "at": "2026-12-09T22:28:21.592Z"
   },
   "matrix.kitchen.21": {
     "text": "I scrape my plate into the trash can.",
     "chars": 37,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:36:33.857Z"
+    "lufs": -16.2,
+    "at": "2026-12-09T22:28:22.842Z"
   },
   "matrix.kitchen.22": {
     "text": "I load the dishwasher.",
     "chars": 22,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:36:34.723Z"
+    "lufs": -16,
+    "at": "2026-12-09T22:28:23.815Z"
   },
   "matrix.kitchen.23": {
     "text": "I wash the pot in the sink and dry it with the kitchen towel.",
     "chars": 61,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:36.162Z"
+    "lufs": -16.2,
+    "at": "2026-12-09T22:28:25.325Z"
   },
   "matrix.kitchen.24": {
     "text": "The cutting board goes back in its place.",
     "chars": 41,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:37.177Z"
+    "lufs": -16.2,
+    "at": "2026-12-09T22:28:26.602Z"
   },
   "matrix.kitchen.25": {
     "text": "I wipe the table.",
     "chars": 17,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
     "lufs": -16.2,
-    "at": "2026-12-08T21:36:38.124Z"
+    "at": "2026-12-09T22:28:27.657Z"
   },
   "matrix.kitchen.26": {
     "text": "I push in my chair.",
     "chars": 19,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:38.968Z"
+    "lufs": -16.1,
+    "at": "2026-12-09T22:28:28.655Z"
   },
   "matrix.kitchen.27": {
     "text": "Then I take out the trash.",
     "chars": 26,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:39.916Z"
+    "lufs": -16.2,
+    "at": "2026-12-09T22:28:29.664Z"
   },
   "matrix.kitchen.28": {
     "text": "Look! My kitchen is clean.",
     "chars": 26,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:40.906Z"
+    "lufs": -16.1,
+    "at": "2026-12-09T22:28:30.936Z"
   },
   "matrix.kitchen.29": {
     "text": "I always clean up after myself.",
     "chars": 31,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:49:32.227Z",
-    "f0": 108,
-    "take": "3/3"
+    "at": "2026-12-09T22:28:32.402Z"
   },
   "matrix.kitchen.full": {
     "text": "This is my kitchen! I love my kitchen. I open the fridge. Mmm, milk! I close the fridge. The pot is on the stove. The frying pan is hot. Something yummy is in the oven! I look out the window. What a nice day! Now I set the table. I put the placemat on the table. I put the plate on the placemat. Here is my fork, my knife and my spoon. Here is my cup and my bowl. I sit on my chair. Yum, yum, yum! All done! Time to clean up! I clear the table. I scrape my plate into the trash can. I load the dishwasher. I wash the pot in the sink and dry it with the kitchen towel. The cutting board goes back in its place. I wipe the table. I push in my chair. Then I take out the trash. Look! My kitchen is clean. I always clean up after myself.",
     "chars": 733,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16.1,
-    "at": "2026-12-08T21:36:54.576Z"
+    "lufs": -16.2,
+    "at": "2026-12-09T22:28:44.486Z"
   },
   "mo.try_again": {
     "text": "Try again.",
     "chars": 10,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
     "lufs": -16,
-    "at": "2026-12-08T21:36:55.333Z"
+    "at": "2026-12-09T22:28:45.443Z"
   },
   "mo.this_is_not": {
     "text": "This is not",
     "chars": 11,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16.2,
-    "at": "2026-12-08T21:36:56.123Z"
+    "lufs": -16,
+    "at": "2026-12-09T22:28:46.417Z"
   },
   "mo.this_is": {
     "text": "This is",
     "chars": 7,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16.3,
-    "at": "2026-12-08T21:36:57.077Z"
+    "lufs": -16.1,
+    "at": "2026-12-09T22:28:47.470Z"
   },
   "mo.whats_next": {
     "text": "What's next?",
     "chars": 12,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
     "lufs": -16.1,
-    "at": "2026-12-08T21:36:57.808Z"
+    "at": "2026-12-09T22:28:48.418Z"
   },
   "mo.now_you_tell_mo": {
     "text": "Now you tell Mo!",
     "chars": 16,
-    "voiceId": "VZecfgmpcTkkHNOiQKWr",
+    "voiceId": "BHr135B5EUBtaWheVj8S",
     "modelId": "eleven_v4",
-    "lufs": -16,
-    "at": "2026-12-08T21:36:58.665Z"
+    "lufs": -16.1,
+    "at": "2026-12-09T22:28:49.406Z"
   },
   "mo.hello": {
     "text": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",

@@ -156,6 +156,48 @@ export function validPos(lines: ShownLine[], p: Pos | null | undefined): Pos {
 /** Слова для нажатия: латиница с апострофом внутри (it’s, beaver’s). */
 export const WORD = /[A-Za-z]+(?:['’][A-Za-z]+)*/g;
 
+/** Сколько слов (WORD) в каждом предложении: слово i реплики → предложение. */
+export const wordCounts = (sentences: string[]) => sentences.map((s) => (s.match(WORD) ?? []).length);
+
+export function sentenceOfWord(counts: number[], i: number): number {
+  let n = 0;
+  for (let s = 0; s < counts.length; s++) {
+    n += counts[s];
+    if (i < n) return s;
+  }
+  return counts.length - 1;
+}
+
+export const firstWordOf = (counts: number[], s: number) => counts.slice(0, s).reduce((a, b) => a + b, 0);
+
+/** Какое слово звучит в момент t (с): последнее, чьё начало уже наступило (как в прототипе 29.11, −0,03 с). */
+export function wordAt(wt: [number, number][], t: number): number {
+  let i = -1;
+  for (let j = 0; j < wt.length && t >= wt[j][0] - 0.03; j++) i = j;
+  return i;
+}
+
+/** Рассказчик: content/stories/<lang>/<id>.voice.json (пишет tools/voice --story). */
+export interface StoryVoiceLine {
+  text: string;
+  dur: number;
+  /** Слова реплики по порядку WORD: [начало, конец], с от начала файла. */
+  wt: [number, number][];
+}
+export interface StoryVoice {
+  voiceId: string;
+  modelId: string;
+  l1?: Record<string, StoryVoiceLine>;
+  l2?: Record<string, StoryVoiceLine>;
+}
+/** Файл реплики рассказчика: assets/stories/<id>/<lang>/l1_01.mp3. */
+export const narrationUrl = (m: StoryMeta, level: Level, r: number) => `${m.images}/${m.lang}/l${level}_${String(r + 1).padStart(2, '0')}.mp3`;
+/** Запись реплики, если она сделана по нынешнему тексту. */
+export function narration(v: StoryVoice | null, level: Level, r: number, text: string): StoryVoiceLine | null {
+  const e = v?.[`l${level}`]?.[String(r + 1).padStart(2, '0')];
+  return e && e.text === text ? e : null;
+}
+
 /** Перевод слова из словаря сказки; притяжательное ’s и формы — по самому слову, потом без ’s. */
 export function lookup(dict: StoryFile['dict'], word: string): [string, string] | null {
   const k = word.toLowerCase().replace(/’/g, "'");

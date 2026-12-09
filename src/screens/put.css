@@ -402,6 +402,12 @@
   padding: calc(1 * var(--u)) 0;
   cursor: pointer;
 }
+/* слово, которое сейчас читает рассказчик */
+.st-x.now {
+  background: #ffe9a3;
+  border-radius: calc(7 * var(--u));
+  box-shadow: 0 0 0 calc(3 * var(--u)) #ffe9a3;
+}
 .st-w.sel {
   background: var(--p-blue-l);
   color: var(--p-blue);

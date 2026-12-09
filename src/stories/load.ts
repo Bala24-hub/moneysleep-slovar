@@ -1,7 +1,7 @@
 // Загрузка сказок и место, где ребёнок остановился (IndexedDB, отдельно для каждой сказки и уровня).
 import { json } from '../content/loader.ts';
 import { getKv, setKv } from '../progress/db.ts';
-import type { Level, Pos, StoryCatalog, StoryFile, StoryMeta } from './story.ts';
+import type { Level, Pos, StoryCatalog, StoryFile, StoryMeta, StoryVoice } from './story.ts';
 
 let catalog: Promise<StoryCatalog> | null = null;
 const files = new Map<string, Promise<StoryFile>>();
@@ -14,6 +14,15 @@ export function storyFile(m: StoryMeta): Promise<StoryFile> {
   const k = `${m.lang}/${m.id}`;
   if (!files.has(k)) files.set(k, json<StoryFile>(`content/stories/${k}.json`));
   return files.get(k)!;
+}
+
+const voices = new Map<string, Promise<StoryVoice | null>>();
+
+/** Тайминги рассказчика (если записан); нет файла — null: сказка без звука, листание по нажатию. */
+export function storyVoice(m: StoryMeta): Promise<StoryVoice | null> {
+  const k = `${m.lang}/${m.id}`;
+  if (!voices.has(k)) voices.set(k, json<StoryVoice>(`content/stories/${k}.voice.json`).catch(() => null));
+  return voices.get(k)!;
 }
 
 const posKey = (id: string, level: Level) => `story.pos.${id}.${level}`;

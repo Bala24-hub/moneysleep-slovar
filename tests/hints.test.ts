@@ -8,17 +8,19 @@ const rec = (audio: string | null) => ({ text: 'x', audio });
 const withAudio = (en: string | null, ru: string | null): HintsFile => ({ parentPlays: 3, hints: { 'hint.story': { 'en-US': rec(en), ru: rec(ru) } } });
 
 describe('подсказки', () => {
-  it('у каждого экрана есть тексты EN и RU; записей пока нет', () => {
+  it('у каждого экрана есть тексты EN и RU; EN записаны (Dan), RU — ещё нет', () => {
     for (const k of HINT_KEYS) {
       expect(F.hints[k]['en-US'].text).toBeTruthy();
       expect(F.hints[k].ru.text).toBeTruthy();
-      expect(F.hints[k]['en-US'].audio).toBeNull();
+      expect(F.hints[k]['en-US'].audio).toBe(`assets/audio/en-US/${k}.mp3`);
       expect(F.hints[k].ru.audio).toBeNull();
     }
     expect(F.parentPlays).toBe(3);
   });
   it('без записей — тишина (ни пауз, ни счёта)', () => {
-    expect(planHint(F, 'hint.story', 'en-US', 'ru', 0)).toEqual({ segs: [], parent: false });
+    expect(planHint(withAudio(null, null), 'hint.story', 'en-US', 'ru', 0)).toEqual({ segs: [], parent: false });
+    // сейчас: EN есть, RU нет — звучит только Мо, счётчик RU не тратится
+    expect(planHint(F, 'hint.story', 'en-US', 'ru', 0)).toMatchObject({ parent: false, segs: [{ text: 'Listen to the story. Tap a word to hear it.' }] });
   });
   it('сначала Мо по-английски, потом русский голос — первые 3 захода, дальше только английский', () => {
     const f = withAudio('a/en.mp3', 'a/ru.mp3');
