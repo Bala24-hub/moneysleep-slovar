@@ -6,6 +6,7 @@
 //   npm run voice -- --force mo.thank_you --yes     перезаписать эти id, даже если файл есть
 //   npm run voice -- --lang myhome                  реплики двора (assets/myhome/audio, тексты из src/meta/myhome.ts)
 //   npm run voice -- --ping                         проверка связи и ключа без кредитов (пустой текст)
+//   npm run voice -- --balance                      остаток кредитов (без трат)
 //   VOICE_PYTHON=.venv-voice/bin/python npm run voice -- --lang en-US,myhome --retake --below 150 --takes 3 --max-credits 300 --yes
 //                                                   дубли для строк ниже 150 Гц (замер Praat), остаётся дубль ближе к медиане набора
 //   npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --prefix "[warmly] " --texts "Hi!|Try again." --yes
@@ -83,6 +84,7 @@ const FORCE = new Set(list('--force') ?? []);
 const MYHOME = 'myhome';
 const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME];
 const PING = flag('--ping');
+const BALANCE = flag('--balance');
 /** Значение флага как есть (без разбиения по запятым): для --texts и --prefix. */
 const raw = (n: string): string | null => {
   const i = argv.indexOf(n);
@@ -186,6 +188,8 @@ async function request(path: string, text: string, accept: string, model = CFG.m
     }
     if (res.ok) return res;
     const body = (await res.text()).slice(0, 300);
+    if (body.includes('quota_exceeded'))
+      throw new Stop(`ElevenLabs ответил ${res.status}: ${body}\nКончилась квота: лимит кредитов самого API-ключа или аккаунта. Поднять лимит ключа — ElevenLabs → Developers → API Keys, или пополнить кредиты; потом запустить тот же прогон, он продолжится с места.`);
     if (res.status === 401 || res.status === 403)
       throw new Stop(`ElevenLabs ответил ${res.status}: ${body}\nКлюч не подставлен или не подходит: нужен «Сетевой секрет» среды для api.elevenlabs.io (заголовок xi-api-key).`);
     if ((res.status === 429 || res.status >= 500) && attempt < 4) {
@@ -670,9 +674,29 @@ async function batchFix() {
   }
 }
 
+/** --balance: остаток кредитов (GET /v1/user/subscription), кредиты не тратит. Ключ подставляет прокси среды. */
+async function balance() {
+  let res: Response;
+  try {
+    res = await fetch('https://api.elevenlabs.io/v1/user/subscription');
+  } catch (e) {
+    throw new Stop(`нет связи с api.elevenlabs.io (${netCause(e)}).\n${CLOSED}`);
+  }
+  if (!res.ok) {
+    console.log(`ElevenLabs ответил ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    if (res.status === 401 || res.status === 403) console.log('Остаток отсюда не виден: у ключа нет права user_read (или ключ не подставлен). Остаток — в кабинете ElevenLabs или дать ключу право user_read.');
+    process.exitCode = 1;
+    return;
+  }
+  const j = (await res.json()) as { character_count: number; character_limit: number; next_character_count_reset_unix?: number; tier?: string };
+  const reset = j.next_character_count_reset_unix ? new Date(j.next_character_count_reset_unix * 1000).toISOString().slice(0, 10) : '?';
+  console.log(`Кредиты ElevenLabs${j.tier ? ` (${j.tier})` : ''}: израсходовано ${j.character_count} из ${j.character_limit}, осталось ${j.character_limit - j.character_count}. Сброс ${reset}.`);
+}
+
 // ---------------------------------------------------------------- main
 async function main() {
   if (PING) return ping();
+  if (BALANCE) return balance();
   if (SAMPLE) return sample(SAMPLE);
   if (RETAKE) return retake();
   if (BATCH_TEST) return batchTest(BATCH_TEST);
