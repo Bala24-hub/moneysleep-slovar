@@ -34,8 +34,8 @@ export class FirstScreen implements Screen {
       this.mo.setPose('wave');
     });
 
-    const tile = (img: string, title: string, sub: string, go: () => void) => {
-      const b = h('button', { class: 'fs-tile' },
+    const tile = (img: string, title: string, sub: string, go: () => void, cls = '') => {
+      const b = h('button', { class: `fs-tile${cls}` },
         h('img', { src: url(`assets/home/${img}.webp`), alt: '', draggable: 'false' }),
         h('b', {}, title), h('span', {}, sub));
       onTap(b, go);
@@ -57,7 +57,7 @@ export class FirstScreen implements Screen {
       h('div', { class: 'fs-tiles' },
         tile('tile_mo_baby', t('tile.easy'), t('tile.easy.sub'), () => this.story(1)),
         tile('tile_mo_smart', t('tile.hard'), t('tile.hard.sub'), () => this.story(2)),
-        tile('tile_dictionary', t('tile.dict'), t('tile.dict.sub'), () => this.dictionary())),
+        tile('tile_dictionary', t('tile.dict'), t('tile.dict.sub'), () => this.dictionary(), ' fs-dict')),
       h('div', { class: 'fs-sp' }),
       start);
     this.el = h('div', { class: 'screen put first' }, wrap);

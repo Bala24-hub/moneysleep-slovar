@@ -10,5 +10,11 @@
   "maxChars": 2500,
   "leadSilenceSec": {
     "mo.hello": 0.18
+  },
+  "parentVoices": {
+    "ru": {
+      "voiceId": "jwbGuHZdunguar9gN9cY",
+      "modelId": "eleven_v4"
+    }
   }
 }

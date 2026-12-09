@@ -6,7 +6,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 const ROOT = import.meta.dirname;
 /** Что из репозитория нужно приложению во время работы (оригиналы сцен не нужны). */
-const RUNTIME = ['content', 'assets/scenes/app', 'assets/mo', 'assets/audio', 'assets/myhome', 'assets/stories', 'assets/home'];
+const RUNTIME = ['content', 'assets/scenes/app', 'assets/mo', 'assets/audio', 'assets/myhome', 'assets/stories', 'assets/home', 'assets/parent'];
 const AUDIO = /\.(mp3|m4a)$/i;
 
 function walk(dir: string): string[] {

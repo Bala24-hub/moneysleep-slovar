@@ -41,6 +41,8 @@ interface Config {
   maxChars: number;
   /** Тишина в начале файла для отдельных id, с (приветствие на старте: iPhone не съедает начало «Hello»). */
   leadSilenceSec?: Record<string, number>;
+  /** Голоса на языке родителя (подсказки экранов; это не Мо): ru → голос и модель. */
+  parentVoices?: Record<string, { voiceId: string; modelId: string }>;
 }
 const CFG = JSON.parse(readFileSync(join(import.meta.dirname, 'config.json'), 'utf8')) as Config;
 /** Обработка для строки id: общие настройки + своя тишина в начале, если задана. */
@@ -89,7 +91,16 @@ const MYHOME = 'myhome';
 /** Подсказки экранов (content/hints.json): запись Мо на изучаемом языке, en-US. */
 const HINTS = 'hints';
 const HINTS_LANG = 'en-US';
-const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME, HINTS];
+/** Подсказки на языке родителя (ru): свой голос из parentVoices, без дорожки рта (это не голос Мо), assets/parent/ru/. */
+const HINTS_RU = 'hints-ru';
+const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME, HINTS, HINTS_RU];
+/** Голос и модель источника: подсказки на языке родителя — свой голос, всё остальное — Мо. */
+function voiceFor(lang: string): { voiceId: string; modelId: string } {
+  if (lang !== HINTS_RU) return { voiceId: CFG.voiceId, modelId: CFG.modelId };
+  const v = CFG.parentVoices?.ru;
+  if (!v) throw new Error('нет parentVoices.ru в config.json');
+  return v;
+}
 const PING = flag('--ping');
 const BALANCE = flag('--balance');
 /** Значение флага как есть (без разбиения по запятым): для --texts и --prefix. */
@@ -138,6 +149,10 @@ function source(lang: string): Src[] {
     const dir = loadPack(HINTS_LANG)!.audioDir;
     return Object.entries(f.hints).map(([id, h]) => ({ id, text: h[HINTS_LANG]?.text?.trim() ?? '', file: join(dir, `${id}.mp3`) }));
   }
+  if (lang === HINTS_RU) {
+    const f = JSON.parse(readFileSync(join(ROOT, 'content/hints.json'), 'utf8')) as { hints: Record<string, Record<string, { text: string }>> };
+    return Object.entries(f.hints).map(([id, h]) => ({ id, text: h.ru?.text?.trim() ?? '', file: `assets/parent/ru/${id}.mp3` }));
+  }
   const pack = loadPack(lang);
   if (!pack) throw new Error(`нет пакета content/packs/${lang}/pack.json`);
   return entries(pack).map(([id, line]) => ({ id, text: line?.text?.trim() ?? '', file: join(pack.audioDir, line?.audio || `${id}.mp3`) }));
@@ -152,8 +167,9 @@ function needed(lang: string, x: Src, log: Log): boolean {
   if (!existsSync(join(ROOT, x.file)) || FORCE.has(x.id)) return true;
   const e = log[x.id];
   // файл без записи в журнале: в пакетах — готовые ассеты (без --force не трогаем); во дворе и в подсказках — перезаписать
-  if (!e) return lang === MYHOME || lang === HINTS;
-  return e.voiceId !== CFG.voiceId || e.modelId !== CFG.modelId || e.text !== x.text;
+  if (!e) return lang === MYHOME || lang === HINTS || lang === HINTS_RU;
+  const v = voiceFor(lang);
+  return e.voiceId !== v.voiceId || e.modelId !== v.modelId || e.text !== x.text;
 }
 
 function plan(lang: string): { items: Item[]; noText: string[] } {
@@ -188,8 +204,8 @@ function netCause(e: unknown): string {
 }
 
 /** POST к text-to-speech: повторы на 429/5xx, понятные ошибки сети и ключа. */
-async function request(path: string, text: string, accept: string, model = CFG.modelId): Promise<Response> {
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${VOICE}${path}?output_format=${CFG.outputFormat}`;
+async function request(path: string, text: string, accept: string, model = CFG.modelId, voice = VOICE): Promise<Response> {
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${voice}${path}?output_format=${CFG.outputFormat}`;
   for (let attempt = 1; ; attempt++) {
     let res: Response;
     try {
@@ -222,8 +238,8 @@ const costOf = (res: Response) => {
   return Number.isFinite(c) ? c : null;
 };
 
-async function tts(text: string, model = CFG.modelId): Promise<{ audio: Buffer; cost: number | null }> {
-  const res = await request('', text, 'audio/mpeg', model);
+async function tts(text: string, model = CFG.modelId, voice = VOICE): Promise<{ audio: Buffer; cost: number | null }> {
+  const res = await request('', text, 'audio/mpeg', model, voice);
   return { audio: Buffer.from(await res.arrayBuffer()), cost: costOf(res) };
 }
 
@@ -285,7 +301,7 @@ const writeLog = (lang: string, log: Log) => {
 
 /** docs/audio-preview/<lang>-<комната>.mp3 — всё, что озвучено скриптом, в порядке pack.json. */
 async function buildPreviews(lang: string): Promise<string[]> {
-  if (lang === HINTS) return [];
+  if (lang === HINTS || lang === HINTS_RU) return [];
   if (lang === MYHOME) {
     const log = readLog(lang);
     const files = source(lang)
@@ -808,7 +824,7 @@ async function main() {
   if (BATCH_TEST) return batchTest(BATCH_TEST);
   if (BATCH_FIX) return batchFix();
   if (RESHAPE) return reshapeExisting(RESHAPE);
-  console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}`);
+  console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}${LANGS.includes(HINTS_RU) ? ` · подсказки ru: ${voiceFor(HINTS_RU).voiceId} · ${voiceFor(HINTS_RU).modelId}` : ''}`);
   const all: Item[] = [];
   for (const lang of LANGS) {
     const { items, noText } = plan(lang);
@@ -841,7 +857,8 @@ async function main() {
   try {
     for (const x of all) {
       if (apiCost + x.chars > MAX_CREDITS) throw new Stop(`дальше лимит кредитов: списано ${apiCost}, следующая строка до ${x.chars}, лимит --max-credits ${MAX_CREDITS}`);
-      const { audio, cost } = await tts(x.text);
+      const v = voiceFor(x.lang);
+      const { audio, cost } = await tts(x.text, v.modelId, v.voiceId);
       spent += x.chars;
       apiCost += cost ?? x.chars;
       const raw = join(tmp, 'raw.mp3');
@@ -851,9 +868,9 @@ async function main() {
       mkdirSync(dirname(final), { recursive: true });
       const lufs = await shape(raw, part, shapeFor(x.id));
       renameSync(part, final);
-      writeMouthTrack(final); // дорожка рта рядом с mp3
+      if (x.lang !== HINTS_RU) writeMouthTrack(final); // дорожка рта рядом с mp3 (не у голоса родителя: рот Мо под него не двигается)
       const log = readLog(x.lang);
-      log[x.id] = { text: x.text, chars: x.chars, voiceId: CFG.voiceId, modelId: CFG.modelId, lufs, at: new Date().toISOString() };
+      log[x.id] = { text: x.text, chars: x.chars, voiceId: v.voiceId, modelId: v.modelId, lufs, at: new Date().toISOString() };
       writeLog(x.lang, log);
       touched.add(x.lang);
       done++;
@@ -867,7 +884,7 @@ async function main() {
     rmSync(tmp, { recursive: true, force: true });
     console.log(`\nСгенерировано файлов: ${done} из ${all.length}; знаков отправлено: ${spent}; по ответу API списано: ${apiCost}.`);
     for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
-    const packs = [...touched].filter((l) => l !== MYHOME && l !== HINTS);
+    const packs = [...touched].filter((l) => l !== MYHOME && l !== HINTS && l !== HINTS_RU);
     if (packs.length) {
       console.log('\nВалидатор:');
       try {

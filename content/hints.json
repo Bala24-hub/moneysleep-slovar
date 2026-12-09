@@ -1,5 +1,5 @@
 {
-  "note": "Подсказки на экранах (тексты утверждены Герхардом 09.12, 22.37). Сначала Мо на изучаемом языке, потом отдельной записью голос на языке родителя — только первые parentPlays заходов на экран. audio: null — записи ещё нет (не звучит). EN записаны голосом Dan 09.12.2026; RU — голос не выбран (проба docs/audio-preview/proba-ru-golosa/). Когда запись появится — путь к mp3 от корня, например assets/audio/en-US/hint.story.mp3 (Мо, пишет npm run voice -- --lang hints).",
+  "note": "Подсказки на экранах (тексты утверждены Герхардом 09.12, 22.37). Сначала Мо на изучаемом языке (голос Dan), сразу за ним отдельной записью голос на языке родителя (ru: jwbGuHZdunguar9gN9cY, выбор Герхарда 10.12.2026; это не голос Мо — рот Мо не двигается) — только первые parentPlays заходов на экран, дальше только Мо. На первом экране подсказки нет. audio: null — записи нет (не звучит). Записи: Мо — npm run voice -- --lang hints (assets/audio/en-US/hint.*.mp3), ru — npm run voice -- --lang hints-ru (assets/parent/ru/hint.*.mp3).",
   "parentPlays": 3,
   "hints": {
     "hint.story": {
@@ -9,7 +9,7 @@
       },
       "ru": {
         "text": "Слушай сказку. Нажми на слово, и услышишь перевод.",
-        "audio": null
+        "audio": "assets/parent/ru/hint.story.mp3"
       }
     },
     "hint.story_end": {
@@ -19,7 +19,7 @@
       },
       "ru": {
         "text": "Ты получил монетку! Нажми на неё.",
-        "audio": null
+        "audio": "assets/parent/ru/hint.story_end.mp3"
       }
     },
     "hint.yard": {
@@ -29,7 +29,7 @@
       },
       "ru": {
         "text": "Выбери, что купить.",
-        "audio": null
+        "audio": "assets/parent/ru/hint.yard.mp3"
       }
     },
     "hint.rooms": {
@@ -39,7 +39,7 @@
       },
       "ru": {
         "text": "Выбери комнату.",
-        "audio": null
+        "audio": "assets/parent/ru/hint.rooms.mp3"
       }
     },
     "hint.room": {
@@ -49,7 +49,7 @@
       },
       "ru": {
         "text": "Нажми на предмет и послушай.",
-        "audio": null
+        "audio": "assets/parent/ru/hint.room.mp3"
       }
     }
   }

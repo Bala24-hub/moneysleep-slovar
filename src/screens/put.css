@@ -203,6 +203,11 @@
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
+/* «Живой словарь» — самое длинное название: чуть меньше и плотнее, чтобы уложиться в плитку (только эта подпись) */
+.fs-dict b {
+  font-size: calc(13.2 * var(--u));
+  letter-spacing: -0.03em;
+}
 .fs-tile span {
   margin-top: calc(3 * var(--u));
   font-size: calc(13 * var(--u));

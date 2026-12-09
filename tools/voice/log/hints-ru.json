@@ -1,0 +1,42 @@
+{
+  "hint.story": {
+    "text": "Слушай сказку. Нажми на слово, и услышишь перевод.",
+    "chars": 50,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-09T22:53:52.533Z"
+  },
+  "hint.story_end": {
+    "text": "Ты получил монетку! Нажми на неё.",
+    "chars": 33,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-09T22:53:53.665Z"
+  },
+  "hint.yard": {
+    "text": "Выбери, что купить.",
+    "chars": 19,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-09T22:57:05.871Z"
+  },
+  "hint.rooms": {
+    "text": "Выбери комнату.",
+    "chars": 15,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-09T22:53:55.554Z"
+  },
+  "hint.room": {
+    "text": "Нажми на предмет и послушай.",
+    "chars": 28,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-09T22:53:56.684Z"
+  }
+}
