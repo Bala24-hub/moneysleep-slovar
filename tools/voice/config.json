@@ -7,5 +7,8 @@
   "keepSilenceSec": 0.08,
   "silenceThresholdDb": -50,
   "previewGapSec": 0.7,
-  "maxChars": 2500
+  "maxChars": 2500,
+  "leadSilenceSec": {
+    "mo.hello": 0.18
+  }
 }

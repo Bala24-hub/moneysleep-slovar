@@ -1,17 +1,27 @@
 // AudioEngine не должен висеть, если iOS не дала запустить звук (стартовый экран зависал на play).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AudioEngine, RESUME_MS, TAIL_MS } from '../src/audio/engine.ts';
+import { AudioEngine, RESUME_MS, TAIL_MS, TICK_MS } from '../src/audio/engine.ts';
 
 /** Поддельный AudioContext: resume и onended ведут себя так, как скажет тест. */
 class FakeCtx {
   static resumes: 'never' | 'ok' = 'never';
   static ends: 'never' | 'ok' = 'ok';
   static log: string[] | null = null;
+  /** Сколько мс после запуска часы контекста ещё стоят (так бывает на iPhone). */
+  static frozenMs = 0;
+  /** Когда запущен последний источник (Date.now()). */
+  static startedAt = -1;
   constructor() {
     FakeCtx.log?.push('ctx');
   }
   state: 'suspended' | 'running' = 'suspended';
-  currentTime = 0;
+  onstatechange: null | (() => void) = null;
+  private runAt = 0;
+  get currentTime() {
+    if (this.state !== 'running') return 0;
+    const t = Date.now() - this.runAt - FakeCtx.frozenMs;
+    return t > 0 ? t / 1000 : 0;
+  }
   sampleRate = 44100;
   baseLatency = 0;
   destination = {};
@@ -27,6 +37,7 @@ class FakeCtx {
       onended: null as null | (() => void),
       connect() {},
       start() {
+        FakeCtx.startedAt = Date.now();
         if (FakeCtx.ends === 'ok') setTimeout(() => src.onended?.(), 300);
       },
       stop() {},
@@ -36,6 +47,7 @@ class FakeCtx {
   resume() {
     FakeCtx.log?.push('resume');
     if (FakeCtx.resumes === 'never') return new Promise<void>(() => {});
+    if (this.state !== 'running') this.runAt = Date.now();
     this.state = 'running';
     return Promise.resolve();
   }
@@ -59,6 +71,7 @@ afterEach(() => {
   delete g.Audio;
   delete g.document;
   FakeCtx.log = null;
+  FakeCtx.frozenMs = 0;
   if ('audioSession' in navigator) delete (navigator as unknown as Record<string, unknown>).audioSession;
 });
 
@@ -174,5 +187,26 @@ describe('звук без зависаний (iOS)', () => {
     doc.hidden = false;
     a.unlock();
     expect(log.slice(4)).toEqual(['audio.pause', 'audio.play loop=true']);
+  });
+
+  it('iPhone: running, но часы ещё стоят — звук стартует, только когда часы пошли (начало «Hello» не теряется)', async () => {
+    FakeCtx.resumes = 'ok';
+    FakeCtx.ends = 'ok';
+    FakeCtx.frozenMs = 200;
+    const a = new AudioEngine();
+    a.unlock();
+    const t0 = Date.now();
+    const r = await timePlay(a);
+    expect(r.ok).toBe(true);
+    expect(FakeCtx.startedAt - t0).toBeGreaterThanOrEqual(200);
+    expect(FakeCtx.startedAt - t0).toBeLessThan(200 + 50);
+    // часы так и не пошли — не висим: через TICK_MS звук всё равно запускается
+    FakeCtx.frozenMs = 1e9;
+    const b = new AudioEngine();
+    b.unlock();
+    const t1 = Date.now();
+    const r2 = await timePlay(b);
+    expect(r2.ok).toBe(true);
+    expect(FakeCtx.startedAt - t1).toBeGreaterThanOrEqual(TICK_MS);
   });
 });

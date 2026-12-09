@@ -24,6 +24,8 @@ export class AudioEngine {
   speaking = false;
   /** Досрочно закончить текущий сегмент (stop): ожидание в play() не остаётся висеть. */
   private cut: (() => void) | null = null;
+  /** Часы контекста уже шли после последнего запуска (см. ticking()). */
+  private clockOk = false;
   /** Тихий зацикленный <audio>, который держит аудиосессию iOS в режиме плеера. */
   private keep: HTMLAudioElement | null = null;
   /** Для страницы диагностики (?diag=1): можно выключить тихий audio и сравнить. */
@@ -96,6 +98,10 @@ export class AudioEngine {
       this.analyser.fftSize = 1024;
       this.analyser.smoothingTimeConstant = 0.35;
       this.analyser.connect(this.ctx.destination);
+      // остановился или прервался (звонок, другая вкладка) — после запуска снова ждём, пока пойдут часы
+      this.ctx.onstatechange = () => {
+        if (this.ctx?.state !== 'running') this.clockOk = false;
+      };
     }
     if (this.ctx.state !== 'running') {
       // «пустой» звук и resume — внутри жеста iOS разрешает дальнейшее воспроизведение
@@ -176,6 +182,15 @@ export class AudioEngine {
     return { url: this.playing.url, t: this.ctx.currentTime - this.playing.at - lat };
   }
 
+  /** Дождаться, пока часы контекста реально пойдут (не дольше TICK_MS); после этого — без ожидания. */
+  private async ticking(): Promise<void> {
+    const c = this.ctx;
+    if (!c || this.clockOk) return;
+    const t0 = c.currentTime;
+    for (let waited = 0; c.currentTime === t0 && waited < TICK_MS; waited += 10) await wait(10);
+    this.clockOk = c.currentTime !== t0;
+  }
+
   /**
    * Проиграть сегменты подряд. onSegment(i) — перед i-м сегментом (для подсветки).
    * Возвращает false, если прервано новым play()/stop().
@@ -198,6 +213,9 @@ export class AudioEngine {
           await wait(Math.min(buf.duration * 1000, 3000));
           continue;
         }
+        // iPhone говорит running раньше, чем реально пошёл звук: ждём, пока часы контекста сдвинутся
+        await this.ticking();
+        if (my !== this.token) return false;
         await new Promise<void>((resolve) => {
           const src = this.ctx!.createBufferSource();
           let timer = 0;
@@ -239,6 +257,8 @@ export class AudioEngine {
 }
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Сколько ждать, пока пойдут часы AudioContext, прежде чем всё равно запускать звук. */
+export const TICK_MS = 500;
 
 interface BufInfo {
   url: string;

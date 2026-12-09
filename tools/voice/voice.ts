@@ -34,8 +34,12 @@ interface Config {
   silenceThresholdDb: number;
   previewGapSec: number;
   maxChars: number;
+  /** Тишина в начале файла для отдельных id, с (приветствие на старте: iPhone не съедает начало «Hello»). */
+  leadSilenceSec?: Record<string, number>;
 }
 const CFG = JSON.parse(readFileSync(join(import.meta.dirname, 'config.json'), 'utf8')) as Config;
+/** Обработка для строки id: общие настройки + своя тишина в начале, если задана. */
+const shapeFor = (id: string) => ({ ...CFG, leadSec: CFG.leadSilenceSec?.[id] });
 
 interface Item {
   lang: string;
@@ -304,7 +308,7 @@ async function reshapeExisting(ids: string[]) {
         const src = join(tmp, 'src.mp3');
         writeFileSync(src, readFileSync(file));
         const part = file + '.part.mp3';
-        const after = await shape(src, part, CFG);
+        const after = await shape(src, part, shapeFor(id));
         renameSync(part, file);
         writeMouthTrack(file);
         n++;
@@ -708,7 +712,7 @@ async function main() {
       const final = join(ROOT, x.file);
       const part = final + '.part.mp3';
       mkdirSync(dirname(final), { recursive: true });
-      const lufs = await shape(raw, part, CFG);
+      const lufs = await shape(raw, part, shapeFor(x.id));
       renameSync(part, final);
       writeMouthTrack(final); // дорожка рта рядом с mp3
       const log = readLog(x.lang);

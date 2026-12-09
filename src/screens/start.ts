@@ -10,7 +10,7 @@ import { loadTrack } from '../ui/mo-talk.ts';
 import { MapScreen } from '../meta/screens.ts';
 
 /** Самое долгое ожидание перед картой, что бы ни случилось со звуком. */
-const START_MAX_MS = 8000;
+const START_MAX_MS = 10000;
 
 export class StartScreen implements Screen {
   el: HTMLElement;

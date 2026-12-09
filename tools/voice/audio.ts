@@ -25,18 +25,23 @@ export interface Shape {
   peakLimit: number;
   keepSilenceSec: number;
   silenceThresholdDb: number;
+  /** Тишина в начале файла, с (если больше keepSilenceSec): первая реплика не теряет начало, пока iPhone включает звук. */
+  leadSec?: number;
 }
 
 /**
  * raw (mp3 от API) → out (mp3 44.1 кГц, моно, 128 кбит/с):
- * тишина по краям обрезается до keepSilenceSec, громкость → targetLufs (усиление + лимитер пиков).
+ * тишина по краям обрезается до keepSilenceSec (в начале — до leadSec, если задано), громкость → targetLufs
+ * (усиление + лимитер пиков).
  */
 export async function shape(raw: string, out: string, o: Shape): Promise<number> {
   const dir = mkdtempSync(join(tmpdir(), 'ms-voice-'));
   try {
     const trimmed = join(dir, 'trim.wav');
-    const sr = `silenceremove=start_periods=1:start_threshold=${o.silenceThresholdDb}dB:start_silence=${o.keepSilenceSec}:detection=peak`;
-    await ffmpeg(['-i', raw, '-af', `${sr},areverse,${sr},areverse`, '-ar', '44100', '-ac', '1', trimmed]);
+    const sr = (keep: number) => `silenceremove=start_periods=1:start_threshold=${o.silenceThresholdDb}dB:start_silence=${keep}:detection=peak`;
+    // с leadSec: тишина в начале срезается вся и ставится ровно leadSec — голос начинается в заданный момент
+    const head = o.leadSec ? `${sr(0)},adelay=${Math.round(o.leadSec * 1000)}:all=1` : sr(o.keepSilenceSec);
+    await ffmpeg(['-i', raw, '-af', `${head},areverse,${sr(o.keepSilenceSec)},areverse`, '-ar', '44100', '-ac', '1', trimmed]);
     let gain = o.targetLufs - (await loudness(trimmed));
     let got = NaN;
     for (let pass = 0; pass < 3; pass++) {
