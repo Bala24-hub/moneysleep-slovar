@@ -1,0 +1,72 @@
+{
+  "voiceId": "BHr135B5EUBtaWheVj8S",
+  "modelId": "eleven_v4",
+  "prefix": "",
+  "apiCost": 103,
+  "items": [
+    {
+      "file": "dan_1.mp3",
+      "text": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "sent": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "chars": 73,
+      "cost": 35,
+      "lufs": -16.2
+    },
+    {
+      "file": "dan_2.mp3",
+      "text": "Hello! I'm Moneysleep. Mo for short. Let's learn and play together!",
+      "sent": "Hello! I'm Moneysleep. Mo for short. Let's learn and play together!",
+      "chars": 67,
+      "cost": 32,
+      "lufs": -16.2
+    },
+    {
+      "file": "dan_3.mp3",
+      "text": "fridge",
+      "sent": "fridge",
+      "chars": 6,
+      "cost": 3,
+      "lufs": -16.8
+    },
+    {
+      "file": "dan_4.mp3",
+      "text": "frying pan",
+      "sent": "frying pan",
+      "chars": 10,
+      "cost": 5,
+      "lufs": -16.2
+    },
+    {
+      "file": "dan_5.mp3",
+      "text": "I want the cup!",
+      "sent": "I want the cup!",
+      "chars": 15,
+      "cost": 7,
+      "lufs": -16.2
+    },
+    {
+      "file": "dan_6.mp3",
+      "text": "Show me the chair!",
+      "sent": "Show me the chair!",
+      "chars": 18,
+      "cost": 9,
+      "lufs": -16.2
+    },
+    {
+      "file": "dan_7.mp3",
+      "text": "Thank you!",
+      "sent": "Thank you!",
+      "chars": 10,
+      "cost": 5,
+      "lufs": -16
+    },
+    {
+      "file": "dan_8.mp3",
+      "text": "One more coin!",
+      "sent": "One more coin!",
+      "chars": 14,
+      "cost": 7,
+      "lufs": -16.1
+    }
+  ]
+}

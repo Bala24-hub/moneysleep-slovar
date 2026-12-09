@@ -22,6 +22,7 @@ npm run voice -- --lang en-US --reshape kitchen.fridge     # только обр
 VOICE_PYTHON=.venv-voice/bin/python npm run voice -- --lang en-US,myhome --retake --below 150 --takes 3 --max-credits 300 --yes   # дубли низких строк
 npm run voice -- --sample docs/audio-preview/test-v4 --name A --model eleven_v4 --texts "Try again.|My puppy." --yes   # проба в тестовую папку
 npm run voice -- --sample docs/audio-preview/mo-hello-dubli --name mo.hello --as mo.hello --texts "<текст>|<текст>" --yes   # дубли строки: обработка как у mo.hello + дорожка рта, готовы к замене
+npm run voice -- --sample docs/audio-preview/proba-golos-dan --name dan --voice BHr135B5EUBtaWheVj8S --texts "Thank you!" --yes   # проба другим голосом (только --sample; config.json и ассеты не меняются)
 ```
 
 После генерации каждого файла: тишина по краям обрезается до ~80 мс, громкость — около −16 LUFS (усиление + лимитер пиков −1,5 дБ, ffmpeg).

@@ -91,6 +91,9 @@ const raw = (n: string): string | null => {
 const SAMPLE = raw('--sample');
 /** --sample --as <id>: обработать дубли как эту строку (тишина в начале из leadSilenceSec) и положить рядом дорожку рта — готово к замене. */
 const AS = raw('--as');
+/** --sample --voice <id>: проба другим голосом (только в тестовую папку; config.json и ассеты не меняются). */
+const VOICE = raw('--voice') ?? CFG.voiceId;
+if (VOICE !== CFG.voiceId && !SAMPLE) throw new Error('--voice только вместе с --sample (проба в docs/audio-preview/)');
 const RETAKE = flag('--retake');
 const BELOW = num('--below', 150);
 const TAKES = num('--takes', 3);
@@ -169,7 +172,7 @@ function netCause(e: unknown): string {
 
 /** POST к text-to-speech: повторы на 429/5xx, понятные ошибки сети и ключа. */
 async function request(path: string, text: string, accept: string, model = CFG.modelId): Promise<Response> {
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${CFG.voiceId}${path}?output_format=${CFG.outputFormat}`;
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${VOICE}${path}?output_format=${CFG.outputFormat}`;
   for (let attempt = 1; ; attempt++) {
     let res: Response;
     try {
@@ -326,7 +329,7 @@ async function reshapeExisting(ids: string[]) {
 // ---------------------------------------------------------------- проба
 /**
  * --sample <папка>: озвучить --texts "a|b|…" моделью --model с префиксом --prefix в тестовую папку под docs/audio-preview/.
- * Обработка обычная (обрезка, громкость); ассеты и журнал не трогаются. С --as <id> — обработка как у строки id
+ * Голос — --voice (по умолчанию из config.json). Обработка обычная (обрезка, громкость); ассеты и журнал не трогаются. С --as <id> — обработка как у строки id
  * (тишина в начале из leadSilenceSec) и дорожка рта рядом с каждым дублем. Стоп, если по ответу API списано больше --max-chars.
  */
 async function sample(dir: string) {
@@ -338,7 +341,7 @@ async function sample(dir: string) {
   if (!texts.length) throw new Error('нет --texts "строка 1|строка 2"');
   const sent = texts.map((t) => prefix + t);
   const total = sent.reduce((n, t) => n + chars(t), 0);
-  console.log(`Проба ${name}: голос ${CFG.voiceId} · модель ${MODEL} · префикс ${JSON.stringify(prefix)}${AS ? ` · как ${AS}` : ''} → ${dir}`);
+  console.log(`Проба ${name}: голос ${VOICE} · модель ${MODEL} · префикс ${JSON.stringify(prefix)}${AS ? ` · как ${AS}` : ''} → ${dir}`);
   sent.forEach((t, i) => console.log(`  ${name}_${i + 1}  ${String(chars(t)).padStart(3)}  ${t}`));
   console.log(`Итого: ${sent.length} строк, ${total} знаков. Лимит --max-chars ${MAX}.`);
   if (!YES) return console.log('Сухой прогон: ничего не отправлено. Для генерации добавьте --yes.');
@@ -370,7 +373,7 @@ async function sample(dir: string) {
   } finally {
     rmSync(tmp, { recursive: true, force: true });
     if (items.length) {
-      writeFileSync(join(out, `${name}.json`), JSON.stringify({ voiceId: CFG.voiceId, modelId: MODEL, prefix, apiCost, items }, null, 2) + '\n');
+      writeFileSync(join(out, `${name}.json`), JSON.stringify({ voiceId: VOICE, modelId: MODEL, prefix, apiCost, items }, null, 2) + '\n');
       await concatWithGaps(items.map((x) => join(out, x.file)), join(out, `${name}_all.mp3`), CFG.previewGapSec);
     }
     console.log(`\nГотово ${items.length} из ${sent.length}; знаков отправлено ${items.reduce((n, x) => n + x.chars, 0)}; по ответу API списано ${apiCost}.`);
