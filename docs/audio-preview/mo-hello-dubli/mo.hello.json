@@ -1,0 +1,40 @@
+{
+  "voiceId": "VZecfgmpcTkkHNOiQKWr",
+  "modelId": "eleven_v4",
+  "prefix": "",
+  "apiCost": 140,
+  "items": [
+    {
+      "file": "mo.hello_1.mp3",
+      "text": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "sent": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "chars": 73,
+      "cost": 35,
+      "lufs": -16
+    },
+    {
+      "file": "mo.hello_2.mp3",
+      "text": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "sent": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "chars": 73,
+      "cost": 35,
+      "lufs": -16
+    },
+    {
+      "file": "mo.hello_3.mp3",
+      "text": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "sent": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "chars": 73,
+      "cost": 35,
+      "lufs": -16
+    },
+    {
+      "file": "mo.hello_4.mp3",
+      "text": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "sent": "Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!",
+      "chars": 73,
+      "cost": 35,
+      "lufs": -16.1
+    }
+  ]
+}

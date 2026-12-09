@@ -89,6 +89,8 @@ const raw = (n: string): string | null => {
   return i >= 0 && i + 1 < argv.length ? argv[i + 1] : null;
 };
 const SAMPLE = raw('--sample');
+/** --sample --as <id>: обработать дубли как эту строку (тишина в начале из leadSilenceSec) и положить рядом дорожку рта — готово к замене. */
+const AS = raw('--as');
 const RETAKE = flag('--retake');
 const BELOW = num('--below', 150);
 const TAKES = num('--takes', 3);
@@ -324,7 +326,8 @@ async function reshapeExisting(ids: string[]) {
 // ---------------------------------------------------------------- проба
 /**
  * --sample <папка>: озвучить --texts "a|b|…" моделью --model с префиксом --prefix в тестовую папку под docs/audio-preview/.
- * Обработка обычная (обрезка, громкость); ассеты, журнал и дорожки рта не трогаются. Стоп, если по ответу API списано больше --max-chars.
+ * Обработка обычная (обрезка, громкость); ассеты и журнал не трогаются. С --as <id> — обработка как у строки id
+ * (тишина в начале из leadSilenceSec) и дорожка рта рядом с каждым дублем. Стоп, если по ответу API списано больше --max-chars.
  */
 async function sample(dir: string) {
   const out = join(ROOT, dir);
@@ -335,7 +338,7 @@ async function sample(dir: string) {
   if (!texts.length) throw new Error('нет --texts "строка 1|строка 2"');
   const sent = texts.map((t) => prefix + t);
   const total = sent.reduce((n, t) => n + chars(t), 0);
-  console.log(`Проба ${name}: голос ${CFG.voiceId} · модель ${MODEL} · префикс ${JSON.stringify(prefix)} → ${dir}`);
+  console.log(`Проба ${name}: голос ${CFG.voiceId} · модель ${MODEL} · префикс ${JSON.stringify(prefix)}${AS ? ` · как ${AS}` : ''} → ${dir}`);
   sent.forEach((t, i) => console.log(`  ${name}_${i + 1}  ${String(chars(t)).padStart(3)}  ${t}`));
   console.log(`Итого: ${sent.length} строк, ${total} знаков. Лимит --max-chars ${MAX}.`);
   if (!YES) return console.log('Сухой прогон: ничего не отправлено. Для генерации добавьте --yes.');
@@ -354,7 +357,8 @@ async function sample(dir: string) {
       const rawFile = join(tmp, 'raw.mp3');
       writeFileSync(rawFile, audio);
       const file = `${name}_${i + 1}.mp3`;
-      const lufs = await shape(rawFile, join(out, file), CFG);
+      const lufs = await shape(rawFile, join(out, file), AS ? shapeFor(AS) : CFG);
+      if (AS) writeMouthTrack(join(out, file));
       items.push({ file, text: texts[i], sent: t, chars: chars(t), cost, lufs });
       console.log(`  ✓ ${file} (${chars(t)} зн., по API ${cost ?? '?'}, ${lufs.toFixed(1)} LUFS)`);
       if (apiCost > MAX) throw new Stop(`по ответу API списано ${apiCost}, больше лимита ${MAX}`);
