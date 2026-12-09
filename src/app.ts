@@ -1,5 +1,6 @@
 // Состояние приложения и смена экранов.
 import type { AudioEngine } from './audio/engine.ts';
+import type { Hints } from './content/hints.ts';
 import type { Content } from './content/loader.ts';
 import type { Speech } from './content/speech.ts';
 import type { MyHome } from './meta/myhome.ts';
@@ -25,6 +26,8 @@ export interface App {
   levelMode: LevelMode;
   /** Мета-игра Мо: глава 1 «My Home» (монеты, желания). */
   meta: MyHome;
+  /** Подсказки на экранах: Мо на изучаемом языке, потом голос на языке родителя (первые 3 захода). */
+  hints: Hints;
   show(screen: Screen, opts?: ShowOptions): void;
   /** Последнее касание — для подсчёта минут в день. */
   touched(): void;

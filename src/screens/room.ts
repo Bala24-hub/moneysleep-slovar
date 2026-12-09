@@ -13,6 +13,7 @@ import { COIN, FACE_HAPPY, ICON } from '../ui/icons.ts';
 import { MoPose } from '../ui/mo-pose.ts';
 import { loadTrack } from '../ui/mo-talk.ts';
 import { SceneView } from '../ui/scene.ts';
+import { openWorld } from '../meta/screens.ts';
 import { HomeScreen } from './home.ts';
 
 const STAGE_ICON: Record<StageId, string> = { words: ICON.listen, check: ICON.check, phrases: ICON.phrase };
@@ -79,6 +80,8 @@ export class RoomScreen implements Screen {
     // в шапке то же число, что собрано на текущее желание Мо
     this.coinsNum = h('b', {}, String(app.meta.coins));
     this.coinsEl = h('div', { class: 'coins' }, h('span', { class: 'coin', html: COIN }), this.coinsNum);
+    // счётчик монет открывает мир Мо (после первой монеты; до неё — только покачивается)
+    onTap(this.coinsEl, () => openWorld(app, this.coinsEl));
     const top = h('div', { class: 'topbar' }, h('div', { class: 'top-left' }, home, this.backBtn), stagesEl, this.coinsEl);
 
     this.viewport = h('div', { class: 'viewport' });
@@ -95,7 +98,11 @@ export class RoomScreen implements Screen {
     app.audio.preload(app.speech.urlsFor(room));
     for (const u of app.speech.urlsFor(room)) if (u) void loadTrack(u);
     this.refreshStages();
-    queueMicrotask(() => this.goStage(stage ?? firstOpenStage(this.states)));
+    // сначала подсказка экрана («Tap a thing and listen.»; пока записи нет — молчит), потом этап
+    queueMicrotask(async () => {
+      await app.hints.play(app.audio, 'hint.room');
+      if (!this.el.classList.contains('screen-out')) this.goStage(stage ?? firstOpenStage(this.states));
+    });
   }
 
   // ------------------------------------------------------------------ раскладка

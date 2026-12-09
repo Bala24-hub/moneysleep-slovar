@@ -1,0 +1,2038 @@
+{
+ "l1": [
+  {
+   "en": "Mo is walking in the forest. The sun is peeking through the trees. He has berries and nuts in his bag.",
+   "ru": "Мо идёт по лесу. Солнце выглядывает сквозь деревья. У него в сумке ягоды и орехи.",
+   "p": 1
+  },
+  {
+   "en": "They are for his best friend, Lu. Lu lives far away, so Mo wants to take the train to see her.",
+   "ru": "Они для его лучшей подруги Лу. Лу живёт далеко, поэтому Мо хочет поехать к ней на поезде.",
+   "p": 1
+  },
+  {
+   "en": "Suddenly, a strong wind starts blowing, and rain begins to fall. It looks like a storm is coming!",
+   "ru": "Вдруг начинает дуть сильный ветер, и начинается дождь. Похоже, надвигается буря!",
+   "p": 2
+  },
+  {
+   "en": "It is getting cold. Leaves are flying through the air. Mo has to hurry before he gets wet.",
+   "ru": "Становится холодно. Листья летят по воздуху. Мо надо спешить, пока он не промок.",
+   "p": 2
+  },
+  {
+   "en": "But at the river, Mo sees a beaver. The beaver is crying. “My dam is broken!”",
+   "ru": "Но у реки Мо видит бобра. Бобр плачет. «Моя плотина сломалась!»",
+   "p": 3
+  },
+  {
+   "en": "Mo stops. “I can help,” he says. Now Mo and the beaver are … building the dam again. They are using sticks, bark and mud.",
+   "ru": "Мо останавливается. «Я могу помочь», — говорит он. Теперь Мо и бобр снова строят плотину. Они используют палочки, кору и грязь.",
+   "a": "Mo stops. “I can help,” he says. Now Mo and the beaver are",
+   "word": "building",
+   "b": "the dam again. They are using sticks, bark and mud.",
+   "p": 4
+  },
+  {
+   "en": "Soon the dam is ready. The beaver’s family is happy. Their home is safe, and now they can … hide from the storm.",
+   "ru": "Вскоре плотина готова. Семья бобра рада. Их дом в безопасности, и теперь они могут спрятаться от бури.",
+   "a": "Soon the dam is ready. The beaver’s family is happy. Their home is safe, and now they can",
+   "word": "hide",
+   "b": "from the storm.",
+   "p": 5
+  },
+  {
+   "en": "Then Mo sees an owl. She is sitting in the rain. Her feathers are wet, so she cannot … fly.",
+   "ru": "Потом Мо видит сову. Она сидит под дождём. Её перья промокли, поэтому она не может лететь.",
+   "a": "Then Mo sees an owl. She is sitting in the rain. Her feathers are wet, so she cannot",
+   "word": "fly",
+   "b": ".",
+   "p": 6
+  },
+  {
+   "en": "“Come here,” says Mo. He has a spare cap in his bag. “Climb in!” “It is warm in here,” says the owl.",
+   "ru": "«Иди сюда», — говорит Мо. У него в сумке запасной колпак. «Залезай!» «Здесь тепло», — говорит сова.",
+   "p": 7
+  },
+  {
+   "en": "Mo is taking the owl to her nest up in a … tree, so that she can get dry.",
+   "ru": "Мо несёт сову к её гнезду на дереве, чтобы она могла обсохнуть.",
+   "a": "Mo is taking the owl to her nest up in a",
+   "word": "tree",
+   "b": ", so that she can get dry.",
+   "p": 8
+  },
+  {
+   "en": "Now the rain is lighter, and the owl’s feathers are dry. But helping takes time, and Mo is late! “My train!” says Mo. “I may miss it, because the station is across the river!”",
+   "ru": "Теперь дождь стал слабее, и перья совы высохли. Но помощь отнимает время, и Мо опаздывает! «Мой поезд! — говорит Мо. — Я могу опоздать на него, ведь станция на том берегу реки!»",
+   "p": 9
+  },
+  {
+   "en": "“You helped us. Now we can help you!” say the beaver and the owl.",
+   "ru": "«Ты помог нам. Теперь мы можем помочь тебе!» — говорят бобр и сова.",
+   "p": 9
+  },
+  {
+   "en": "The beaver is … swimming across the river. Mo is sitting on his back. He can see fish in the water. “Hold on!” says the beaver.",
+   "ru": "Бобр плывёт через реку. Мо сидит у него на спине. Он видит рыб в воде. «Держись!» — говорит бобр.",
+   "a": "The beaver is",
+   "word": "swimming",
+   "b": "across the river. Mo is sitting on his back. He can see fish in the water. “Hold on!” says the beaver.",
+   "p": 10
+  },
+  {
+   "en": "The owl is … flying to the station to stop the train. “Wait for Mo!” she shouts loudly.",
+   "ru": "Сова летит к станции, чтобы остановить поезд. «Подождите Мо!» — громко кричит она.",
+   "a": "The owl is",
+   "word": "flying",
+   "b": "to the station to stop the train. “Wait for Mo!” she shouts loudly.",
+   "p": 11
+  },
+  {
+   "en": "Mo gets on the train just in time. He waves to the beaver and the owl. “Thank you, my friends!”",
+   "ru": "Мо садится в поезд как раз вовремя. Он машет бобру и сове. «Спасибо, друзья!»",
+   "p": 12
+  },
+  {
+   "en": "The storm is raging outside, but it is warm and quiet inside.",
+   "ru": "Снаружи бушует буря, а внутри тепло и тихо.",
+   "p": 13
+  },
+  {
+   "en": "Mo feels thirsty, so he takes a bottle out of his bag and drinks some water.",
+   "ru": "Мо чувствует, что хочет пить, поэтому он достаёт из сумки бутылку и пьёт воду.",
+   "p": 13
+  },
+  {
+   "en": "Now he feels hungry too, so he takes out a sandwich and eats it.",
+   "ru": "Теперь он чувствует, что ещё и голоден, поэтому он достаёт сэндвич и ест его.",
+   "p": 13
+  },
+  {
+   "en": "And the berries and nuts? Mo will share them with his best friend.",
+   "ru": "А ягоды и орехи? Мо поделится ими со своей лучшей подругой.",
+   "p": 13
+  }
+ ],
+ "l2": [
+  {
+   "en": "Mo was following a narrow, winding trail through the forest. Sunlight filtered through the branches, casting patches of gold along the path.",
+   "ru": "Мо шёл по узкой извилистой тропинке через лес. Сквозь ветви просачивался солнечный свет, оставляя на дорожке золотистые пятна.",
+   "p": 1
+  },
+  {
+   "en": "He was heading for the station to catch a train to see his best friend, Lu. She lived a long way off, and a visit was long overdue. His bag hung at his side, with berries and nuts inside—a little treat to share when he arrived.",
+   "ru": "Он направлялся к станции, чтобы сесть на поезд к своей лучшей подруге Лу. Она жила далеко, и им давно пора было повидаться. Сумка висела у него на боку, а в ней лежали ягоды и орехи — небольшое угощение, которым они поделятся при встрече.",
+   "p": 1
+  },
+  {
+   "en": "Suddenly, the wind picked up, scattering leaves across the trail. Dark clouds rolled in, and within moments, rain was pouring down.",
+   "ru": "Вдруг ветер усилился, разбрасывая листья по тропинке. Небо затянули тёмные тучи, и через несколько мгновений хлынул дождь.",
+   "p": 2
+  },
+  {
+   "en": "A cold chill crept through the forest. Mo pulled his cap down over his ears and quickened his pace, hoping to make it to the station before he got soaked to the skin.",
+   "ru": "По лесу пополз холод. Мо натянул колпак на уши и прибавил шагу, надеясь добраться до станции, прежде чем промокнет до нитки.",
+   "p": 2
+  },
+  {
+   "en": "As the river came into view, Mo spotted a beaver beside a damaged dam. Water was rushing through a gap in the branches, washing away clumps of mud.",
+   "ru": "Когда впереди показалась река, Мо заметил бобра возле повреждённой плотины. Через пролом между ветками с силой неслась вода, вымывая комья грязи.",
+   "p": 3
+  },
+  {
+   "en": "“The storm’s torn a hole in my dam!” the beaver cried. “I can’t keep up with the water. If we don’t do something, the whole thing could give way!”",
+   "ru": "«Буря пробила дыру в моей плотине! — закричал бобр. — Я не успеваю заделывать щели — вода всё размывает. Если ничего не сделать, вся плотина может рухнуть!»",
+   "p": 3
+  },
+  {
+   "en": "Mo had a train to catch, but he couldn’t leave the beaver in trouble. “Let’s build it back up,” he said.",
+   "ru": "Мо нужно было успеть на поезд, но оставить бобра в беде он не мог. «Давай построим её заново», — сказал он.",
+   "p": 4
+  },
+  {
+   "en": "They got straight to work. The beaver dragged over sturdy branches while Mo gathered strips of bark. Working side by side, they pushed the branches into the gap and packed mud around them until the water stopped rushing through.",
+   "ru": "Они сразу взялись за дело. Бобр подтаскивал крепкие ветки, а Мо собирал полоски коры. Работая бок о бок, они плотно вставили ветки в пролом и утрамбовали вокруг них грязь, пока вода не перестала прорываться сквозь плотину.",
+   "p": 4
+  },
+  {
+   "en": "At last, the dam held firm. The water behind it settled, and the beaver checked their work for leaks.",
+   "ru": "Наконец плотина выдержала напор. Вода за ней успокоилась, и бобр проверил, не осталось ли протечек.",
+   "p": 5
+  },
+  {
+   "en": "His family peered out of their home and gave a cheer. The beaver let out a long sigh of relief. “That should do the trick—I don’t know what we’d have done without you!”",
+   "ru": "Его семья выглянула из своего дома и радостно закричала. Бобр протяжно вздохнул с облегчением. «Ну вот, теперь должно держаться — не знаю, что бы мы без тебя делали!»",
+   "p": 5
+  },
+  {
+   "en": "Mo was just about to set off again when a faint voice caught his attention. Beneath a low branch, a little owl was sitting close to the trunk, water dripping from her feathers.",
+   "ru": "Мо уже собирался снова отправиться в путь, когда его внимание привлёк тихий голос. Под низкой веткой, у самого ствола, сидела маленькая сова, и с её перьев капала вода.",
+   "p": 6
+  },
+  {
+   "en": "“I’m soaked through,” she said, shivering. “My wings feel so heavy. I can’t fly back to my nest.”",
+   "ru": "«Я промокла насквозь, — сказала она, дрожа. — Крылья стали такими тяжёлыми. Я не могу долететь до гнезда».",
+   "p": 6
+  },
+  {
+   "en": "Mo reached into his bag and pulled out a spare cap. “Hop in—you can hide from the rain in here.”",
+   "ru": "Мо сунул руку в сумку и достал запасной колпак. «Залезай — здесь можно спрятаться от дождя».",
+   "p": 7
+  },
+  {
+   "en": "The owl nestled inside, tucking her wet wings close to her body. “Ouch, mind those claws!” Mo said. “Sorry—it’s much cosier in here!” she replied, peeking over the edge.",
+   "ru": "Сова уютно устроилась внутри, прижав мокрые крылья к телу. «Ай, осторожнее с когтями!» — сказал Мо. «Прости — здесь гораздо уютнее!» — ответила она, выглядывая из-за края.",
+   "p": 7
+  },
+  {
+   "en": "Mo carried her to a hollow tree overlooking the river and gently lifted her up to the nest. “There you go—home at last.”",
+   "ru": "Мо отнёс её к дереву с дуплом, возвышавшемуся над рекой, и осторожно поднял к гнезду. «Ну вот — наконец-то дома».",
+   "p": 8
+  },
+  {
+   "en": "The owl shook the droplets from her feathers and settled into the dry nest. Outside, the rain eased off. A break in the clouds let through a little sunshine, and she stretched out her wings to dry.",
+   "ru": "Сова стряхнула капли с перьев и устроилась в сухом гнезде. Снаружи дождь стих. Сквозь просвет в облаках пробилось немного солнечного света, и она расправила крылья, чтобы обсохнуть.",
+   "p": 8
+  },
+  {
+   "en": "A sharp whistle cut through the air, and Mo froze. “My train!” he cried. “I’ve lost track of time!”",
+   "ru": "Резкий свисток прорезал воздух, и Мо замер. «Мой поезд! — воскликнул он. — Я совсем потерял счёт времени!»",
+   "p": 9
+  },
+  {
+   "en": "The station was across the river, and taking the path around would mean missing the train. The beaver caught his worried look. “You came to our rescue—now let us return the favour,” he said.",
+   "ru": "Станция находилась на другом берегу реки, и, если идти по тропинке в обход, на поезд уже не успеть. Бобр заметил тревогу на его лице. «Ты пришёл нам на помощь — теперь позволь нам помочь тебе», — сказал он.",
+   "p": 9
+  },
+  {
+   "en": "“I know a shortcut. Climb on and hold on tight!” Mo scrambled onto his back.",
+   "ru": "«Я знаю короткую дорогу. Забирайся и держись крепче!» Мо вскарабкался ему на спину.",
+   "p": 10
+  },
+  {
+   "en": "With a powerful push, the beaver swam out across the river, leaving a trail of ripples behind them. Below the surface, silver fish darted out of their way. In no time, they reached the opposite bank, and Mo jumped ashore.",
+   "ru": "Сильно оттолкнувшись, бобр поплыл через реку, оставляя за собой расходящиеся волны. Под водой серебристые рыбки стремительно расступались перед ними. Очень скоро они добрались до другого берега, и Мо спрыгнул на землю.",
+   "p": 10
+  },
+  {
+   "en": "Meanwhile, the owl gave her wings a shake. Dry at last! She spread them wide and flew straight for the station.",
+   "ru": "Тем временем сова встряхнула крыльями. Наконец-то высохли! Она широко расправила их и полетела прямо к станции.",
+   "p": 11
+  },
+  {
+   "en": "“Hold on—there’s one more passenger on his way!” she shouted to the driver. Mo came charging along the platform, his bag bouncing against his side. Out of breath, he reached the carriage with barely a moment to spare.",
+   "ru": "«Подождите — ещё один пассажир уже бежит!» — крикнула она машинисту. Мо мчался по платформе, а сумка подпрыгивала у него на боку. Запыхавшись, он добежал до вагона в самый последний момент.",
+   "p": 11
+  },
+  {
+   "en": "Mo climbed aboard and leaned towards the open window. “Thank you, both of you!” he called, waving.",
+   "ru": "Мо поднялся в вагон и наклонился к открытому окну. «Спасибо вам обоим!» — крикнул он, махая друзьям.",
+   "p": 12
+  },
+  {
+   "en": "The beaver and the owl waved back as the train pulled out of the station. Mo sank into his seat, still catching his breath. That was a close call!",
+   "ru": "Бобр и сова махали в ответ, пока поезд отъезжал от станции. Мо опустился на сиденье, всё ещё переводя дыхание. Ещё чуть-чуть — и опоздал бы!",
+   "p": 12
+  },
+  {
+   "en": "Outside, the storm was gathering strength again. Rain drummed against the windows, but inside the carriage, Mo was warm and snug.",
+   "ru": "Снаружи буря снова набирала силу. Дождь барабанил по окнам, но в вагоне Мо было тепло и уютно.",
+   "p": 13
+  },
+  {
+   "en": "Mo drank deeply from his water bottle. His stomach gave a loud rumble—all that rushing around had worked up quite an appetite. He unwrapped a sandwich and tucked in.",
+   "ru": "Мо жадно напился из своей бутылки с водой. У него громко заурчало в животе — после всей этой беготни аппетит разыгрался не на шутку. Он развернул сэндвич и принялся за еду.",
+   "p": 13
+  },
+  {
+   "en": "And the berries and nuts? Those were tucked away to share with Lu. Mo smiled as the forest slipped past the window.",
+   "ru": "А ягоды и орехи? Они были припрятаны, чтобы поделиться с Лу. Мо улыбнулся, глядя, как лес проносится за окном.",
+   "p": 13
+  },
+  {
+   "en": "He would arrive with muddy hands, a bag of treats and quite a story to tell. He’d lent his friends a hand when they needed it—and when his own plans nearly fell apart, they’d been there for him, too.",
+   "ru": "Он приедет с испачканными руками, сумкой угощений и целой историей, которую можно рассказать. Он выручил друзей, когда им понадобилась помощь, а когда его собственные планы чуть не сорвались, они тоже оказались рядом.",
+   "p": 13
+  }
+ ],
+ "dict": {
+  "a": [
+   "a",
+   "неопределённый артикль: «один, какой-то»"
+  ],
+  "aboard": [
+   "aboard",
+   "на борт, в вагон (climb aboard — сесть в поезд)"
+  ],
+  "about": [
+   "about",
+   "о, про; почти (just about to — вот-вот собирался)"
+  ],
+  "across": [
+   "across",
+   "через, на ту сторону"
+  ],
+  "again": [
+   "again",
+   "снова, опять"
+  ],
+  "against": [
+   "against",
+   "о, об, к (против)"
+  ],
+  "air": [
+   "air",
+   "воздух"
+  ],
+  "all": [
+   "all",
+   "все, весь"
+  ],
+  "along": [
+   "along",
+   "вдоль, по"
+  ],
+  "an": [
+   "an",
+   "неопределённый артикль перед гласной"
+  ],
+  "and": [
+   "and",
+   "и"
+  ],
+  "apart": [
+   "apart",
+   "на части (fall apart — развалиться, сорваться)"
+  ],
+  "appetite": [
+   "appetite",
+   "аппетит"
+  ],
+  "are": [
+   "be",
+   "есть, находятся (are + -ing: сейчас делают)"
+  ],
+  "around": [
+   "around",
+   "вокруг; туда-сюда (rushing around — беготня)"
+  ],
+  "arrive": [
+   "arrive",
+   "приехать, прибыть"
+  ],
+  "arrived": [
+   "arrive",
+   "приехал (arrive — прибыть)"
+  ],
+  "as": [
+   "as",
+   "когда, пока; так как"
+  ],
+  "ashore": [
+   "ashore",
+   "на берег, на сушу"
+  ],
+  "at": [
+   "at",
+   "у, в, на"
+  ],
+  "attention": [
+   "attention",
+   "внимание"
+  ],
+  "away": [
+   "away",
+   "прочь, далеко (put away — убрать)"
+  ],
+  "back": [
+   "back",
+   "назад, обратно; спина (on his back — на спине)"
+  ],
+  "bag": [
+   "bag",
+   "сумка"
+  ],
+  "bank": [
+   "bank",
+   "берег реки"
+  ],
+  "barely": [
+   "barely",
+   "едва, еле-еле"
+  ],
+  "bark": [
+   "bark",
+   "кора (дерева)"
+  ],
+  "beaver": [
+   "beaver",
+   "бобр"
+  ],
+  "beaver's": [
+   "beaver",
+   "бобра, бобровый"
+  ],
+  "because": [
+   "because",
+   "потому что"
+  ],
+  "been": [
+   "be",
+   "был (форма глагола be)"
+  ],
+  "before": [
+   "before",
+   "до того как, прежде чем"
+  ],
+  "begins": [
+   "begin",
+   "начинается (begin — начинать)"
+  ],
+  "behind": [
+   "behind",
+   "позади, за"
+  ],
+  "below": [
+   "below",
+   "внизу, под"
+  ],
+  "beneath": [
+   "beneath",
+   "под"
+  ],
+  "berries": [
+   "berry",
+   "ягоды (berry — ягода)"
+  ],
+  "beside": [
+   "beside",
+   "рядом с, возле"
+  ],
+  "best": [
+   "best",
+   "лучший (best friend — лучший друг, подруга)"
+  ],
+  "bird": [
+   "bird",
+   "птица"
+  ],
+  "blowing": [
+   "blow",
+   "дует (blow — дуть)"
+  ],
+  "body": [
+   "body",
+   "тело"
+  ],
+  "both": [
+   "both",
+   "оба"
+  ],
+  "bottle": [
+   "bottle",
+   "бутылка"
+  ],
+  "bouncing": [
+   "bounce",
+   "подпрыгивая (bounce — подпрыгивать)"
+  ],
+  "branch": [
+   "branch",
+   "ветка"
+  ],
+  "branches": [
+   "branch",
+   "ветки (branch — ветка)"
+  ],
+  "break": [
+   "break",
+   "разрыв, просвет (a break in the clouds — просвет в облаках)"
+  ],
+  "breath": [
+   "breath",
+   "дыхание (out of breath — запыхавшись)"
+  ],
+  "broken": [
+   "break",
+   "сломан, сломанный (break — сломать)"
+  ],
+  "build": [
+   "build",
+   "строить"
+  ],
+  "building": [
+   "build",
+   "строят, строящий (build — строить)"
+  ],
+  "builds": [
+   "build",
+   "строит (build — строить)"
+  ],
+  "but": [
+   "but",
+   "но"
+  ],
+  "by": [
+   "by",
+   "у, возле; рядом"
+  ],
+  "call": [
+   "call",
+   "вызов (a close call — чуть не случилось)"
+  ],
+  "called": [
+   "call",
+   "крикнул, позвал (call — звать)"
+  ],
+  "came": [
+   "come",
+   "пришёл, подошёл (come — приходить)"
+  ],
+  "can": [
+   "can",
+   "могу, может"
+  ],
+  "can't": [
+   "can",
+   "не могу, не может"
+  ],
+  "cannot": [
+   "can",
+   "не может"
+  ],
+  "cap": [
+   "cap",
+   "колпак, шапочка"
+  ],
+  "carriage": [
+   "carriage",
+   "вагон"
+  ],
+  "carried": [
+   "carry",
+   "отнёс, понёс (carry — нести)"
+  ],
+  "casting": [
+   "cast",
+   "отбрасывая (cast — бросать, отбрасывать)"
+  ],
+  "catch": [
+   "catch",
+   "успеть (на поезд); поймать"
+  ],
+  "catching": [
+   "catch",
+   "переводя (catch one's breath — перевести дух)"
+  ],
+  "caught": [
+   "catch",
+   "заметил, уловил (catch — поймать)"
+  ],
+  "charging": [
+   "charge",
+   "мчась (charge — нестись, мчаться)"
+  ],
+  "checked": [
+   "check",
+   "проверил (check — проверять)"
+  ],
+  "cheer": [
+   "cheer",
+   "радостный крик (give a cheer — закричать «ура»)"
+  ],
+  "chill": [
+   "chill",
+   "холод, прохлада"
+  ],
+  "claws": [
+   "claw",
+   "когти (claw — коготь)"
+  ],
+  "climb": [
+   "climb",
+   "залезть, забраться"
+  ],
+  "climbed": [
+   "climb",
+   "забрался (climb — залезать)"
+  ],
+  "close": [
+   "close",
+   "близко; близкий (a close call — едва успел)"
+  ],
+  "clouds": [
+   "cloud",
+   "облака, тучи (cloud — облако)"
+  ],
+  "clumps": [
+   "clump",
+   "комья (clump — ком)"
+  ],
+  "cold": [
+   "cold",
+   "холодный; холодно"
+  ],
+  "come": [
+   "come",
+   "прийти, иди (come here — иди сюда)"
+  ],
+  "comes": [
+   "come",
+   "выходит, приходит (come — приходить)"
+  ],
+  "coming": [
+   "come",
+   "приближается (come — приходить)"
+  ],
+  "cosier": [
+   "cosy",
+   "уютнее (cosy — уютный)"
+  ],
+  "could": [
+   "can",
+   "мог, могла"
+  ],
+  "couldn't": [
+   "can",
+   "не мог"
+  ],
+  "crept": [
+   "creep",
+   "прокрался, пополз (creep — ползти, красться)"
+  ],
+  "cried": [
+   "cry",
+   "воскликнул, закричал (cry — кричать; плакать)"
+  ],
+  "crunch": [
+   "crunch",
+   "хрум-хрум (хруст)"
+  ],
+  "crying": [
+   "cry",
+   "плачет (cry — плакать)"
+  ],
+  "cut": [
+   "cut",
+   "прорезал (cut — резать)"
+  ],
+  "dam": [
+   "dam",
+   "плотина"
+  ],
+  "damaged": [
+   "damage",
+   "повреждённый (damage — повредить)"
+  ],
+  "dams": [
+   "dam",
+   "плотины (dam — плотина)"
+  ],
+  "dark": [
+   "dark",
+   "тёмный"
+  ],
+  "darted": [
+   "dart",
+   "метнулись (dart — метнуться)"
+  ],
+  "deeply": [
+   "deeply",
+   "глубоко; жадно (drank deeply — жадно напился)"
+  ],
+  "do": [
+   "do",
+   "делать"
+  ],
+  "don't": [
+   "do",
+   "не (отрицание: we don't do — мы не сделаем)"
+  ],
+  "done": [
+   "do",
+   "сделали (do — делать)"
+  ],
+  "down": [
+   "down",
+   "вниз"
+  ],
+  "dragged": [
+   "drag",
+   "притащил (drag — тащить)"
+  ],
+  "drank": [
+   "drink",
+   "выпил, попил (drink — пить)"
+  ],
+  "drink": [
+   "drink",
+   "пить; попей"
+  ],
+  "drinks": [
+   "drink",
+   "пьёт (drink — пить)"
+  ],
+  "drip": [
+   "drip",
+   "кап"
+  ],
+  "dripping": [
+   "drip",
+   "капая (drip — капать)"
+  ],
+  "driver": [
+   "driver",
+   "машинист, водитель"
+  ],
+  "drop": [
+   "drop",
+   "капля; кап"
+  ],
+  "droplets": [
+   "droplet",
+   "капельки (droplet — капелька)"
+  ],
+  "drummed": [
+   "drum",
+   "барабанил (drum — барабанить)"
+  ],
+  "dry": [
+   "dry",
+   "сухой; сохнуть, сушить"
+  ],
+  "ears": [
+   "ear",
+   "уши (ear — ухо)"
+  ],
+  "eased": [
+   "ease",
+   "стих, ослаб (ease off — стихать)"
+  ],
+  "eats": [
+   "eat",
+   "ест (eat — есть)"
+  ],
+  "edge": [
+   "edge",
+   "край"
+  ],
+  "faint": [
+   "faint",
+   "тихий, слабый"
+  ],
+  "fall": [
+   "fall",
+   "падать (rain begins to fall — начинается дождь)"
+  ],
+  "family": [
+   "family",
+   "семья"
+  ],
+  "far": [
+   "far",
+   "далеко"
+  ],
+  "favour": [
+   "favour",
+   "услуга (return the favour — отплатить добром)"
+  ],
+  "feathers": [
+   "feather",
+   "перья (feather — перо)"
+  ],
+  "feel": [
+   "feel",
+   "чувствовать; ощущаться"
+  ],
+  "feels": [
+   "feel",
+   "чувствует (feel — чувствовать)"
+  ],
+  "fell": [
+   "fall",
+   "упал (fall — падать; fall apart — развалиться)"
+  ],
+  "filtered": [
+   "filter",
+   "просачивался (filter — просачиваться)"
+  ],
+  "firm": [
+   "firm",
+   "прочно, крепко (held firm — выдержала)"
+  ],
+  "fish": [
+   "fish",
+   "рыба, рыбы"
+  ],
+  "flew": [
+   "fly",
+   "полетела (fly — летать)"
+  ],
+  "fly": [
+   "fly",
+   "летать, лететь"
+  ],
+  "flying": [
+   "fly",
+   "летят, летит (fly — летать)"
+  ],
+  "following": [
+   "follow",
+   "шёл по (follow — следовать, идти по)"
+  ],
+  "for": [
+   "for",
+   "для; на"
+  ],
+  "forest": [
+   "forest",
+   "лес"
+  ],
+  "friend": [
+   "friend",
+   "друг, подруга"
+  ],
+  "friends": [
+   "friend",
+   "друзья (friend — друг)"
+  ],
+  "from": [
+   "from",
+   "из, от, с"
+  ],
+  "froze": [
+   "freeze",
+   "замер (freeze — замереть)"
+  ],
+  "gap": [
+   "gap",
+   "пролом, дыра"
+  ],
+  "gathered": [
+   "gather",
+   "собрал (gather — собирать)"
+  ],
+  "gathering": [
+   "gather",
+   "набирая (gather strength — набирать силу)"
+  ],
+  "gave": [
+   "give",
+   "дал, сделал (gave a cheer — закричали «ура»)"
+  ],
+  "gently": [
+   "gently",
+   "осторожно, бережно"
+  ],
+  "get": [
+   "get",
+   "стать (get dry — обсохнуть)"
+  ],
+  "gets": [
+   "get",
+   "садится; становится (gets on the train — садится в поезд; gets wet — промокает)"
+  ],
+  "getting": [
+   "get",
+   "становится (it is getting cold — холодает)"
+  ],
+  "give": [
+   "give",
+   "дать (give way — рухнуть, не выдержать)"
+  ],
+  "go": [
+   "go",
+   "идти (there you go — ну вот)"
+  ],
+  "gold": [
+   "gold",
+   "золото; золотистый"
+  ],
+  "got": [
+   "get",
+   "стал (got soaked — промок)"
+  ],
+  "had": [
+   "have",
+   "имел, было; уже (had helped — помог)"
+  ],
+  "hand": [
+   "hand",
+   "рука (lend a hand — помочь)"
+  ],
+  "hands": [
+   "hand",
+   "руки (hand — рука, кисть)"
+  ],
+  "happy": [
+   "happy",
+   "счастливый, радостный"
+  ],
+  "has": [
+   "have",
+   "у него есть; должен (has to — должен)"
+  ],
+  "have": [
+   "have",
+   "иметь"
+  ],
+  "he": [
+   "he",
+   "он"
+  ],
+  "he'd": [
+   "he",
+   "он (he would — он бы; he had — он уже)"
+  ],
+  "heading": [
+   "head",
+   "направлялся (head for — направляться)"
+  ],
+  "heavy": [
+   "heavy",
+   "тяжёлый"
+  ],
+  "held": [
+   "hold",
+   "выдержала (hold firm — держаться крепко)"
+  ],
+  "hello": [
+   "hello",
+   "привет"
+  ],
+  "help": [
+   "help",
+   "помогать; помощь"
+  ],
+  "helped": [
+   "help",
+   "помог (help — помогать)"
+  ],
+  "helping": [
+   "help",
+   "помощь, помогать"
+  ],
+  "her": [
+   "her",
+   "её, ей"
+  ],
+  "here": [
+   "here",
+   "здесь, сюда"
+  ],
+  "hide": [
+   "hide",
+   "прятаться"
+  ],
+  "him": [
+   "him",
+   "его, ему"
+  ],
+  "his": [
+   "his",
+   "его"
+  ],
+  "hold": [
+   "hold",
+   "держаться (hold on — держись; подождите)"
+  ],
+  "hole": [
+   "hole",
+   "дыра"
+  ],
+  "hollow": [
+   "hollow",
+   "дупло; полый (hollow tree — дерево с дуплом)"
+  ],
+  "home": [
+   "home",
+   "дом; домой"
+  ],
+  "hop": [
+   "hop",
+   "прыгай (hop in — запрыгивай)"
+  ],
+  "hoping": [
+   "hope",
+   "надеясь (hope — надеяться)"
+  ],
+  "hung": [
+   "hang",
+   "висела (hang — висеть)"
+  ],
+  "hungry": [
+   "hungry",
+   "голодный"
+  ],
+  "hurry": [
+   "hurry",
+   "спешить; спешка"
+  ],
+  "i": [
+   "I",
+   "я"
+  ],
+  "i'm": [
+   "I",
+   "я (I am — я есть)"
+  ],
+  "i've": [
+   "I",
+   "я (I have — у меня, я уже)"
+  ],
+  "if": [
+   "if",
+   "если"
+  ],
+  "in": [
+   "in",
+   "в; внутрь (climb in — залезай)"
+  ],
+  "inside": [
+   "inside",
+   "внутри, внутрь"
+  ],
+  "into": [
+   "into",
+   "в, внутрь"
+  ],
+  "is": [
+   "be",
+   "есть; is + -ing: сейчас делает"
+  ],
+  "it": [
+   "it",
+   "это, он, она (о предмете)"
+  ],
+  "it's": [
+   "it",
+   "это (it is)"
+  ],
+  "jumped": [
+   "jump",
+   "спрыгнул (jump — прыгать)"
+  ],
+  "just": [
+   "just",
+   "как раз, только что (just in time — как раз вовремя)"
+  ],
+  "keep": [
+   "keep",
+   "успевать (keep up with — поспевать за)"
+  ],
+  "know": [
+   "know",
+   "знать"
+  ],
+  "last": [
+   "last",
+   "последний; наконец (at last — наконец)"
+  ],
+  "late": [
+   "late",
+   "поздно (I am late — я опаздываю)"
+  ],
+  "leaks": [
+   "leak",
+   "протечки (leak — течь)"
+  ],
+  "leaned": [
+   "lean",
+   "наклонился (lean — наклоняться)"
+  ],
+  "leave": [
+   "leave",
+   "оставить, уйти"
+  ],
+  "leaves": [
+   "leaf",
+   "листья (leaf — лист)"
+  ],
+  "leaving": [
+   "leave",
+   "оставляя (leave — оставлять)"
+  ],
+  "lent": [
+   "lend",
+   "одолжил (lend a hand — помочь)"
+  ],
+  "let": [
+   "let",
+   "позволь, давай"
+  ],
+  "let's": [
+   "let",
+   "давай (let us)"
+  ],
+  "lifted": [
+   "lift",
+   "поднял (lift — поднимать)"
+  ],
+  "lighter": [
+   "light",
+   "слабее, легче (light — лёгкий)"
+  ],
+  "like": [
+   "like",
+   "как, похоже"
+  ],
+  "little": [
+   "little",
+   "маленький; немного"
+  ],
+  "lived": [
+   "live",
+   "жила (live — жить)"
+  ],
+  "lives": [
+   "live",
+   "живёт (live — жить)"
+  ],
+  "long": [
+   "long",
+   "длинный; долго (a long way off — далеко)"
+  ],
+  "look": [
+   "look",
+   "взгляд; выглядеть"
+  ],
+  "looks": [
+   "look",
+   "выглядит (it looks like — похоже)"
+  ],
+  "lost": [
+   "lose",
+   "потерял (lose track of time — потерять счёт времени)"
+  ],
+  "loud": [
+   "loud",
+   "громкий"
+  ],
+  "loudly": [
+   "loudly",
+   "громко"
+  ],
+  "low": [
+   "low",
+   "низкий"
+  ],
+  "lu": [
+   "Lu",
+   "Лу — лучшая подруга Мо"
+  ],
+  "lunch": [
+   "lunch",
+   "обед"
+  ],
+  "make": [
+   "make",
+   "успеть (make it — успеть, добраться)"
+  ],
+  "may": [
+   "may",
+   "могу, может (I may miss it — я могу опоздать)"
+  ],
+  "me": [
+   "me",
+   "меня, мне"
+  ],
+  "mean": [
+   "mean",
+   "означать"
+  ],
+  "meanwhile": [
+   "meanwhile",
+   "тем временем"
+  ],
+  "mind": [
+   "mind",
+   "осторожнее с (mind the claws — осторожнее с когтями)"
+  ],
+  "miss": [
+   "miss",
+   "опоздать (miss the train — опоздать на поезд)"
+  ],
+  "missing": [
+   "miss",
+   "опоздать (missing the train — опоздать на поезд)"
+  ],
+  "mo": [
+   "Mo",
+   "Мо — наш герой"
+  ],
+  "moment": [
+   "moment",
+   "мгновение"
+  ],
+  "moments": [
+   "moment",
+   "мгновения (within moments — через мгновение)"
+  ],
+  "more": [
+   "more",
+   "ещё, больше"
+  ],
+  "much": [
+   "much",
+   "гораздо, намного"
+  ],
+  "mud": [
+   "mud",
+   "грязь, ил"
+  ],
+  "muddy": [
+   "muddy",
+   "грязный, в грязи"
+  ],
+  "my": [
+   "my",
+   "мой"
+  ],
+  "narrow": [
+   "narrow",
+   "узкий"
+  ],
+  "nearly": [
+   "nearly",
+   "почти, чуть не"
+  ],
+  "needed": [
+   "need",
+   "нуждались (need — нуждаться)"
+  ],
+  "nest": [
+   "nest",
+   "гнездо"
+  ],
+  "nestled": [
+   "nestle",
+   "уютно устроилась (nestle — прижаться, устроиться)"
+  ],
+  "no": [
+   "no",
+   "нет, не"
+  ],
+  "now": [
+   "now",
+   "теперь, сейчас"
+  ],
+  "nuts": [
+   "nut",
+   "орехи (nut — орех)"
+  ],
+  "of": [
+   "of",
+   "из, от (родительный падеж)"
+  ],
+  "off": [
+   "off",
+   "прочь (set off — отправиться; ease off — стихнуть)"
+  ],
+  "on": [
+   "on",
+   "на; дальше (hold on — держись)"
+  ],
+  "one": [
+   "one",
+   "один"
+  ],
+  "onto": [
+   "onto",
+   "на"
+  ],
+  "open": [
+   "open",
+   "открытый"
+  ],
+  "opposite": [
+   "opposite",
+   "противоположный (opposite bank — другой берег)"
+  ],
+  "ouch": [
+   "ouch",
+   "ай!"
+  ],
+  "our": [
+   "our",
+   "наш"
+  ],
+  "out": [
+   "out",
+   "из, наружу (pulled out — достал)"
+  ],
+  "outside": [
+   "outside",
+   "снаружи"
+  ],
+  "over": [
+   "over",
+   "над; через"
+  ],
+  "overdue": [
+   "overdue",
+   "давно пора"
+  ],
+  "overlooking": [
+   "overlook",
+   "возвышаясь над (overlook — смотреть сверху)"
+  ],
+  "owl": [
+   "owl",
+   "сова"
+  ],
+  "owl's": [
+   "owl",
+   "совы, совиный"
+  ],
+  "own": [
+   "own",
+   "собственный"
+  ],
+  "pace": [
+   "pace",
+   "шаг, темп (quicken one's pace — прибавить шагу)"
+  ],
+  "packed": [
+   "pack",
+   "утрамбовали (pack — набивать, уплотнять)"
+  ],
+  "passenger": [
+   "passenger",
+   "пассажир"
+  ],
+  "past": [
+   "past",
+   "мимо"
+  ],
+  "patches": [
+   "patch",
+   "пятна (patch — пятно)"
+  ],
+  "path": [
+   "path",
+   "тропинка, дорога"
+  ],
+  "peeking": [
+   "peek",
+   "выглядывает (peek — выглядывать, подглядывать)"
+  ],
+  "peered": [
+   "peer",
+   "выглянули (peer — всматриваться)"
+  ],
+  "picked": [
+   "pick",
+   "усилился (pick up — усилиться о ветре)"
+  ],
+  "plans": [
+   "plan",
+   "планы (plan — план)"
+  ],
+  "platform": [
+   "platform",
+   "платформа, перрон"
+  ],
+  "pouring": [
+   "pour",
+   "лил (pour — лить)"
+  ],
+  "powerful": [
+   "powerful",
+   "сильный, мощный"
+  ],
+  "pulled": [
+   "pull",
+   "натянул; отъехал (pull out — отправиться о поезде)"
+  ],
+  "push": [
+   "push",
+   "толчок; толкать"
+  ],
+  "pushed": [
+   "push",
+   "вставили, вдавили (push — толкать)"
+  ],
+  "quickened": [
+   "quicken",
+   "ускорил (quicken one's pace — прибавить шагу)"
+  ],
+  "quiet": [
+   "quiet",
+   "тихий; тихо"
+  ],
+  "quite": [
+   "quite",
+   "довольно, весьма"
+  ],
+  "raging": [
+   "rage",
+   "бушует (rage — бушевать)"
+  ],
+  "rain": [
+   "rain",
+   "дождь"
+  ],
+  "reached": [
+   "reach",
+   "добрался до (reach — достичь)"
+  ],
+  "ready": [
+   "ready",
+   "готов"
+  ],
+  "relief": [
+   "relief",
+   "облегчение"
+  ],
+  "replied": [
+   "reply",
+   "ответила (reply — отвечать)"
+  ],
+  "rescue": [
+   "rescue",
+   "спасение (come to the rescue — прийти на помощь)"
+  ],
+  "return": [
+   "return",
+   "вернуть, отплатить"
+  ],
+  "ripples": [
+   "ripple",
+   "волны, рябь (ripple — рябь)"
+  ],
+  "river": [
+   "river",
+   "река"
+  ],
+  "rolled": [
+   "roll",
+   "накатили (roll in — надвигаться)"
+  ],
+  "rumble": [
+   "rumble",
+   "урчание"
+  ],
+  "rushing": [
+   "rush",
+   "мчась, бурля (rush — нестись)"
+  ],
+  "safe": [
+   "safe",
+   "в безопасности"
+  ],
+  "said": [
+   "say",
+   "сказал (say — говорить)"
+  ],
+  "sandwich": [
+   "sandwich",
+   "бутерброд, сэндвич"
+  ],
+  "sank": [
+   "sink",
+   "опустился (sink into — опуститься в)"
+  ],
+  "say": [
+   "say",
+   "говорят"
+  ],
+  "says": [
+   "say",
+   "говорит (say — говорить)"
+  ],
+  "scattering": [
+   "scatter",
+   "разбрасывая (scatter — разбрасывать)"
+  ],
+  "scrambled": [
+   "scramble",
+   "вскарабкался (scramble — карабкаться)"
+  ],
+  "seat": [
+   "seat",
+   "сиденье, место"
+  ],
+  "see": [
+   "see",
+   "видеть"
+  ],
+  "sees": [
+   "see",
+   "видит (see — видеть)"
+  ],
+  "set": [
+   "set",
+   "set off — отправиться в путь"
+  ],
+  "settled": [
+   "settle",
+   "успокоилась; устроилась (settle — успокоиться, устроиться)"
+  ],
+  "shake": [
+   "shake",
+   "встряхивание (give a shake — встряхнуть)"
+  ],
+  "share": [
+   "share",
+   "делиться"
+  ],
+  "sharp": [
+   "sharp",
+   "резкий"
+  ],
+  "she": [
+   "she",
+   "она"
+  ],
+  "shivering": [
+   "shiver",
+   "дрожа (shiver — дрожать)"
+  ],
+  "shook": [
+   "shake",
+   "стряхнула (shake — трясти)"
+  ],
+  "shortcut": [
+   "shortcut",
+   "короткий путь"
+  ],
+  "should": [
+   "should",
+   "должно, должен"
+  ],
+  "shouted": [
+   "shout",
+   "крикнула (shout — кричать)"
+  ],
+  "shouts": [
+   "shout",
+   "кричит (shout — кричать)"
+  ],
+  "side": [
+   "side",
+   "бок, сторона"
+  ],
+  "sigh": [
+   "sigh",
+   "вздох"
+  ],
+  "silver": [
+   "silver",
+   "серебристый"
+  ],
+  "sing": [
+   "sing",
+   "петь"
+  ],
+  "sip": [
+   "sip",
+   "глоток"
+  ],
+  "sitting": [
+   "sit",
+   "сидит (sit — сидеть)"
+  ],
+  "skin": [
+   "skin",
+   "кожа (soaked to the skin — до нитки)"
+  ],
+  "slipped": [
+   "slip",
+   "проносился (slip past — проскользнуть мимо)"
+  ],
+  "smiled": [
+   "smile",
+   "улыбнулся (smile — улыбаться)"
+  ],
+  "snug": [
+   "snug",
+   "уютно, тепло"
+  ],
+  "so": [
+   "so",
+   "поэтому; так"
+  ],
+  "soaked": [
+   "soak",
+   "промокший насквозь (soak — промокнуть)"
+  ],
+  "some": [
+   "some",
+   "немного"
+  ],
+  "something": [
+   "something",
+   "что-то"
+  ],
+  "soon": [
+   "soon",
+   "скоро, вскоре"
+  ],
+  "sorry": [
+   "sorry",
+   "прости"
+  ],
+  "spare": [
+   "spare",
+   "запасной"
+  ],
+  "spotted": [
+   "spot",
+   "заметил (spot — заметить)"
+  ],
+  "spread": [
+   "spread",
+   "расправила (spread — расправлять)"
+  ],
+  "starts": [
+   "start",
+   "начинает (start — начинать)"
+  ],
+  "station": [
+   "station",
+   "станция, вокзал"
+  ],
+  "step": [
+   "step",
+   "шаг (step by step — шаг за шагом)"
+  ],
+  "sticks": [
+   "stick",
+   "палочки (stick — палка)"
+  ],
+  "still": [
+   "still",
+   "всё ещё"
+  ],
+  "stomach": [
+   "stomach",
+   "живот"
+  ],
+  "stop": [
+   "stop",
+   "остановить; остановиться"
+  ],
+  "stopped": [
+   "stop",
+   "перестала (stop — остановиться)"
+  ],
+  "stops": [
+   "stop",
+   "останавливается (stop — остановиться)"
+  ],
+  "storm": [
+   "storm",
+   "буря, гроза"
+  ],
+  "storm's": [
+   "storm",
+   "буря (storm has — буря уже)"
+  ],
+  "story": [
+   "story",
+   "история, сказка"
+  ],
+  "straight": [
+   "straight",
+   "прямо"
+  ],
+  "strength": [
+   "strength",
+   "сила"
+  ],
+  "stretched": [
+   "stretch",
+   "расправила (stretch out — расправить)"
+  ],
+  "strips": [
+   "strip",
+   "полоски (strip — полоска)"
+  ],
+  "strong": [
+   "strong",
+   "сильный"
+  ],
+  "sturdy": [
+   "sturdy",
+   "крепкий, прочный"
+  ],
+  "suddenly": [
+   "suddenly",
+   "вдруг"
+  ],
+  "sun": [
+   "sun",
+   "солнце"
+  ],
+  "sunlight": [
+   "sunlight",
+   "солнечный свет"
+  ],
+  "sunshine": [
+   "sunshine",
+   "солнечный свет"
+  ],
+  "surface": [
+   "surface",
+   "поверхность"
+  ],
+  "swam": [
+   "swim",
+   "поплыл (swim — плавать)"
+  ],
+  "swim": [
+   "swim",
+   "плавать, плыть"
+  ],
+  "swimming": [
+   "swim",
+   "плывёт (swim — плавать)"
+  ],
+  "take": [
+   "take",
+   "поехать на (take the train); взять"
+  ],
+  "takes": [
+   "take",
+   "достаёт; занимает (takes time — отнимает время)"
+  ],
+  "taking": [
+   "take",
+   "несёт; идти (taking the path — идти по тропинке)"
+  ],
+  "tell": [
+   "tell",
+   "рассказать"
+  ],
+  "thank": [
+   "thank",
+   "благодарить (thank you — спасибо)"
+  ],
+  "that": [
+   "that",
+   "что; это, тот"
+  ],
+  "that's": [
+   "that",
+   "это (that is)"
+  ],
+  "the": [
+   "the",
+   "определённый артикль: «этот, тот самый»"
+  ],
+  "their": [
+   "their",
+   "их"
+  ],
+  "them": [
+   "them",
+   "их, им"
+  ],
+  "then": [
+   "then",
+   "потом, затем"
+  ],
+  "there": [
+   "there",
+   "там (there you go — ну вот)"
+  ],
+  "there's": [
+   "there",
+   "есть (there is — имеется)"
+  ],
+  "they": [
+   "they",
+   "они"
+  ],
+  "they'd": [
+   "they",
+   "они уже (they had)"
+  ],
+  "thing": [
+   "thing",
+   "вещь (the whole thing — всё целиком)"
+  ],
+  "thirsty": [
+   "thirsty",
+   "хочет пить"
+  ],
+  "those": [
+   "those",
+   "те"
+  ],
+  "through": [
+   "through",
+   "сквозь, через"
+  ],
+  "tight": [
+   "tight",
+   "крепко"
+  ],
+  "time": [
+   "time",
+   "время (just in time — как раз вовремя)"
+  ],
+  "to": [
+   "to",
+   "к, в; чтобы"
+  ],
+  "too": [
+   "too",
+   "тоже, ещё и"
+  ],
+  "torn": [
+   "tear",
+   "пробила, разорвала (tear — рвать)"
+  ],
+  "towards": [
+   "towards",
+   "к, в сторону"
+  ],
+  "track": [
+   "track",
+   "след (lose track of time — потерять счёт времени)"
+  ],
+  "trail": [
+   "trail",
+   "тропа; след (trail of ripples — след волн)"
+  ],
+  "train": [
+   "train",
+   "поезд"
+  ],
+  "treat": [
+   "treat",
+   "угощение"
+  ],
+  "treats": [
+   "treat",
+   "угощения (treat — угощение)"
+  ],
+  "tree": [
+   "tree",
+   "дерево"
+  ],
+  "trees": [
+   "tree",
+   "деревья (tree — дерево)"
+  ],
+  "trick": [
+   "trick",
+   "приём (that should do the trick — теперь должно сработать)"
+  ],
+  "trip": [
+   "trip",
+   "поездка, путешествие"
+  ],
+  "trouble": [
+   "trouble",
+   "беда (in trouble — в беде)"
+  ],
+  "trunk": [
+   "trunk",
+   "ствол дерева"
+  ],
+  "tucked": [
+   "tuck",
+   "спрятаны; принялся (tucked away — припрятаны; tucked in — принялся за еду)"
+  ],
+  "tucking": [
+   "tuck",
+   "прижав (tuck — подогнуть, прижать)"
+  ],
+  "until": [
+   "until",
+   "пока не, до тех пор пока"
+  ],
+  "unwrapped": [
+   "unwrap",
+   "развернул (unwrap — разворачивать)"
+  ],
+  "up": [
+   "up",
+   "вверх; полностью (build it back up — построить заново)"
+  ],
+  "us": [
+   "us",
+   "нас, нам"
+  ],
+  "using": [
+   "use",
+   "используют (use — использовать)"
+  ],
+  "view": [
+   "view",
+   "вид (came into view — показалась)"
+  ],
+  "visit": [
+   "visit",
+   "визит, встреча"
+  ],
+  "voice": [
+   "voice",
+   "голос"
+  ],
+  "wait": [
+   "wait",
+   "подождать, ждать"
+  ],
+  "walking": [
+   "walk",
+   "идёт (walk — идти пешком)"
+  ],
+  "wants": [
+   "want",
+   "хочет (want — хотеть)"
+  ],
+  "warm": [
+   "warm",
+   "тёплый; тепло"
+  ],
+  "was": [
+   "be",
+   "был, была (was + -ing: шёл, делал)"
+  ],
+  "washing": [
+   "wash",
+   "смывая (wash away — смывать)"
+  ],
+  "water": [
+   "water",
+   "вода"
+  ],
+  "waved": [
+   "wave",
+   "помахали (wave — махать)"
+  ],
+  "waves": [
+   "wave",
+   "машет (wave — махать)"
+  ],
+  "waving": [
+   "wave",
+   "махая (wave — махать)"
+  ],
+  "way": [
+   "way",
+   "путь (on his way — уже в пути; a long way off — далеко)"
+  ],
+  "we": [
+   "we",
+   "мы"
+  ],
+  "we'd": [
+   "we",
+   "мы бы (we would)"
+  ],
+  "we're": [
+   "we",
+   "мы (we are)"
+  ],
+  "were": [
+   "be",
+   "были"
+  ],
+  "wet": [
+   "wet",
+   "мокрый"
+  ],
+  "what": [
+   "what",
+   "что"
+  ],
+  "when": [
+   "when",
+   "когда"
+  ],
+  "while": [
+   "while",
+   "пока"
+  ],
+  "whistle": [
+   "whistle",
+   "свисток"
+  ],
+  "who": [
+   "who",
+   "кто"
+  ],
+  "whole": [
+   "whole",
+   "весь, целый"
+  ],
+  "wide": [
+   "wide",
+   "широко"
+  ],
+  "will": [
+   "will",
+   "будет (будущее время)"
+  ],
+  "wind": [
+   "wind",
+   "ветер"
+  ],
+  "winding": [
+   "winding",
+   "извилистый"
+  ],
+  "window": [
+   "window",
+   "окно"
+  ],
+  "windows": [
+   "window",
+   "окна (window — окно)"
+  ],
+  "wings": [
+   "wing",
+   "крылья (wing — крыло)"
+  ],
+  "with": [
+   "with",
+   "с"
+  ],
+  "within": [
+   "within",
+   "в пределах (within moments — через мгновение)"
+  ],
+  "without": [
+   "without",
+   "без"
+  ],
+  "word": [
+   "word",
+   "слово"
+  ],
+  "work": [
+   "work",
+   "работа (got to work — взялись за дело)"
+  ],
+  "worked": [
+   "work",
+   "разыграл (work up an appetite — нагулять аппетит)"
+  ],
+  "working": [
+   "work",
+   "работая (work — работать)"
+  ],
+  "worried": [
+   "worried",
+   "встревоженный"
+  ],
+  "would": [
+   "would",
+   "бы, будет"
+  ],
+  "yes": [
+   "yes",
+   "да"
+  ],
+  "you": [
+   "you",
+   "ты, вы"
+  ]
+ },
+ "note": "l1: 19 реплик, лёгкий уровень, текст ПРИНЯТ Герхардом 09.12 (22.45). l2: 28 реплик, сложный уровень, те же 13 картинок (поле p), текст из прототипа 29.11, Герхардом ещё НЕ подтверждён: звук по l2 не записывать. dict: слово → [форма, перевод RU], покрывает оба уровня."
+}

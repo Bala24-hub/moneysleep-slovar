@@ -1,7 +1,7 @@
 // Карта «My Journey» и переход карта → экран желания (handoff shot31.py: камера стоит, ничего не масштабируется).
 import type { App } from '../app.ts';
 import { dayOf } from '../progress/dates.ts';
-import { h, onTap } from '../ui/dom.ts';
+import { h, onTap, playClass } from '../ui/dom.ts';
 import { A, MetaScreen, img } from './base.ts';
 import { CHAPTER1, LINES, gestureOf, helloToday, houseImage } from './myhome.ts';
 import { Bubble } from './bubble.ts';
@@ -69,6 +69,16 @@ export function pulseAt(t: number): { rx: number; ry: number; ring: number; flas
   return { rx: 30, ry: 15, ring: 0, flash: 0 };
 }
 
+/**
+ * Нажатие на счётчик монет: мир Мо (карта My Journey) открывается после первой заработанной монеты;
+ * до неё счётчик только покачивается (решение Герхарда 09.12.2026).
+ */
+export function openWorld(app: App, counter: Element) {
+  app.touched();
+  if (app.meta.state.earned > 0) app.show(new MapScreen(app));
+  else void playClass(counter, 'nope', 450);
+}
+
 export const T_VOICE = 0.6;
 export const T_FADE0 = 5.9;
 export const T_FADE1 = 6.3;
@@ -93,7 +103,8 @@ export class MapScreen extends MetaScreen {
     onTap(enter, () => void this.enter());
     const card = h('div', { class: 'mh-card' },
       h('div', { html: `<small>You are here!</small><b>${ch.number}. ${ch.title}</b><em>${ch.mapSub}</em>` }), enter);
-    this.scr.append(map, this.header(st.coins, () => void this.toRooms()), h('div', { html: steps() }).firstElementChild!, card);
+    // «‹» — на первый экран (решение Герхарда 09.12.2026: приложение с карты не открывается)
+    this.scr.append(map, this.header(st.coins, () => void this.toFirst()), h('div', { html: steps() }).firstElementChild!, card);
     void this.hello();
   }
 
@@ -105,9 +116,9 @@ export class MapScreen extends MetaScreen {
     await this.bubble.say(LINES.hello, { x: 53, y: 432 }, { mo: this.moStatic, gesture: gestureOf(LINES.hello) });
   }
 
-  private async toRooms() {
-    const { HomeScreen } = await import('../screens/home.ts');
-    this.app.show(new HomeScreen(this.app));
+  private async toFirst() {
+    const { FirstScreen } = await import('../screens/first.ts');
+    this.app.show(new FirstScreen(this.app));
   }
 
   /** Переход карта → экран желания: камера стоит, ничего не масштабируется (handoff shot31.py). */

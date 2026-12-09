@@ -336,6 +336,8 @@ export class ChoiceScreen extends MetaScreen {
       ch, btn,
       h('p', { class: 'mh-hint' }, 'You can get the others later.'),
     );
+    // подсказка экрана выбора во дворе: «Choose what to buy.» (записи пока нет — молчит)
+    queueMicrotask(() => void app.hints.play(app.audio, 'hint.yard'));
   }
 
   private async choose() {

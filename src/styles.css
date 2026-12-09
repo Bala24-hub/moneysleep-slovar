@@ -80,39 +80,6 @@ svg {
     radial-gradient(ellipse 70% 60% at 50% 42%, var(--bg2) 0%, var(--bg) 72%);
 }
 
-/* ---------------------------------------------------------------- старт */
-.start {
-  align-items: center;
-  justify-content: center;
-  gap: 3vh;
-}
-.mo-start {
-  /* рост 33 % высоты экрана */
-  height: calc(33vh * 1.08);
-}
-.big-play {
-  width: 20vh;
-  height: 20vh;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 0 1.4vh #ffd34d33, 0 1.4vh 4vh #0008;
-  animation: breathe 1.8s ease-in-out infinite;
-}
-.big-play svg {
-  width: 48%;
-  height: 48%;
-  margin-left: 6%;
-}
-.big-play.pressed {
-  animation: none;
-  transform: scale(0.92);
-  opacity: 0.6;
-  transition: 0.2s;
-}
-
 /* ---------------------------------------------------------------- комнаты */
 .home {
   padding-left: max(3vw, env(safe-area-inset-left));
@@ -127,6 +94,22 @@ svg {
 .mo-home {
   /* место и размер как у прежнего Мо: 90 % высоты верхней полосы */
   height: 90%;
+}
+/* «‹» на первый экран (путь v2) и Мо рядом */
+.home-left {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
+}
+.home-back {
+  flex: none;
+  width: calc(var(--top) * 0.84);
+  height: calc(var(--top) * 0.84);
+}
+.home .coins,
+.room .coins {
+  cursor: pointer;
 }
 .rooms {
   flex: 1;
@@ -660,7 +643,7 @@ svg {
 .mo.jump {
   animation: jump 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-/* Мо на своём месте экрана (src/ui/mo-stage.ts: старт, комнаты): рамка = рост × 1,08, ступни по центру низа,
+/* Мо на своём месте экрана (src/ui/mo-stage.ts: первый экран, комнаты): рамка = рост × 1,08, ступни по центру низа,
    ширина — под самую широкую позу (--mo-w в долях роста); высоту рамки задаёт класс экрана */
 .mo-stage {
   position: relative;
@@ -840,12 +823,6 @@ svg {
 @keyframes fade-out {
   to {
     opacity: 0;
-  }
-}
-@keyframes breathe {
-  50% {
-    transform: scale(1.06);
-    box-shadow: 0 0 0 2.4vh #ffd34d22, 0 1.4vh 4vh #0008;
   }
 }
 @keyframes bob {

@@ -2,21 +2,27 @@
 import '@fontsource/onest/latin-500.css';
 import '@fontsource/onest/latin-700.css';
 import '@fontsource/onest/latin-800.css';
-// Inter — для экранов главы «My Home» (по утверждённому образцу)
+// Inter — для экранов главы «My Home» и пути v2 (первый экран, сказка); кириллица — для строк родителя
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import '@fontsource/inter/latin-800.css';
+import '@fontsource/inter/cyrillic-500.css';
+import '@fontsource/inter/cyrillic-600.css';
+import '@fontsource/inter/cyrillic-700.css';
+import '@fontsource/inter/cyrillic-800.css';
 import './styles.css';
 import { createShow, type App } from './app.ts';
 import { AudioEngine } from './audio/engine.ts';
+import { Hints } from './content/hints.ts';
 import { cachePackOffline, loadCatalog, loadContent } from './content/loader.ts';
 import { Speech } from './content/speech.ts';
+import { PARENT_LANG } from './i18n.ts';
 import { MyHome } from './meta/myhome.ts';
 import { getKv } from './progress/db.ts';
 import type { LevelMode } from './progress/levels.ts';
 import { Progress } from './progress/store.ts';
-import { StartScreen } from './screens/start.ts';
+import { FirstScreen } from './screens/first.ts';
 
 // без масштабирования жестами и «резинки» на iPad
 document.addEventListener('gesturestart', (e) => e.preventDefault());
@@ -26,12 +32,13 @@ async function boot() {
   const root = document.getElementById('app')!;
   const catalog = await loadCatalog();
   const lang = await getKv('lang', catalog.defaultLang);
-  const [content, progress, captions, levelMode, meta] = await Promise.all([
+  const [content, progress, captions, levelMode, meta, hints] = await Promise.all([
     loadContent(catalog, lang),
     Progress.load(lang),
     getKv('captions', true),
     getKv<LevelMode>('levelMode', 'auto'),
     MyHome.load(),
+    Hints.load(lang, PARENT_LANG),
   ]);
   document.documentElement.lang = lang;
   const audio = new AudioEngine();
@@ -47,6 +54,7 @@ async function boot() {
     captions,
     levelMode,
     meta,
+    hints,
     show: createShow(root),
     touched: () => (lastTouch = Date.now()),
   };
@@ -72,7 +80,8 @@ async function boot() {
     app.show(new DiagScreen(app));
     return;
   }
-  app.show(new StartScreen(app));
+  // путь запуска v2: первый экран с плитками-дверями (сказки двух уровней, словарь)
+  app.show(new FirstScreen(app));
 }
 
 boot().catch((e) => {

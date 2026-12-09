@@ -1,0 +1,26 @@
+{
+  "note": "Подсказки на экранах (тексты утверждены Герхардом 09.12, 22.37). Сначала Мо на изучаемом языке, потом отдельной записью голос на языке родителя — только первые parentPlays заходов на экран. audio: null — записи ещё нет (не звучит). Когда запись появится — путь к mp3 от корня, например assets/audio/hints/en-US/hint.story.mp3.",
+  "parentPlays": 3,
+  "hints": {
+    "hint.story": {
+      "en-US": { "text": "Listen to the story. Tap a word to hear it.", "audio": null },
+      "ru": { "text": "Слушай сказку. Нажми на слово, и услышишь перевод.", "audio": null }
+    },
+    "hint.story_end": {
+      "en-US": { "text": "You got a coin! Tap the coin.", "audio": null },
+      "ru": { "text": "Ты получил монетку! Нажми на неё.", "audio": null }
+    },
+    "hint.yard": {
+      "en-US": { "text": "Choose what to buy.", "audio": null },
+      "ru": { "text": "Выбери, что купить.", "audio": null }
+    },
+    "hint.rooms": {
+      "en-US": { "text": "Choose a room.", "audio": null },
+      "ru": { "text": "Выбери комнату.", "audio": null }
+    },
+    "hint.room": {
+      "en-US": { "text": "Tap a thing and listen.", "audio": null },
+      "ru": { "text": "Нажми на предмет и послушай.", "audio": null }
+    }
+  }
+}

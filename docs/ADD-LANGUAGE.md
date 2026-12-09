@@ -58,7 +58,7 @@
     "phrase.i_want.kitchen.cup":   { "text": "Ich möchte die Tasse!", "audio": "phrase.i_want.kitchen.cup.mp3" }
   },
   "mo": {                               // реплики Mo
-    "mo.hello": { "text": "Hallo! Ich bin Mo. …", "audio": "mo.hello.mp3" },   // приветствие на старте
+    "mo.hello": { "text": "Hallo! Ich bin Mo. …", "audio": "mo.hello.mp3" },   // приветствие: Мо на первом экране и начало первой сказки
     "mo.learn_english_with_me": { "text": "Lern Deutsch mit mir!", "audio": "mo.learn_english_with_me.mp3" },
     "mo.thank_you":  { "text": "Danke!", "audio": "mo.thank_you.mp3" },
     "mo.try_again":  { "text": "Versuch es noch mal.", "audio": "mo.try_again.mp3" },
@@ -83,7 +83,8 @@
 - Склеивать фразы из кусков нельзя. Исключение — ответ на ошибку:
   `[mo.try_again] [mo.this_is_not] [form.<что спросили>] [mo.this_is] [form.<что нажали>]`.
 - `mo.hello` и `mo.learn_english_with_me` — это id, а не текст. В каждом языке там своё приветствие («Lern Deutsch mit mir!», «¡Aprende español conmigo!»).
-- На старте звучит `mo.hello` (en-US: «Hello! I'm Mo. Let's have fun and learn English together!», согласовано 09.12.2026); пока в языке оно не озвучено, звучит прежнее `mo.learn_english_with_me`. Немецкое `mo.hello` ещё не записано (текст не согласован).
+- `mo.hello` звучит по нажатию на Мо на первом экране и в начале самой первой сказки (en-US: «Hello! I'm Mo. Mo is short for Moneysleep. Let's learn and play together!», голос Dan, 09.12.2026); пока в языке оно не озвучено, звучит прежнее `mo.learn_english_with_me`. Немецкое `mo.hello` ещё не записано (текст не согласован).
+- Сказки — отдельно от пакета: `content/stories/<lang>/<id>.json` и строка в `content/stories/catalog.json` (поле `lang`). Подсказки экранов — `content/hints.json` (ключ языка рядом с `en-US`).
 
 ## Доступ к языкам
 

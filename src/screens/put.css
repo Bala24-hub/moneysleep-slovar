@@ -1,0 +1,597 @@
+/* Путь запуска v2: первый экран (макет 1-pervyj-ekran-v3) и сказка (макет 2-skazka-srazu), 09.12.2026.
+   Все размеры — в --u (1 пиксель макета телефона 393 в ширину; src/screens/put-layout.ts). */
+.put {
+  --u: 1px;
+  --p-bg: #faf9f6;
+  --p-ink: #101828;
+  --p-soft: #667085;
+  --p-gray: #a3abb8;
+  --p-blue: #1166ff;
+  --p-blue-l: #dfe9ff;
+  --p-chip: #efece8;
+  --p-tile: #eef1f6;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  color-scheme: light;
+  font-family: 'Inter', system-ui, sans-serif;
+  align-items: center;
+}
+.put button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ================================================================ первый экран */
+.fs-wrap {
+  position: relative;
+  width: min(100%, calc(393 * var(--u)));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(16 * var(--u)) calc(16 * var(--u));
+}
+.fs-top {
+  flex: none;
+  height: calc(70 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: calc(1 * var(--u));
+}
+.fs-logo {
+  font-weight: 800;
+  font-size: calc(21 * var(--u));
+  letter-spacing: -0.01em;
+  color: var(--p-ink);
+  white-space: nowrap;
+}
+.fs-logo b {
+  font-weight: 800;
+  color: var(--p-blue);
+}
+.fs-logo i {
+  font-style: normal;
+  color: #ee2b2b;
+}
+.fs-adult {
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  border-radius: 50%;
+  background: var(--p-chip);
+  color: #3a4150;
+  display: grid;
+  place-items: center;
+}
+.fs-adult svg {
+  width: 52%;
+  height: 52%;
+}
+.fs-hero {
+  position: relative;
+  flex: 0 1 calc(233 * var(--u));
+  min-height: calc(160 * var(--u));
+  border-radius: calc(22 * var(--u));
+  overflow: hidden;
+  isolation: isolate;
+}
+/* временный фон карточки (заменится одной картинкой): небо, облака, два холма */
+.fs-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(#bfe0fb, #d7ecfb 70%);
+}
+.fs-cl {
+  position: absolute;
+  background: #fffffff2;
+  border-radius: 99px;
+}
+.fs-cl.c1 {
+  right: 5%;
+  top: 8.5%;
+  width: 12.5%;
+  height: 6.5%;
+}
+.fs-cl.c2 {
+  left: 16.5%;
+  top: 48%;
+  width: 18%;
+  height: 9.5%;
+}
+.fs-hill {
+  position: absolute;
+  border-radius: 50%;
+}
+.fs-hill.h1 {
+  left: -25%;
+  top: 66%;
+  width: 115%;
+  height: 90%;
+  background: #8fcf63;
+}
+.fs-hill.h2 {
+  left: 42%;
+  top: 70%;
+  width: 95%;
+  height: 80%;
+  background: #b7e07f;
+}
+.fs-bubble {
+  position: absolute;
+  z-index: 2;
+  left: 5%;
+  top: 17%;
+  padding: calc(12 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(26 * var(--u));
+  background: #fff;
+  font-size: calc(17 * var(--u));
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) #2a4a7a1a;
+}
+.fs-bubble::after {
+  content: '';
+  position: absolute;
+  right: 20%;
+  bottom: calc(-7 * var(--u));
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  background: #fff;
+  border-radius: calc(3 * var(--u));
+  transform: rotate(45deg);
+}
+.fs-mo {
+  position: absolute;
+  z-index: 1;
+  left: 72%;
+  bottom: -3%;
+  height: 84%;
+  transform: translateX(-50%);
+}
+.fs-mo .mo-stage-shadow {
+  background: radial-gradient(closest-side, #1d4a1a55, #1d4a1a22 55%, #0000);
+}
+.fs-text {
+  flex: none;
+  padding: calc(22 * var(--u)) calc(12 * var(--u)) 0;
+}
+.fs-text h1 {
+  margin: 0;
+  font-size: calc(34 * var(--u));
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  max-width: 9.5em;
+}
+.fs-text p {
+  margin: calc(10 * var(--u)) 0 0;
+  font-size: calc(16.5 * var(--u));
+  color: var(--p-soft);
+}
+.fs-tiles {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(9 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+.fs-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(8 * var(--u)) calc(2 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(18 * var(--u));
+  background: var(--p-tile);
+  color: var(--p-ink);
+  text-align: center;
+  transition: transform 0.12s;
+}
+.fs-tile:active {
+  transform: scale(0.97);
+}
+.fs-tile img {
+  width: calc(102 * var(--u));
+  height: calc(102 * var(--u));
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.fs-tile b {
+  margin-top: calc(4 * var(--u));
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.fs-tile span {
+  margin-top: calc(3 * var(--u));
+  font-size: calc(13 * var(--u));
+  color: var(--p-soft);
+  white-space: nowrap;
+}
+.fs-sp {
+  flex: 1 1 calc(16 * var(--u));
+  min-height: calc(12 * var(--u));
+}
+.fs-start {
+  flex: none;
+  height: calc(54 * var(--u));
+  border-radius: 99px;
+  background: var(--p-blue);
+  color: #fff;
+  font-size: calc(17.5 * var(--u));
+  font-weight: 700;
+  transition: transform 0.12s;
+}
+.fs-start:active {
+  transform: scale(0.98);
+}
+
+/* iPad в ландшафте: карточка с Мо слева, заголовок, плитки и кнопка — справа */
+.first.land .fs-wrap {
+  width: min(100%, calc(1024 * var(--u)));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* справа заголовок, плитки и кнопка — одной группой по центру высоты */
+  grid-template-rows: auto 1fr auto auto auto 1fr;
+  column-gap: calc(36 * var(--u));
+  padding: 0 calc(32 * var(--u)) calc(28 * var(--u));
+}
+.first.land .fs-top {
+  grid-column: 1 / -1;
+  height: calc(84 * var(--u));
+}
+.first.land .fs-hero {
+  grid-column: 1;
+  grid-row: 2 / -1;
+  min-height: 0;
+  border-radius: calc(28 * var(--u));
+}
+.first.land .fs-mo {
+  height: 54%;
+  left: 62%;
+  bottom: -1.5%;
+}
+.first.land .fs-bubble {
+  top: 16%;
+  font-size: calc(20 * var(--u));
+}
+.first.land .fs-text {
+  grid-column: 2;
+  grid-row: 3;
+  padding: 0;
+}
+.first.land .fs-text h1 {
+  font-size: calc(42 * var(--u));
+}
+.first.land .fs-text p {
+  font-size: calc(19 * var(--u));
+}
+.first.land .fs-tiles {
+  grid-column: 2;
+  grid-row: 4;
+  margin-top: calc(30 * var(--u));
+  gap: calc(12 * var(--u));
+}
+.first.land .fs-tile img {
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+}
+.first.land .fs-tile b {
+  font-size: calc(17 * var(--u));
+}
+.first.land .fs-tile span {
+  font-size: calc(14.5 * var(--u));
+}
+.first.land .fs-sp {
+  display: none;
+}
+.first.land .fs-start {
+  grid-column: 2;
+  grid-row: 5;
+  margin-top: calc(36 * var(--u));
+  height: calc(60 * var(--u));
+  font-size: calc(19 * var(--u));
+}
+
+/* ================================================================ сказка */
+.st-wrap {
+  position: relative;
+  width: min(100%, calc(393 * var(--u)));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 calc(16 * var(--u)) calc(12 * var(--u));
+}
+.st-top {
+  flex: none;
+  height: calc(64 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.st-cnt {
+  font-size: calc(15.5 * var(--u));
+  font-weight: 700;
+  color: #475467;
+  font-variant-numeric: tabular-nums;
+}
+.st-b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #2b3240;
+  transition: transform 0.12s, opacity 0.2s;
+}
+.st-b:active:not(.dim) {
+  transform: scale(0.93);
+}
+.st-b svg {
+  width: 46%;
+  height: 46%;
+}
+.st-round {
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  background: var(--p-chip);
+}
+.st-shelf[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+.st-b.dim {
+  opacity: 0.38;
+  pointer-events: none;
+}
+/* картинка целиком (fit) поверх своей размытой копии */
+.st-pic {
+  position: relative;
+  flex: 1 1 calc(391 * var(--u));
+  min-height: calc(150 * var(--u));
+  border-radius: calc(22 * var(--u));
+  overflow: hidden;
+  background: #e9e5dd;
+  isolation: isolate;
+}
+.st-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.st-layer.on {
+  opacity: 1;
+}
+.st-blur {
+  position: absolute;
+  inset: -12%;
+  background: center / cover no-repeat;
+  filter: blur(calc(22 * var(--u))) saturate(1.1);
+  opacity: 0.85;
+}
+.st-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.st-body {
+  flex: none;
+  padding: calc(18 * var(--u)) calc(8 * var(--u)) 0;
+  max-height: 46%;
+  overflow-y: auto;
+}
+.st-en {
+  margin: 0;
+  font-size: calc(21.5 * var(--u));
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.st-s {
+  color: var(--p-gray);
+  transition: color 0.25s;
+}
+.st-s.cur {
+  color: var(--p-ink);
+}
+.st-w {
+  border-radius: calc(8 * var(--u));
+  padding: calc(1 * var(--u)) 0;
+  cursor: pointer;
+}
+.st-w.sel {
+  background: var(--p-blue-l);
+  color: var(--p-blue);
+  box-shadow: 0 0 0 calc(5 * var(--u)) var(--p-blue-l);
+}
+.st-tr {
+  display: flex;
+  align-items: baseline;
+  gap: calc(10 * var(--u));
+  margin-top: calc(16 * var(--u));
+  font-size: calc(16 * var(--u));
+  line-height: 1.4;
+  color: #475467;
+}
+.st-tr.off {
+  visibility: hidden;
+}
+.st-tr u {
+  flex: none;
+  text-decoration: none;
+  font-size: calc(12.5 * var(--u));
+  font-weight: 700;
+  color: var(--p-blue);
+  background: var(--p-blue-l);
+  border-radius: calc(6 * var(--u));
+  padding: calc(3 * var(--u)) calc(7 * var(--u));
+}
+.st-ctl {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14 * var(--u)) calc(10 * var(--u)) calc(4 * var(--u));
+  margin-top: auto;
+}
+.st-trb {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+  background: var(--p-chip);
+}
+.st-trb.on {
+  background: var(--p-blue-l);
+  color: var(--p-blue);
+}
+.st-nav {
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  background: var(--p-chip);
+}
+.st-play {
+  width: calc(66 * var(--u));
+  height: calc(66 * var(--u));
+  background: var(--p-blue);
+  color: #fff;
+  box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) #1166ff55;
+}
+.st-play svg {
+  width: 40%;
+  height: 40%;
+  margin-left: 6%;
+}
+.st-ctl .st-round {
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+}
+/* подсказка слова: тёмное облачко над словом, перевод на языке родителя */
+.st-tip {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  max-width: min(84vw, calc(330 * var(--u)));
+  padding: calc(11 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: var(--p-ink);
+  color: #fff;
+  font-size: calc(17 * var(--u));
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(calc(6 * var(--u)));
+  transition: opacity 0.15s, transform 0.15s;
+}
+.st-tip.on {
+  opacity: 1;
+  transform: none;
+}
+.st-tip::after {
+  content: '';
+  position: absolute;
+  left: var(--ax, 50%);
+  bottom: calc(-6 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  margin-left: calc(-7 * var(--u));
+  background: var(--p-ink);
+  border-radius: calc(2 * var(--u));
+  transform: rotate(45deg);
+}
+/* концовка (временная): монета как в конце занятия, по нажатию — +1 и карта */
+.story.ending .st-ctl,
+.story.ending .st-body {
+  pointer-events: none;
+}
+.st-end {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: #10182833;
+  animation: fade-in 0.3s ease both;
+}
+.st-coin,
+.st-coin-ring {
+  grid-area: 1 / 1;
+  width: min(42vw, 34vh);
+  height: min(42vw, 34vh);
+  border-radius: 50%;
+}
+.st-coin {
+  animation: st-coin-in 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both, st-coin-bob 1.6s 0.5s ease-in-out infinite;
+  filter: drop-shadow(0 1.2vh 2.4vh #0005);
+}
+.st-coin svg {
+  width: 100%;
+  height: 100%;
+}
+.st-coin-ring {
+  border: 0.8vh solid #ffd34d;
+  animation: st-ring 1.5s 0.4s ease-out infinite;
+  opacity: 0;
+}
+.st-end.taken .st-coin-ring {
+  display: none;
+}
+@keyframes st-coin-in {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes st-coin-bob {
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes st-ring {
+  from {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* iPad в ландшафте: картинка слева, текст и кнопки — справа */
+.story.land .st-wrap {
+  width: min(100%, calc(1024 * var(--u)));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: calc(32 * var(--u));
+  padding: 0 calc(28 * var(--u)) calc(22 * var(--u));
+}
+.story.land .st-top {
+  grid-column: 1 / -1;
+}
+.story.land .st-pic {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  min-height: 0;
+}
+.story.land .st-body {
+  grid-column: 2;
+  grid-row: 2;
+  max-height: none;
+  align-self: center;
+  padding: 0 calc(8 * var(--u));
+}
+.story.land .st-en {
+  font-size: calc(26 * var(--u));
+}
+.story.land .st-tr {
+  font-size: calc(18 * var(--u));
+}
+.story.land .st-ctl {
+  grid-column: 2;
+  grid-row: 3;
+  padding: 0 calc(8 * var(--u));
+}

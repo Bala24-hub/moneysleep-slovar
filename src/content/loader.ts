@@ -4,7 +4,7 @@ import type { Catalog, Pack, RoomDef } from './types.ts';
 
 export const url = (path: string): string => import.meta.env.BASE_URL + path.replace(/^\//, '');
 
-async function json<T>(path: string): Promise<T> {
+export async function json<T>(path: string): Promise<T> {
   const r = await fetch(url(path));
   if (!r.ok) throw new Error(`${path}: ${r.status}`);
   return (await r.json()) as T;

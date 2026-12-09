@@ -1,0 +1,6 @@
+{
+  "note": "Сказки Мо. Порядок = порядок на полке. Текст сказки: content/stories/<lang>/<id>.json (l1 — лёгкий уровень, l2 — сложный, dict — словарь обоих уровней). Картинки: <images>/01.webp … NN.webp, одни на оба уровня.",
+  "stories": [
+    { "id": "mo-and-the-storm", "lang": "en-US", "pictures": 13, "images": "assets/stories/mo-and-the-storm" }
+  ]
+}
