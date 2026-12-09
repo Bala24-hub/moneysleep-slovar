@@ -1,17 +1,17 @@
 // Первый экран (путь запуска v2, макет 1-pervyj-ekran-v3, утверждён Герхардом 09.12.2026):
 // логотип, значок взрослой зоны (пока неактивен), карточка с Мо и облачком, заголовок, три плитки-двери
 // и кнопка «Начать бесплатно» (= плитка 1). Тексты — на языке родителя (src/i18n.ts).
-// Фон карточки — временный, простым CSS отдельным слоем .fs-bg: настоящий фон заменит его одной картинкой.
-// Звук до первого касания невозможен: голосовой подсказки здесь нет. Нажатие на Мо — приветствие mo.hello,
-// рот идёт по дорожке голоса (как было на старте); пока Мо молчит, он машет (поза wave).
+// Карточка героя — живая поляна (Доп-3, принято Герхардом 10.12.2026; src/ui/start-scene.ts, content/start/scene.json):
+// фон, пять зверей двигаются сами, Мо справа; нажатие на зверя — прыжок, подпись и слово голосом Мо;
+// облачко «Hello! I'm Mo.» один раз за запуск. Звук до первого касания невозможен: голосовой подсказки здесь нет.
 import type { App, Screen } from '../app.ts';
 import { url } from '../content/loader.ts';
 import { t } from '../i18n.ts';
 import type { Level } from '../stories/story.ts';
 import { h, onTap } from '../ui/dom.ts';
-import { MoStage } from '../ui/mo-stage.ts';
-import { loadTrack } from '../ui/mo-talk.ts';
 import { PI } from '../ui/put-icons.ts';
+import { StartScene, type StartSceneDef } from '../ui/start-scene.ts';
+import scene from '../../content/start/scene.json';
 import { HomeScreen } from './home.ts';
 import { layoutPut } from './put-layout.ts';
 import { StoryScreen } from './story.ts';
@@ -19,20 +19,11 @@ import './put.css';
 
 export class FirstScreen implements Screen {
   el: HTMLElement;
-  private mo: MoStage;
+  private scene: StartScene;
   private busy = false;
 
   constructor(private app: App) {
-    const line = app.speech.greeting();
-    if (line.url) void loadTrack(line.url);
-    this.mo = new MoStage(app.audio, 'fs-mo', ['wave', 'gest_up']);
-    onTap(this.mo.el, async () => {
-      app.touched();
-      app.audio.unlock();
-      void this.mo.jump();
-      await app.audio.play([line], () => this.mo.setPose('gest_up'));
-      this.mo.setPose('wave');
-    });
+    this.scene = new StartScene(app, scene as unknown as StartSceneDef);
 
     const tile = (img: string, title: string, sub: string, go: () => void, cls = '') => {
       const b = h('button', { class: `fs-tile${cls}` },
@@ -48,11 +39,7 @@ export class FirstScreen implements Screen {
       h('div', { class: 'fs-top' },
         h('span', { class: 'fs-logo', html: 'MONEY <b>SLEEP</b><i>.</i>' }),
         h('span', { class: 'fs-adult', 'aria-label': t('adult'), html: PI.adult })),
-      h('div', { class: 'fs-hero' },
-        // временный фон: небо, облака, холмы — один слой, заменяется картинкой
-        h('div', { class: 'fs-bg' }, h('i', { class: 'fs-cl c1' }), h('i', { class: 'fs-cl c2' }), h('i', { class: 'fs-hill h1' }), h('i', { class: 'fs-hill h2' })),
-        h('div', { class: 'fs-bubble' }, t('first.hello')),
-        this.mo.el),
+      h('div', { class: 'fs-hero' }, this.scene.el),
       h('div', { class: 'fs-text' }, h('h1', {}, t('first.title')), h('p', {}, t('first.sub'))),
       h('div', { class: 'fs-tiles' },
         tile('tile_mo_baby', t('tile.easy'), t('tile.easy.sub'), () => this.story(1)),
@@ -91,6 +78,6 @@ export class FirstScreen implements Screen {
   }
 
   destroy() {
-    this.mo.destroy();
+    this.scene.destroy();
   }
 }

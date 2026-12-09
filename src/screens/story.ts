@@ -41,6 +41,9 @@ export class StoryScreen implements Screen {
   private lines: ShownLine[];
   private pos: Pos;
   private picture: StoryPicture;
+  private body: HTMLDivElement;
+  /** Все реплики обоих уровней — по ним считается высота поля текста. */
+  private allLines: ShownLine[];
   private cnt: HTMLElement;
   private en: HTMLParagraphElement;
   private tr: HTMLDivElement;
@@ -87,6 +90,7 @@ export class StoryScreen implements Screen {
     shots: StoryShots | null = null,
   ) {
     this.lines = prepare(linesOf(file, level), PARENT_LANG, shots, level);
+    this.allLines = ([1, 2] as const).flatMap((lv) => (lv === level ? this.lines : prepare(linesOf(file, lv), PARENT_LANG, shots, lv)));
     this.picture = new StoryPicture(meta, shots);
     this.texts = linesOf(file, level).map(lineText);
     this.pos = validPos(this.lines, saved);
@@ -115,6 +119,7 @@ export class StoryScreen implements Screen {
     this.trText = h('span');
     this.tr = h('div', { class: 'st-tr' }, h('u', {}, PARENT_LANG.toUpperCase()), this.trText);
     const body = h('div', { class: 'st-body' }, this.en, this.tr);
+    this.body = body;
 
     this.trBtn = btn('st-trb', PI.translate, t('story.tr'), () => void this.toggleTr());
     this.prevBtn = btn('st-nav', PI.prev, t('story.prev'), () => this.go(-1));
@@ -138,6 +143,9 @@ export class StoryScreen implements Screen {
 
   layout() {
     layoutPut(this.el);
+    this.fitTextField();
+    // шрифт мог догрузиться позже: пересчитать поле
+    void document.fonts?.ready.then(() => this.fitTextField());
     if (this.tipWord) this.placeTip(this.tipWord);
   }
 
@@ -266,6 +274,40 @@ export class StoryScreen implements Screen {
     this.playBtn.classList.toggle('dim', !this.rec(this.pos.r));
     // следующие картинки — заранее
     for (const l of this.lines.slice(this.pos.r + 1, this.pos.r + 4)) if (l.p !== line.p) new Image().src = url(pictureUrl(this.meta, l.p));
+  }
+
+  /**
+   * Постоянная рамка картинки (решение Герхарда 10.12.2026: «Да, закрепить»): поле текста под картинкой одной высоты —
+   * по самой длинной реплике обоих уровней (английский текст + самая длинная строка перевода). Рамка и кнопки не двигаются.
+   * На маленьком экране поле не отнимает у картинки больше, чем нужно для её минимальной высоты: тогда оно листается.
+   */
+  private fitTextField() {
+    const wrap = this.body.parentElement;
+    if (!wrap || !this.body.clientWidth) return;
+    const m = h('div', { class: 'st-body st-measure', style: `width:${this.body.getBoundingClientRect().width}px` });
+    const en = h('p', { class: 'st-en' });
+    const tr = h('div', { class: 'st-tr' }, h('u', {}, PARENT_LANG.toUpperCase()), h('span'));
+    m.append(en, tr);
+    wrap.append(m);
+    let max = 0;
+    for (const l of this.allLines) {
+      en.textContent = l.sentences.join(' ');
+      const enH = m.scrollHeight - tr.offsetHeight;
+      let trH = 0;
+      for (const t of new Set(l.tr)) {
+        (tr.lastElementChild as HTMLElement).textContent = t;
+        trH = Math.max(trH, tr.offsetHeight);
+      }
+      max = Math.max(max, enH + trH);
+    }
+    m.remove();
+    const land = this.el.classList.contains('land');
+    // портрет: картинке остаётся не меньше её минимальной высоты, иначе поле листается
+    const pic = wrap.querySelector('.st-pic') as HTMLElement;
+    const picMin = parseFloat(getComputedStyle(pic).minHeight) || 0;
+    const room = land ? max : wrap.clientHeight - (wrap.querySelector('.st-top') as HTMLElement).offsetHeight - (wrap.querySelector('.st-ctl') as HTMLElement).offsetHeight - picMin
+      - parseFloat(getComputedStyle(wrap).paddingBottom || '0');
+    this.body.style.height = `${Math.ceil(Math.min(max + 2, room))}px`;
   }
 
   /** Предложение: каждое слово — span с номером в реплике (подсветка голоса); слова из словаря нажимаются. */

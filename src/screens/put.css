@@ -74,82 +74,131 @@
   overflow: hidden;
   isolation: isolate;
 }
-/* временный фон карточки (заменится одной картинкой): небо, облака, два холма */
-.fs-bg {
+/* живая поляна (Доп-3, src/ui/start-scene.ts): все размеры — от высоты карточки (--hh) */
+.fs-scene {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  background: linear-gradient(#bfe0fb, #d7ecfb 70%);
+  overflow: hidden;
+  touch-action: manipulation;
+  cursor: pointer;
 }
-.fs-cl {
+.fs-scene > * {
+  pointer-events: none;
+}
+/* фон — отдельный слой, cover, по вертикали по центру */
+.fs-bgimg {
   position: absolute;
-  background: #fffffff2;
-  border-radius: 99px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  -webkit-user-drag: none;
 }
-.fs-cl.c1 {
-  right: 5%;
-  top: 8.5%;
-  width: 12.5%;
-  height: 6.5%;
+.fs-an {
+  position: absolute;
 }
-.fs-cl.c2 {
-  left: 16.5%;
-  top: 48%;
-  width: 18%;
-  height: 9.5%;
+.fs-an-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  -webkit-user-drag: none;
 }
-.fs-hill {
+.fs-shadow {
   position: absolute;
   border-radius: 50%;
+  background: radial-gradient(closest-side, #14461459, #1446142e 60%, #14461400);
 }
-.fs-hill.h1 {
-  left: -25%;
-  top: 66%;
-  width: 115%;
-  height: 90%;
-  background: #8fcf63;
+.fs-mo-fig {
+  position: absolute;
+  will-change: transform;
 }
-.fs-hill.h2 {
-  left: 42%;
-  top: 70%;
-  width: 95%;
-  height: 80%;
-  background: #b7e07f;
+.fs-labels {
+  position: absolute;
+  inset: 0;
 }
+/* подпись слова: синяя пилюля над зверем, живой текст */
+.fs-label {
+  position: absolute;
+  padding: calc(var(--hh) * 0.018) calc(var(--hh) * 0.043);
+  border-radius: 99px;
+  background: #0c62fb;
+  color: #fff;
+  font-weight: 700;
+  font-size: calc(var(--hh) * 0.064);
+  line-height: 1.25;
+  white-space: nowrap;
+  animation: fs-label linear both;
+}
+.fs-label::after {
+  content: '';
+  position: absolute;
+  left: var(--tail, 50%);
+  bottom: calc(var(--hh) * -0.026);
+  margin-left: calc(var(--hh) * -0.022);
+  border: calc(var(--hh) * 0.022) solid transparent;
+  border-top: calc(var(--hh) * 0.03) solid #0c62fb;
+  border-bottom: 0;
+}
+@keyframes fs-label {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--hh) * 0.017));
+  }
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+  87% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* облачко «Hello! I'm Mo.» — один раз за запуск: появляется на 0,3 с, уходит к 3,6 с */
 .fs-bubble {
   position: absolute;
   z-index: 2;
-  left: 5%;
-  top: 17%;
-  padding: calc(12 * var(--u)) calc(18 * var(--u));
-  border-radius: calc(26 * var(--u));
+  left: 4.7%;
+  top: 9.5%;
+  padding: calc(var(--hh) * 0.04) calc(var(--hh) * 0.068);
+  border-radius: 99px;
   background: #fff;
-  font-size: calc(17 * var(--u));
-  font-weight: 500;
+  font-size: calc(var(--hh) * 0.08);
+  font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 calc(3 * var(--u)) calc(10 * var(--u)) #2a4a7a1a;
+  box-shadow: 0 calc(var(--hh) * 0.01) calc(var(--hh) * 0.03) #2a4a7a1a;
 }
 .fs-bubble::after {
   content: '';
   position: absolute;
-  right: 20%;
-  bottom: calc(-7 * var(--u));
-  width: calc(16 * var(--u));
-  height: calc(16 * var(--u));
-  background: #fff;
-  border-radius: calc(3 * var(--u));
-  transform: rotate(45deg);
+  right: 16%;
+  bottom: calc(var(--hh) * -0.045);
+  border-left: calc(var(--hh) * 0.035) solid transparent;
+  border-right: calc(var(--hh) * 0.012) solid transparent;
+  border-top: calc(var(--hh) * 0.05) solid #fff;
 }
-.fs-mo {
-  position: absolute;
-  z-index: 1;
-  left: 72%;
-  bottom: -3%;
-  height: 84%;
-  transform: translateX(-50%);
+.fs-hello {
+  animation: fs-hello linear both;
 }
-.fs-mo .mo-stage-shadow {
-  background: radial-gradient(closest-side, #1d4a1a55, #1d4a1a22 55%, #0000);
+@keyframes fs-hello {
+  0%,
+  8.3% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 .fs-text {
   flex: none;
@@ -249,17 +298,11 @@
 .first.land .fs-hero {
   grid-column: 1;
   grid-row: 2 / -1;
+  align-self: center;
+  /* поляна рассчитана на пропорцию карточки телефона: в ландшафте карточка той же пропорции, по центру высоты */
+  aspect-ratio: 361 / 233;
   min-height: 0;
   border-radius: calc(28 * var(--u));
-}
-.first.land .fs-mo {
-  height: 54%;
-  left: 62%;
-  bottom: -1.5%;
-}
-.first.land .fs-bubble {
-  top: 16%;
-  font-size: calc(20 * var(--u));
 }
 .first.land .fs-text {
   grid-column: 2;
@@ -384,10 +427,23 @@
   pointer-events: none;
 }
 .st-body {
+  /* поле текста постоянной высоты (story.ts → fitTextField): рамка картинки над ним не прыгает */
   flex: none;
+  box-sizing: border-box;
   padding: calc(18 * var(--u)) calc(8 * var(--u)) 0;
-  max-height: 46%;
   overflow-y: auto;
+}
+.st-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  height: auto !important;
+  overflow: visible;
+  left: 0;
+  top: 0;
+}
+.st-measure .st-tr {
+  visibility: visible;
 }
 .st-en {
   margin: 0;
@@ -593,7 +649,6 @@
 .story.land .st-body {
   grid-column: 2;
   grid-row: 2;
-  max-height: none;
   align-self: center;
   padding: 0 calc(8 * var(--u));
 }

@@ -165,6 +165,10 @@ export interface Pack {
   matrix?: Record<string, Line>;
   /** Ложные плитки для сборки предложений (reader): EN in/on/up/out. Не озвучиваются. */
   particles?: string[];
+  /** Первый экран, поляна (content/start/scene.json): слово зверя — голос Мо («A rabbit!») и подпись-пилюля («a rabbit»). */
+  start?: Record<string, Line & { label: string }>;
+  /** Облачко Мо на первом экране («Hello! I'm Mo.»), без звука. */
+  startHello?: string;
 }
 
 export interface LanguageDef {

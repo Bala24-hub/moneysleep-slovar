@@ -78,8 +78,11 @@ export class MoFigure {
   /** Для какой позы рот уже выставлен (чтобы не трогать стили каждый кадр). */
   private applied: PoseId | null = null;
 
-  /** Все нужные позы создаются сразу (картинки грузятся заранее, смена позы без мигания). */
-  constructor(poses: readonly PoseId[], cls = '') {
+  /**
+   * Все нужные позы создаются сразу (картинки грузятся заранее, смена позы без мигания).
+   * mirror — позы, показанные зеркально (scaleX(-1) вокруг ступней: Мо повёрнут в другую сторону, ступни на месте).
+   */
+  constructor(poses: readonly PoseId[], cls = '', mirror: readonly PoseId[] = []) {
     this.el = h('div', { class: `mo-fig ${cls}` });
     this.cur = poses[0];
     for (const id of poses) {
@@ -95,6 +98,7 @@ export class MoFigure {
         });
         box.append(mouth);
       }
+      if (mirror.includes(id)) Object.assign(box.style, { transform: 'scaleX(-1)', transformOrigin: `${(d.feet[0] / d.w) * 100}% 100%` });
       box.classList.toggle('on', id === this.cur);
       this.layers.set(id, { box, mouth });
       this.el.append(box);

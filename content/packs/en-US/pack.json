@@ -939,5 +939,33 @@
     "on",
     "up",
     "out"
-  ]
+  ],
+  "startHello": "Hello! I'm Mo.",
+  "start": {
+    "start.rabbit": {
+      "text": "A rabbit!",
+      "label": "a rabbit",
+      "audio": "start.rabbit.mp3"
+    },
+    "start.bird": {
+      "text": "A bird!",
+      "label": "a bird",
+      "audio": "start.bird.mp3"
+    },
+    "start.butterfly": {
+      "text": "A butterfly!",
+      "label": "a butterfly",
+      "audio": "start.butterfly.mp3"
+    },
+    "start.frog": {
+      "text": "A frog!",
+      "label": "a frog",
+      "audio": "start.frog.mp3"
+    },
+    "start.hedgehog": {
+      "text": "A hedgehog!",
+      "label": "a hedgehog",
+      "audio": "start.hedgehog.mp3"
+    }
+  }
 }
