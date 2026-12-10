@@ -8,5 +8,6 @@
  "think": {"src": "assets/myhome/mo_think.webp", "w": 554, "h": 720, "feet": [295.8, 715], "height": 709, "mouth": {"src": "assets/myhome/mo_think_mouth.webp", "x": 336, "y": 302, "w": 93, "h": 68, "frames": ["small", "medium", "o"]}},
  "oops": {"src": "assets/myhome/mo_oops.webp", "w": 590, "h": 720, "feet": [296.2, 715], "height": 709, "mouth": {"src": "assets/myhome/mo_oops_mouth.webp", "x": 312, "y": 311, "w": 107, "h": 103, "frames": ["small", "medium", "o", "a"]}},
  "thanks": {"src": "assets/myhome/mo_thanks.webp", "w": 554, "h": 720, "feet": [291.8, 715], "height": 709, "mouth": {"src": "assets/myhome/mo_thanks_mouth.webp", "x": 296, "y": 316, "w": 114, "h": 85, "frames": ["small", "medium", "o"]}},
- "coin": {"src": "assets/myhome/mo_coin.webp", "w": 505, "h": 720, "feet": [271.6, 716], "height": 711, "mouth": {"src": "assets/myhome/mo_coin_mouth.webp", "x": 277, "y": 362, "w": 101, "h": 100, "frames": ["small", "medium", "o", "a"]}}
+ "coin": {"src": "assets/myhome/mo_coin.webp", "w": 505, "h": 720, "feet": [271.6, 716], "height": 711, "mouth": {"src": "assets/myhome/mo_coin_mouth.webp", "x": 277, "y": 362, "w": 101, "h": 100, "frames": ["small", "medium", "o", "a"]}},
+ "front": {"src": "assets/myhome/mo_front.webp", "w": 648, "h": 720, "feet": [356.1, 716], "height": 712, "mouth": {"src": "assets/myhome/mo_front_mouth.webp", "x": 314, "y": 352, "w": 99, "h": 96, "frames": ["small", "medium", "o", "a"]}}
 }

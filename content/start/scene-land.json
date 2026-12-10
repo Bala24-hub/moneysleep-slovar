@@ -1,0 +1,18 @@
+{
+  "note": "iPad в ландшафте: карточка-поляна первого экрана (Доп-3, принято Герхардом 10.12.2026; числа из пробы). Все места и размеры — доли блока героя: x от ширины, y и высоты от высоты. bottom — низ картинки зверя. word — ключ в языковом пакете (pack.start): голос Мо и подпись. motion — движение само по себе (hop / peck / sway / fly), jump — высота прыжка по нажатию. Звери — items, порядок слоёв снизу вверх — layers.",
+  "background": "assets/start/start_bg.webp",
+  "layers": ["bird", "frog", "rabbit", "mo", "hedgehog", "butterfly"],
+  "items": {
+    "bird": { "img": "assets/start/bird.webp", "x": 0.44, "bottom": 0.67, "h": 0.15, "shadow": 0.064, "jump": 0.073, "word": "start.bird",
+      "motion": { "type": "peck", "every": 2.3, "phase": 0.4, "dur": 0.22, "gap": 0.3, "angle": -13 } },
+    "frog": { "img": "assets/start/frog.webp", "x": 0.135, "bottom": 0.79, "h": 0.172, "jump": 0.086, "word": "start.frog",
+      "motion": { "type": "hop", "every": 3.4, "phase": 1.2, "dur": 0.42, "height": 0.035, "squash": [0.05, 0.07] } },
+    "rabbit": { "img": "assets/start/rabbit.webp", "x": 0.36, "bottom": 0.86, "h": 0.24, "shadow": 0.097, "jump": 0.099, "word": "start.rabbit",
+      "motion": { "type": "hop", "every": 2.6, "phase": 0.2, "dur": 0.46, "height": 0.05, "squash": [0.04, 0.06] } },
+    "hedgehog": { "img": "assets/start/hedgehog.webp", "x": 0.5, "bottom": 0.965, "h": 0.197, "shadow": 0.102, "jump": 0.086, "word": "start.hedgehog",
+      "motion": { "type": "sway", "speed": 3, "angle": 4, "shift": 0.0064 } },
+    "butterfly": { "img": "assets/start/butterfly.webp", "x": 0.29, "bottom": 0.5, "h": 0.133, "jump": 0.07, "word": "start.butterfly",
+      "motion": { "type": "fly", "dx": 0.07, "dy": 0.06, "flap": 13, "tilt": 10 } }
+  },
+  "mo": { "feet": [0.737, 0.983], "height": 0.755, "shadow": 0.32 }
+}

@@ -1822,5 +1822,37 @@
     "modelId": "eleven_v4",
     "lufs": -16.1,
     "at": "2026-12-09T15:27:13.312Z"
+  },
+  "start.sun": {
+    "text": "The sun!",
+    "chars": 8,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-10T19:26:42.452Z"
+  },
+  "start.cloud": {
+    "text": "A cloud!",
+    "chars": 8,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T19:26:43.657Z"
+  },
+  "start.tree": {
+    "text": "A tree!",
+    "chars": 7,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T19:26:44.824Z"
+  },
+  "start.greet": {
+    "text": "Hello! I'm Mo. Tap an animal or an object!",
+    "chars": 42,
+    "voiceId": "BHr135B5EUBtaWheVj8S",
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-10T19:26:46.917Z"
   }
 }

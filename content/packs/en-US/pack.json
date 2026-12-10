@@ -941,6 +941,10 @@
     "out"
   ],
   "startHello": "Hello! I'm Mo.",
+  "startGreet": {
+    "text": "Hello! I'm Mo. Tap an animal or an object!",
+    "audio": "start.greet.mp3"
+  },
   "start": {
     "start.rabbit": {
       "text": "A rabbit!",
@@ -966,6 +970,21 @@
       "text": "A hedgehog!",
       "label": "a hedgehog",
       "audio": "start.hedgehog.mp3"
+    },
+    "start.sun": {
+      "text": "The sun!",
+      "label": "the sun",
+      "audio": "start.sun.mp3"
+    },
+    "start.cloud": {
+      "text": "A cloud!",
+      "label": "a cloud",
+      "audio": "start.cloud.mp3"
+    },
+    "start.tree": {
+      "text": "A tree!",
+      "label": "a tree",
+      "audio": "start.tree.mp3"
     }
   }
 }

@@ -24,6 +24,9 @@ house_0 (всё бледное) и house_35 (= 3 монеты: бледные к
 --mo-gest <папка>: жесты стоящего Мо (up, point, open) из Mo-zhesty: тот же холст 1024 и та же область рта, что у
   Mo-talk; обрезка по контуру жеста в том же масштабе, что mo_stand (рост и ступни совпадают), mo_gest_<жест>.webp
   и накладки рта mo_gest_<жест>_mouth.webp.
+--mo-front <png>: Мо смотрит на ребёнка (art/out/start2-10-mo-front.png, Доп-12): обрезка как у стоящего → mo_front.webp.
+  Своих кадров рта у этой позы нет: формы рта (small, medium, o, a) берутся из накладок стоящего Мо, масштабируются по
+  ширине улыбки и ложатся на кожу этой позы (улыбка под ними закрашена гладкой кожей) → mo_front_mouth.webp.
 """
 import os
 import sys
@@ -265,7 +268,7 @@ def bike():
 
 MOUTH = (523, 475, 632, 580)  # x0, y0, x1, y1 (x1, y1 не включая), кадр 1024
 MOUTHS = ('small', 'medium', 'o', 'a')  # номера 1–4 в дорожке рта; 0 — рот закрыт (накладки нет)
-POSES = ('stand', 'gest_up', 'gest_point', 'gest_open', 'wave', 'happy', 'think', 'oops', 'thanks', 'coin')
+POSES = ('stand', 'gest_up', 'gest_point', 'gest_open', 'wave', 'happy', 'think', 'oops', 'thanks', 'coin', 'front')
 FEATHER = 2
 
 
@@ -368,7 +371,91 @@ def mo_poses(src):
     save_poses(upd)
 
 
+def skin_fit(p, bad):
+    """Гладкая кожа: квадратичная поверхность по пикселям вне маски bad (для каждого канала)."""
+    h, w = p.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    X = np.stack([np.ones_like(xx), xx, yy, xx * xx, yy * yy, xx * yy], -1).reshape(-1, 6).astype(float)
+    good = ~bad.reshape(-1)
+    out = np.empty((h, w, 3))
+    for c in range(3):
+        coef, *_ = np.linalg.lstsq(X[good], p[..., c].reshape(-1)[good], rcond=None)
+        out[..., c] = (X @ coef).reshape(h, w)
+    return out
+
+
+def smile_box(img, region):
+    """Закрытая улыбка: самое широкое тёмное пятно (шире двух своих высот) в области region → (x, y, w, h)."""
+    x0, y0, x1, y1 = region
+    p = img[y0:y1, x0:x1]
+    dark = ((p[..., :3].mean(axis=2) < 90) & (p[..., 3] > 200)).astype(np.uint8)
+    n, _, st, _ = cv2.connectedComponentsWithStats(dark)
+    i = max(range(1, n), key=lambda i: st[i, 2] * (st[i, 2] > 2 * st[i, 3]))
+    x, y, w, h = st[i, :4]
+    return x0 + int(x), y0 + int(y), int(w), int(h)
+
+
+def no_smile(p):
+    """Участок лица без улыбки: тёмное (с запасом 3 px) заменено гладкой кожей, переход мягкий."""
+    bad = cv2.dilate((p[..., :3].mean(axis=2) < 120).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0
+    soft = cv2.GaussianBlur(bad.astype(float), (0, 0), 1.5)[..., None]
+    return p[..., :3] * (1 - soft) + skin_fit(p[..., :3], bad) * soft
+
+
+def mo_front(png):
+    src = Image.open(png).convert('RGBA')
+    ys, xs = np.where(np.asarray(src)[..., 3] > 128)
+    box = (int(xs.min()) - 5, int(ys.min()) - 5, int(xs.max()) + 6, int(ys.max()) + 6)
+    k = 720 / (box[3] - box[1])
+    front = src.crop(box).resize((round((box[2] - box[0]) * k), 720), Image.LANCZOS)
+    front.save(os.path.join(DIR, 'mo_front.webp'), 'WEBP', quality=92, method=6)
+    F = np.asarray(front).astype(float)
+    # стоящий Мо: его накладки рта (кадры small, medium, o, a) поверх кожи без улыбки
+    st = POSE_DEF('stand')['mouth']
+    S = np.asarray(Image.open(os.path.join(DIR, 'mo_stand.webp')).convert('RGBA')).astype(float)
+    sheet = np.asarray(Image.open(os.path.join(ROOT, st['src'])).convert('RGBA')).astype(float)
+    MX, MY, MW, MH = st['x'], st['y'], st['w'], st['h']
+    sx, sy, sw, sh = smile_box(S, (MX, MY, MX + MW, MY + MH))
+    fx, fy, fw, fh = smile_box(F, (int(F.shape[1] * 0.3), int(720 * 0.38), int(F.shape[1] * 0.75), int(720 * 0.6)))
+    scale = fw / sw
+    skin_s = no_smile(S[MY:MY + MH, MX:MX + MW])
+    shapes = []
+    for i in range(len(st['frames'])):
+        ov = sheet[:, i * MW:(i + 1) * MW]
+        a = ov[..., 3:4] / 255
+        pix = skin_s * (1 - a) + ov[..., :3] * a
+        bad = np.linalg.norm(pix - np.median(pix.reshape(-1, 3), axis=0), axis=-1) > 40
+        alpha = np.clip((np.linalg.norm(pix - skin_fit(pix, bad), axis=-1) - 22) / 50, 0, 1)
+        shapes.append((pix, alpha))
+    # накладка у этой позы: тот же участок вокруг улыбки, что у стоящего, в масштабе улыбок, + 4 px запаса
+    cs = (sx + sw / 2 - MX, sy + sh / 2 - MY)
+    cf = (fx + fw / 2, fy + fh / 2)
+    PW, PH = int(np.ceil(MW * scale)) + 8, int(np.ceil(MH * scale)) + 8
+    X0, Y0 = int(round(cf[0] - cs[0] * scale)) - 4, int(round(cf[1] - cs[1] * scale)) - 4
+    clean = no_smile(F[Y0:Y0 + PH, X0:X0 + PW])
+    M = np.float32([[scale, 0, cf[0] - X0 - cs[0] * scale], [0, scale, cf[1] - Y0 - cs[1] * scale]])
+    ramp = lambda n: np.minimum(1, np.minimum(np.arange(n) + 1, np.arange(n)[::-1] + 1) / (FEATHER + 1))
+    edge = np.outer(ramp(PH), ramp(PW))
+    out = np.zeros((PH, PW * len(shapes), 4), np.uint8)
+    for i, (pix, alpha) in enumerate(shapes):
+        sp = cv2.warpAffine(pix.astype(np.float32), M, (PW, PH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        sa = cv2.warpAffine(alpha.astype(np.float32), M, (PW, PH), flags=cv2.INTER_LINEAR)[..., None]
+        out[:, i * PW:(i + 1) * PW, :3] = np.clip(clean * (1 - sa) + sp * sa, 0, 255).astype(np.uint8)
+        out[:, i * PW:(i + 1) * PW, 3] = np.round(255 * edge).astype(np.uint8)
+    Image.fromarray(out).save(os.path.join(DIR, 'mo_front_mouth.webp'), 'WEBP', quality=95, method=6)
+    print(f'mo_front.webp {front.size[0]}×720; улыбка {fw} px (у стоящего {sw}), масштаб рта {scale:.3f}')
+    save_poses({'front': {'src': 'assets/myhome/mo_front_mouth.webp', 'x': X0, 'y': Y0, 'w': PW, 'h': PH, 'frames': list(st['frames'])}})
+
+
+def POSE_DEF(p):
+    import json
+    return json.load(open(POSES_JSON))[p]
+
+
 def main():
+    if '--mo-front' in sys.argv:
+        mo_front(sys.argv[sys.argv.index('--mo-front') + 1])
+        return
     if '--mo' in sys.argv:
         mo_talk(sys.argv[sys.argv.index('--mo') + 1])
         return

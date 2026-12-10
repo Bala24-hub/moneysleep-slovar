@@ -1,18 +1,29 @@
 {
-  "note": "Первый экран, поляна (Доп-3, принято Герхардом 10.12.2026; числа из пробы). Все места и размеры — доли блока героя: x от ширины, y и высоты от высоты. bottom — низ картинки зверя. word — ключ в языковом пакете (pack.start): голос Мо и подпись. motion — движение само по себе (hop / peck / sway / fly), jump — высота прыжка по нажатию. Порядок слоёв снизу вверх — layers.",
-  "background": "assets/start/start_bg.webp",
-  "layers": ["bird", "frog", "rabbit", "mo", "hedgehog", "butterfly"],
-  "animals": {
-    "bird": { "img": "assets/start/bird.webp", "x": 0.44, "bottom": 0.67, "h": 0.15, "shadow": 0.064, "jump": 0.073, "word": "start.bird",
-      "motion": { "type": "peck", "every": 2.3, "phase": 0.4, "dur": 0.22, "gap": 0.3, "angle": -13 } },
-    "frog": { "img": "assets/start/frog.webp", "x": 0.135, "bottom": 0.79, "h": 0.172, "jump": 0.086, "word": "start.frog",
-      "motion": { "type": "hop", "every": 3.4, "phase": 1.2, "dur": 0.42, "height": 0.035, "squash": [0.05, 0.07] } },
-    "rabbit": { "img": "assets/start/rabbit.webp", "x": 0.36, "bottom": 0.86, "h": 0.24, "shadow": 0.097, "jump": 0.099, "word": "start.rabbit",
-      "motion": { "type": "hop", "every": 2.6, "phase": 0.2, "dur": 0.46, "height": 0.05, "squash": [0.04, 0.06] } },
-    "hedgehog": { "img": "assets/start/hedgehog.webp", "x": 0.5, "bottom": 0.965, "h": 0.197, "shadow": 0.102, "jump": 0.086, "word": "start.hedgehog",
-      "motion": { "type": "sway", "speed": 3, "angle": 4, "shift": 0.0064 } },
-    "butterfly": { "img": "assets/start/butterfly.webp", "x": 0.29, "bottom": 0.5, "h": 0.133, "jump": 0.07, "word": "start.butterfly",
-      "motion": { "type": "fly", "dx": 0.07, "dy": 0.06, "flap": 13, "tilt": 10 } }
+  "note": "Первый экран телефона во весь экран (Доп-12, макет утверждён Герхардом 10.12.2026; места — из разметки макета 393×852). x — середина (доля ширины макета), bottom — низ картинки и h — высота (доли высоты макета). anchor top — держится верха экрана (небо, строка шапки — screen.top), остальное — низа (низ кнопки — screen.bottom). Картинки обрезаны по фигуре (tools/prepare_start.py). word — ключ в языковом пакете (pack.start): голос Мо и подпись; оба облака — «a cloud». motion — движение само по себе (hop / peck / sway / fly / spin / drift), jump — высота прыжка по нажатию. Порядок слоёв снизу вверх — layers. Мо — поза front (смотрит на ребёнка), feet — середина ступней.",
+  "background": "assets/start/v2/bg.webp",
+  "bgX": -0.3003,
+  "screen": { "canvas": [393, 852], "top": 56, "bottom": 830 },
+  "layers": ["sun", "cloud", "cloud2", "tree", "bird", "butterfly", "frog", "rabbit", "mo", "hedgehog"],
+  "items": {
+    "sun": { "img": "assets/start/v2/sun.webp", "anchor": "top", "x": 0.7599, "bottom": 0.1362, "h": 0.108, "jump": 0.012, "word": "start.sun",
+      "motion": { "type": "spin", "speed": 6 } },
+    "cloud": { "img": "assets/start/v2/cloud.webp", "anchor": "top", "x": 0.9126, "bottom": 0.1714, "h": 0.0587, "jump": 0.01, "word": "start.cloud",
+      "motion": { "type": "drift", "dx": 0.012, "period": 9, "phase": 0 } },
+    "cloud2": { "img": "assets/start/v2/cloud.webp", "anchor": "top", "x": 0.6537, "bottom": 0.23, "h": 0.0446, "opacity": 0.95, "jump": 0.01, "word": "start.cloud",
+      "motion": { "type": "drift", "dx": 0.015, "period": 11, "phase": 3 } },
+    "tree": { "img": "assets/start/v2/tree.webp", "x": 0.17, "bottom": 0.4977, "h": 0.1502, "jump": 0.012, "word": "start.tree",
+      "motion": { "type": "sway", "speed": 1.1, "angle": 1.4, "shift": 0 } },
+    "bird": { "img": "assets/start/v2/bird.webp", "x": 0.3974, "bottom": 0.5352, "h": 0.0915, "jump": 0.022, "word": "start.bird",
+      "motion": { "type": "peck", "every": 2.3, "phase": 0.4, "dur": 0.22, "gap": 0.3, "angle": -9 } },
+    "butterfly": { "img": "assets/start/v2/butterfly.webp", "x": 0.392, "bottom": 0.4131, "h": 0.0704, "jump": 0.02, "word": "start.butterfly",
+      "motion": { "type": "fly", "dx": 0.035, "dy": 0.014, "flap": 13, "tilt": 10 } },
+    "frog": { "img": "assets/start/v2/frog.webp", "x": 0.1249, "bottom": 0.6244, "h": 0.108, "jump": 0.024, "word": "start.frog",
+      "motion": { "type": "hop", "every": 3.4, "phase": 1.2, "dur": 0.42, "height": 0.012, "squash": [0.05, 0.07] } },
+    "rabbit": { "img": "assets/start/v2/rabbit.webp", "x": 0.1863, "bottom": 0.7359, "h": 0.1268, "jump": 0.026, "word": "start.rabbit",
+      "motion": { "type": "hop", "every": 2.6, "phase": 0.2, "dur": 0.46, "height": 0.016, "squash": [0.04, 0.06] } },
+    "hedgehog": { "img": "assets/start/v2/hedgehog.webp", "x": 0.4046, "bottom": 0.7406, "h": 0.0986, "jump": 0.022, "word": "start.hedgehog",
+      "motion": { "type": "sway", "speed": 3, "angle": 4, "shift": 0.0023 } }
   },
-  "mo": { "feet": [0.737, 0.983], "height": 0.755, "shadow": 0.32 }
+  "mo": { "feet": [0.7707, 0.7358], "height": 0.2322, "poses": ["front"] },
+  "hello": { "right": 0.944, "bottom": 0.4812 }
 }

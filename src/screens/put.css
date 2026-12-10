@@ -361,6 +361,224 @@
   font-size: calc(19 * var(--u));
 }
 
+/* ================================================================ первый экран телефона (Доп-12)
+   Поляна на весь экран (.fs-scene.fs-screen), поверх — шапка, плитки и кнопка. Ширина макета 393 по центру,
+   --t — строка логотипа от верха, --b — низ кнопки от низа (px; считает src/screens/first.ts). */
+.fp {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #8ccbf5;
+}
+.fp-head {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 196.5 * var(--u));
+  top: var(--t);
+  width: calc(393 * var(--u));
+  pointer-events: none;
+}
+.fp-logo {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: 0;
+  font-size: calc(23 * var(--u));
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: calc(0.2 * var(--u));
+  color: #101828;
+  white-space: nowrap;
+}
+.fp-logo b {
+  font-weight: 900;
+  color: var(--p-blue);
+}
+.fp-logo i {
+  font-style: normal;
+  color: #ff3b30;
+}
+.fp-head h1 {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: calc(48 * var(--u));
+  max-width: calc(300 * var(--u));
+  margin: 0;
+  font-size: calc(34 * var(--u));
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: calc(-0.6 * var(--u));
+  color: #0f1d3a;
+  text-shadow: 0 1px 0 #ffffff59;
+}
+.fp-head p {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: calc(130 * var(--u));
+  margin: 0;
+  font-size: calc(16 * var(--u));
+  font-weight: 600;
+  color: #24406e;
+  white-space: nowrap;
+}
+.fp-adult {
+  position: absolute;
+  z-index: 3;
+  right: calc(50% - 196.5 * var(--u) + 16 * var(--u));
+  top: calc(var(--t) - 6 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-radius: 50%;
+  background: #ffffffeb;
+  color: #2b3240;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 calc(2 * var(--u)) calc(8 * var(--u)) #00000026;
+}
+.fp-adult svg {
+  width: 56%;
+  height: 56%;
+}
+.fp-tiles {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 196.5 * var(--u) + 14 * var(--u));
+  width: calc(365 * var(--u));
+  bottom: calc(var(--b) + 60 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(9 * var(--u));
+}
+.fp-tiles .fs-tile {
+  height: calc(134 * var(--u));
+  padding: calc(6 * var(--u)) calc(2 * var(--u)) 0;
+  background: #fff8ea;
+  border: calc(3 * var(--u)) solid #fff;
+  border-radius: calc(22 * var(--u));
+  box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) #283c1442, inset 0 calc(-5 * var(--u)) 0 #d6be8c52;
+}
+.fp-tiles .fs-tile img {
+  width: auto;
+  max-width: 100%;
+  height: calc(78 * var(--u));
+}
+.fp-tiles .fs-tile b {
+  margin-top: calc(3 * var(--u));
+  font-size: calc(13.5 * var(--u));
+  font-weight: 800;
+}
+.fp-tiles .fs-dict b {
+  letter-spacing: -0.02em;
+}
+.fp-tiles .fs-tile span {
+  margin-top: calc(1 * var(--u));
+  font-size: calc(11.5 * var(--u));
+  color: #5b6475;
+}
+.fp-start {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 196.5 * var(--u) + 14 * var(--u));
+  width: calc(365 * var(--u));
+  bottom: var(--b);
+  height: calc(52 * var(--u));
+  border-radius: calc(26 * var(--u));
+  background: var(--p-blue);
+  color: #fff;
+  font-size: calc(18 * var(--u));
+  font-weight: 800;
+  box-shadow: 0 calc(8 * var(--u)) calc(18 * var(--u)) #1166ff66;
+  transition: transform 0.12s;
+}
+.fp-start:active {
+  transform: scale(0.98);
+}
+/* поляна на весь экран: фон ставит start-scene.ts (низ к низу экрана) */
+.fs-screen .fs-bgimg {
+  right: auto;
+  bottom: auto;
+  object-fit: fill;
+}
+.fs-screen .fs-an:not([data-id^='sun']):not([data-id^='cloud']) .fs-an-img,
+.fs-screen .fs-mo-fig {
+  filter: drop-shadow(0 calc(6 * var(--u)) calc(5 * var(--u)) #1e3c0a47);
+}
+/* подпись слова: белая пилюля, синий текст */
+.fs-screen .fs-label {
+  z-index: 4;
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+  color: var(--p-blue);
+  font-size: calc(19 * var(--u));
+  font-weight: 800;
+  box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) #10182838;
+}
+.fs-screen .fs-label::after {
+  bottom: calc(-7 * var(--u));
+  margin-left: calc(-8 * var(--u));
+  border: calc(8 * var(--u)) solid transparent;
+  border-top: calc(8 * var(--u)) solid #fff;
+  border-bottom: 0;
+}
+.fs-screen .fs-label.tail-up::after {
+  bottom: auto;
+  top: calc(-7 * var(--u));
+  border: calc(8 * var(--u)) solid transparent;
+  border-bottom: calc(8 * var(--u)) solid #fff;
+  border-top: 0;
+}
+.fs-screen .fs-label.tail-left::after,
+.fs-screen .fs-label.tail-right::after {
+  bottom: auto;
+  margin: calc(-8 * var(--u)) 0 0;
+  border: calc(8 * var(--u)) solid transparent;
+}
+.fs-screen .fs-label.tail-left::after {
+  border-right: calc(8 * var(--u)) solid #fff;
+  border-left: 0;
+}
+.fs-screen .fs-label.tail-right::after {
+  border-left: calc(8 * var(--u)) solid #fff;
+  border-right: 0;
+}
+/* приветствие Мо: облачко над ним, хвостик к Мо; уходит плавно */
+.fs-greet {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  max-width: 8.6em;
+  white-space: pre-line;
+  text-wrap: balance;
+  padding: calc(12 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(24 * var(--u));
+  background: #fff;
+  color: var(--p-ink);
+  font-size: calc(21 * var(--u));
+  line-height: 1.22;
+  font-weight: 800;
+  box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) #10182838;
+  animation: fs-greet-in 0.35s ease both;
+  transition: opacity 0.35s;
+}
+.fs-greet::before {
+  content: '';
+  position: absolute;
+  right: calc(54 * var(--u));
+  bottom: calc(-11 * var(--u));
+  border: calc(11 * var(--u)) solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+}
+.fs-greet.out {
+  opacity: 0;
+}
+@keyframes fs-greet-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(6 * var(--u)));
+  }
+}
+
 /* ================================================================ сказка */
 .st-wrap {
   position: relative;

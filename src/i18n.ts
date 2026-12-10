@@ -8,7 +8,7 @@ export const PARENT_LANG: ParentLang = 'ru';
 const STR = {
   ru: {
     'first.title': 'Английский через сказки',
-    'first.sub': 'Для детей от 3 до 9 лет',
+    'first.sub': 'Для всей семьи',
     'first.start': 'Начать бесплатно',
     'tile.easy': 'Сказки',
     'tile.easy.sub': 'лёгкий уровень',
@@ -30,7 +30,7 @@ const STR = {
   },
   de: {
     'first.title': 'Englisch mit Märchen',
-    'first.sub': 'Für Kinder von 3 bis 9 Jahren',
+    'first.sub': 'Für die ganze Familie',
     'first.start': 'Kostenlos starten',
     'tile.easy': 'Märchen',
     'tile.easy.sub': 'leichte Stufe',

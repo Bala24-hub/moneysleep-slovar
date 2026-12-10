@@ -126,7 +126,11 @@ export function costOf(j, size) {
 }
 
 // ---------------------------------------------------------------- проверка результата
-/** Размер из заголовка PNG; для transparent — четыре угла с нулевой альфой (ffmpeg → RGBA). */
+/** Кромка прозрачной картинки: альфа не выше этого (из 255). Герхард, Доп-12: «кромка не выше 8 из 255» — модель
+ * оставляет на краю почти невидимую дымку 1–2 из 255 (солнце и лягушка Доп-9), это не брак. */
+export const EDGE_MAX = 8;
+
+/** Размер из заголовка PNG; для transparent — вся кромка (крайние строки и столбцы) с альфой не выше EDGE_MAX (ffmpeg → RGBA). */
 export function inspect(file, t) {
   const b = readFileSync(file);
   if (b.readUInt32BE(12) !== 0x49484452) return { ok: false, why: 'не PNG' };
@@ -141,8 +145,15 @@ export function inspect(file, t) {
     return { ok: false, why: 'не проверить прозрачность: нет ffmpeg' };
   }
   const alpha = (x, y) => rgba[(y * w + x) * 4 + 3];
-  const corners = [alpha(0, 0), alpha(w - 1, 0), alpha(0, h - 1), alpha(w - 1, h - 1)];
-  return corners.every((a) => a === 0) ? { ok: true, w, h } : { ok: false, why: `фон не прозрачный: альфа углов ${corners.join(', ')}` };
+  let max = 0, over = 0;
+  const see = (x, y) => {
+    const a = alpha(x, y);
+    max = Math.max(max, a);
+    if (a > EDGE_MAX) over++;
+  };
+  for (let x = 0; x < w; x++) see(x, 0), see(x, h - 1);
+  for (let y = 1; y < h - 1; y++) see(0, y), see(w - 1, y);
+  return over === 0 ? { ok: true, w, h } : { ok: false, why: `фон не прозрачный: на кромке ${over} точек с альфой выше ${EDGE_MAX} (наибольшая ${max})` };
 }
 
 // ---------------------------------------------------------------- main

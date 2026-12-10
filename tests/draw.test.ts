@@ -8,11 +8,12 @@ import { checkTicket, costOf, inspect, scrub } from '../scripts/draw.mjs';
 import config from '../art/config.json';
 
 const dir = mkdtempSync(join(tmpdir(), 'draw-'));
-/** Тестовый PNG: color — «clear» (прозрачный) или цвет без прозрачности. */
+/** Тестовый PNG: color — «clear» (прозрачный), «haze<a>» (вся картинка с альфой a из 255) или цвет без прозрачности. */
 const png = (name: string, size: string, color: string) => {
   const f = join(dir, name);
-  const clear = color === 'clear';
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=c=${clear ? 'black' : color}:s=${size}`, '-vf', `format=rgba${clear ? ',colorchannelmixer=aa=0' : ''}`, '-frames:v', '1', f]);
+  const haze = color.match(/^haze(\d+)$/);
+  const aa = color === 'clear' ? 0 : haze ? Number(haze[1]) / 255 : null;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', `color=c=${aa !== null ? 'black' : color}:s=${size}`, '-vf', `format=rgba${aa !== null ? `,colorchannelmixer=aa=${aa}` : ''}`, '-frames:v', '1', f]);
   return f;
 };
 
@@ -27,7 +28,15 @@ describe('станок картинок (scripts/draw.mjs)', () => {
     expect(c.usd).toBeCloseTo((100 * 5 + 1500 * 8 + 1756 * 30) / 1e6, 4);
     expect(costOf({}, '1024x1536').usd).toBe(config.estimatePerImageUsd['1024x1536']);
   });
-  it('проверка: размер и прозрачные углы; непрозрачный фон или чужой размер — брак', () => {
+  it('кромка: дымка до 8 из 255 — не брак, выше — брак (Доп-12)', () => {
+    const t = { size: '64x64', background: 'transparent' };
+    expect(inspect(png('haze2.png', '64x64', 'haze2'), t).ok).toBe(true);
+    expect(inspect(png('haze8.png', '64x64', 'haze8'), t).ok).toBe(true);
+    const h = inspect(png('haze20.png', '64x64', 'haze20'), t);
+    expect(h.ok).toBe(false);
+    expect(h.why).toContain('кромке');
+  });
+  it('проверка: размер и прозрачная кромка; непрозрачный фон или чужой размер — брак', () => {
     const t = { size: '64x64', background: 'transparent' };
     expect(inspect(png('clear.png', '64x64', 'clear'), t).ok).toBe(true);
     const solid = inspect(png('solid.png', '64x64', 'white'), t);
