@@ -1,0 +1,8 @@
+{
+  "id": "test-01-beaver",
+  "prompt": "One happy brown beaver character, the same character design and the same soft glossy 3D clay-like children's app style as the beaver in the reference picture (third panel): round chubby body, light tan belly and muzzle, two big white front teeth, small round ears, dark paws, flat scaly tail visible behind. Open friendly eyes, big smile, standing upright and facing the viewer, arms slightly raised. Full body, centered, nothing cropped. Soft studio light from the upper left. Transparent background, no ground, no shadow, no text, no other objects.",
+  "refs": ["art/refs/style-chatgpt-five-panels.png"],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/games/storm/beaver_happy.png"
+}

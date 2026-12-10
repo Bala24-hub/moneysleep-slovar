@@ -1,0 +1,8 @@
+{
+  "id": "test-02-berries",
+  "prompt": "One game item icon: a small bunch of three shiny red berries with two green leaves, in the same soft glossy 3D clay-like children's app style as the berries on the first item card in the reference picture (third panel, bottom row). Single object, centered, filling about 70 percent of the frame. Soft light from the upper left. Transparent background, no card, no frame, no shadow, no text.",
+  "refs": ["art/refs/style-chatgpt-five-panels.png"],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/games/storm/item_berries.png"
+}

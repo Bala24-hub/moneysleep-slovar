@@ -152,13 +152,36 @@ function beatsOf(shots: StoryShots | null | undefined, level: Level, r: number, 
   return bs && bs.map((b) => b.text).join(' ') === text ? bs : null;
 }
 
+/**
+ * Слова автора после прямой речи (Доп-5, решение Герхарда 10.12.2026): подлежащее и глагол речи, с возможным наречием —
+ * «Mo said.», «she shouted loudly.», «said the owl.» — с большой или маленькой буквы. Такой кусок всегда остаётся с цитатой.
+ */
+const SPEECH = 'said|says|asked|asks|cried|cries|shouted|shouts|whispered|whispers|replied|replies|called|calls|added|adds|answered|answers|yelled|yells|exclaimed|exclaims|laughed|laughs|sighed|sighs|giggled|giggles';
+const SUBJECT = "(?:the\\s+)?[a-z]+(?:['’]s)?";
+export const AUTHOR_TAG = new RegExp(`^(?:${SUBJECT}\\s+(?:${SPEECH})|(?:${SPEECH})\\s+${SUBJECT})(?:\\s+[a-z]+ly)?[.!?…]?$`, 'i');
+const endsWithQuote = (s: string) => /[”"’»]\s*$/.test(s);
+
+/** Склеить слова автора с цитатой перед ними: один кусок, один кадр (кадр цитаты). */
+export function glueAuthorTags(sentences: string[], shots: string[]): { sentences: string[]; shots: string[] } {
+  const ss: string[] = [], sh: string[] = [];
+  sentences.forEach((s, i) => {
+    if (ss.length && endsWithQuote(ss[ss.length - 1]) && AUTHOR_TAG.test(s.trim())) ss[ss.length - 1] += ` ${s}`;
+    else {
+      ss.push(s);
+      sh.push(shots[i]);
+    }
+  });
+  return { sentences: ss, shots: sh };
+}
+
 export function prepare(lines: StoryLine[], parent: string, shots?: StoryShots | null, level: Level = 1): ShownLine[] {
   return lines.map((l, r) => {
     const text = lineText(l);
     const bs = beatsOf(shots, level, r, text);
-    const sentences = bs ? bs.map((b) => b.text) : sentencesEn(text);
+    const raw = bs ? bs.map((b) => b.text) : sentencesEn(text);
+    const { sentences, shots: sh } = glueAuthorTags(raw, bs ? bs.map((b) => b.shot) : raw.map(() => 'wide'));
     const t = typeof l[parent] === 'string' ? (l[parent] as string) : '';
-    return { p: l.p, sentences, shots: bs ? bs.map((b) => b.shot) : sentences.map(() => 'wide'), tr: alignTr(sentences, sentencesTr(t)) };
+    return { p: l.p, sentences, shots: sh, tr: alignTr(sentences, sentencesTr(t)) };
   });
 }
 

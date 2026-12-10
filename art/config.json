@@ -1,0 +1,16 @@
+{
+  "note": "Станок картинок (scripts/draw.mjs). Модель и цены — по документации OpenAI на 10.12.2026 (см. art/README.md). capUsd — потолок трат в долларах по учёту art/ledger.json; меняется только по слову Герхарда.",
+  "model": "gpt-image-2.6-sunburst",
+  "quality": "high",
+  "outputFormat": "png",
+  "capUsd": 15,
+  "prices": {
+    "textInputPerMillion": 5,
+    "imageInputPerMillion": 8,
+    "imageOutputPerMillion": 30,
+    "source": "OpenAI pricing for gpt-image-2.6 (sunburst и flare по одной цене), по выдержкам из документации и обзоров на 10.12.2026; при сомнении считать по usage из ответа"
+  },
+  "estimatePerImageUsd": { "1024x1024": 0.25, "1024x1536": 0.35, "1536x1024": 0.35 },
+  "moRule": "Mo is our character exactly as in the Mo reference images: a round blue character with a white knitted hat with a yellow letter M on the front and a red pompom, pink cheeks, always wearing the hat. Do not use the Mo from the style reference.",
+  "moRefPrefix": "assets/myhome/mo_"
+}

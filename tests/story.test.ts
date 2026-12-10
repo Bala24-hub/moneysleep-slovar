@@ -147,17 +147,18 @@ describe('рассказчик l1', () => {
 });
 
 import shotsJson from '../content/stories/en-US/mo-and-the-storm.shots.json';
-import { frameOf, frameRect, type StoryShots } from '../src/stories/story.ts';
+import { AUTHOR_TAG, frameOf, frameRect, glueAuthorTags, type StoryShots } from '../src/stories/story.ts';
 
 describe('кадры и биты (Дополнение 2)', () => {
   const S = shotsJson as unknown as StoryShots;
-  it('биты сходятся с текстом: l1 48, l2 73; предложения экрана = биты, у каждого свой кадр на своей картинке', () => {
+  it('биты сходятся с текстом: l1 48, l2 73 (после склейки слов автора — 72); предложения экрана = биты, у каждого свой кадр', () => {
     const l1 = prepare(F.l1, 'ru', S, 1), l2 = prepare(F.l2, 'ru', S, 2);
     expect(l1.reduce((n, l) => n + l.sentences.length, 0)).toBe(48);
-    expect(l2.reduce((n, l) => n + l.sentences.length, 0)).toBe(73);
+    expect(S.levels.l2!.reduce((n, r) => n + r.beats.length, 0)).toBe(73);
+    expect(l2.reduce((n, l) => n + l.sentences.length, 0)).toBe(72);
     for (const [lv, ls] of [['l1', l1], ['l2', l2]] as const)
       ls.forEach((l, r) => {
-        expect(l.sentences).toEqual(S.levels[lv]![r].beats.map((b) => b.text));
+        expect(l.sentences).toEqual(glueAuthorTags(S.levels[lv]![r].beats.map((b) => b.text), S.levels[lv]![r].beats.map((b) => b.shot)).sentences);
         for (const name of l.shots) expect(S.frames[String(l.p)][name], `${lv} №${r + 1} ${name}`).toBeDefined();
         expect(l.tr.every(Boolean)).toBe(true);
       });
@@ -221,3 +222,34 @@ describe('рассказчик 0,85 (Дополнение 2)', () => {
   });
 });
 const M0 = C.stories[0];
+
+describe('слова автора после прямой речи (Доп-5)', () => {
+  const S = shotsJson as unknown as StoryShots;
+  it('правило: подлежащее + глагол речи (+ наречие), с большой или маленькой буквы', () => {
+    for (const t of ['Mo said.', 'she shouted loudly.', 'the beaver cried.', 'said the owl.', 'Says Mo.', 'he whispered.'])
+      expect(AUTHOR_TAG.test(t), t).toBe(true);
+    for (const t of ['Mo scrambled onto his back.', 'Mo said, and then he ran.', '“It is warm in here,” says the owl.', 'The owl nestled inside.'])
+      expect(AUTHOR_TAG.test(t), t).toBe(false);
+  });
+  it('l2 №14: «“Ouch, mind those claws!” Mo said.» — один кусок, один кадр (кадр цитаты), один перевод', () => {
+    const l = prepare(F.l2, 'ru', S, 2)[13];
+    expect(l.sentences[1]).toBe('“Ouch, mind those claws!” Mo said.');
+    expect(l.sentences).toHaveLength(3);
+    expect(l.shots[1]).toBe(S.levels.l2![13].beats[1].shot);
+    expect(l.tr[1]).toBe('«Ай, осторожнее с когтями!» — сказал Мо.');
+    expect(new Set(l.tr).size).toBe(3);
+  });
+  it('оба уровня целиком: после цитаты нигде не остаётся отдельного куска со словами автора', () => {
+    for (const lv of [1, 2] as const)
+      for (const l of prepare(linesOf(F, lv), 'ru', S, lv))
+        l.sentences.forEach((s, i) => {
+          if (i > 0 && /[”"’»]\s*$/.test(l.sentences[i - 1])) expect(AUTHOR_TAG.test(s), s).toBe(false);
+        });
+  });
+  it('склейка не трогает тайминги: номера слов сквозные по реплике, начало склеенного куска = начало цитаты', () => {
+    const l = prepare(F.l2, 'ru', S, 2)[13];
+    const counts = wordCounts(l.sentences);
+    expect(firstWordOf(counts, 1)).toBe(S.levels.l2![13].beats[1].firstWord);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe((lineText(F.l2[13]).match(WORD) ?? []).length);
+  });
+});
