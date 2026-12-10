@@ -1,0 +1,11 @@
+{
+  "id": "s1-05a-lu",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it. No text, no frames, no interface elements. Scene: a place far away by the sea. A small cosy house with a red roof stands on a green hill above a calm blue sea with a sandy beach; tiny hills and a long winding road fade into the distance behind it, to show that it is far away. In front of the house stands the pink character from the second reference picture: a round soft-pink body, a white knitted hat with a golden letter L and a red pompom. She waves happily and looks at the viewer. She is in the middle of the picture, about one third of the picture height. A seagull flies in the sky.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "art/out/lu-front.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/s1-05a-lu.png"
+}

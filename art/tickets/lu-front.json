@@ -1,0 +1,11 @@
+{
+  "id": "lu-front",
+  "prompt": "One character on a transparent background: the best friend of the blue character from the reference pictures. She has exactly the same round body shape, the same proportions, the same glossy 3D look, the same face style and the same white knitted hat as the reference character. The differences: her body is soft pink instead of blue; the letter on the front of her hat is a golden-yellow capital letter L instead of the letter M; she has slightly longer eyelashes. Her pompom is red and her cheeks are rosy, like in the reference. She stands facing the viewer, both eyes looking straight at the viewer, with a friendly closed-mouth smile, one hand raised and waving. Full body from the pompom to the feet, centered, with an empty margin of at least 8 percent on every side, nothing touches the edges. No ground, no shadow, no other objects, no text except the single letter L on the hat.",
+  "refs": [
+    "art/out/start2-10-mo-front.png",
+    "assets/myhome/mo_stand.webp"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/lu-front.png"
+}
