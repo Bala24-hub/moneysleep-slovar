@@ -183,6 +183,14 @@ describe('кадры и биты (Дополнение 2)', () => {
     expect(f.h).toBeCloseTo(800 / (361 / 470));
     expect(f.y).toBeCloseTo((1200 - f.h) / 2);
   });
+  it('рамка шире разметки (0,8): высота кадра не меньше размеченной, кадр шире — объект не режется сверху и снизу', () => {
+    const f = frameRect([0.5, 0.5, 0.4], 800, 1200, 1.5);
+    expect(f.h).toBeCloseTo((0.4 * 800) / 0.8);
+    expect(f.w).toBeCloseTo(f.h * 1.5);
+    const wide = frameRect([0.5, 0.5, 1], 800, 1200, 1.5);
+    expect(wide.w).toBe(800);
+    expect(wide.h).toBeCloseTo(800 / 1.5);
+  });
   it('кадр у края прижимается внутрь; не помещается по высоте — уже', () => {
     const edge = frameRect([0.05, 0.98, 0.4], 800, 1200, 0.75);
     expect(edge.x).toBe(0);

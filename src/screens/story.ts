@@ -42,8 +42,7 @@ export class StoryScreen implements Screen {
   private pos: Pos;
   private picture: StoryPicture;
   private body: HTMLDivElement;
-  /** Все реплики обоих уровней — по ним считается высота поля текста. */
-  private allLines: ShownLine[];
+
   private cnt: HTMLElement;
   private en: HTMLParagraphElement;
   private tr: HTMLDivElement;
@@ -90,7 +89,6 @@ export class StoryScreen implements Screen {
     shots: StoryShots | null = null,
   ) {
     this.lines = prepare(linesOf(file, level), PARENT_LANG, shots, level);
-    this.allLines = ([1, 2] as const).flatMap((lv) => (lv === level ? this.lines : prepare(linesOf(file, lv), PARENT_LANG, shots, lv)));
     this.picture = new StoryPicture(meta, shots);
     this.texts = linesOf(file, level).map(lineText);
     this.pos = validPos(this.lines, saved);
@@ -263,8 +261,9 @@ export class StoryScreen implements Screen {
     const line = this.lines[this.pos.r];
     this.cnt.textContent = t('story.count', { n: line.p, m: this.meta.pictures });
     this.picture.show(line.p, line.shots[this.pos.s] ?? 'wide');
+    // под картинкой — только звучащее предложение (Доп-4, Герхард 10.12.2026); номера слов — сквозные по реплике
     const counts = wordCounts(line.sentences);
-    this.en.replaceChildren(...line.sentences.map((s, i) => this.sentence(s, i === this.pos.s, firstWordOf(counts, i))));
+    this.en.replaceChildren(this.sentence(line.sentences[this.pos.s] ?? '', true, firstWordOf(counts, this.pos.s)));
     const tr = line.tr[this.pos.s] ?? '';
     this.trText.textContent = tr;
     this.tr.classList.toggle('off', !this.showTr || !tr);
@@ -277,9 +276,10 @@ export class StoryScreen implements Screen {
   }
 
   /**
-   * Постоянная рамка картинки (решение Герхарда 10.12.2026: «Да, закрепить»): поле текста под картинкой одной высоты —
-   * по самой длинной реплике обоих уровней (английский текст + самая длинная строка перевода). Рамка и кнопки не двигаются.
-   * На маленьком экране поле не отнимает у картинки больше, чем нужно для её минимальной высоты: тогда оно листается.
+   * Постоянная рамка картинки (Герхард 10.12.2026): поле текста под картинкой одной высоты внутри уровня — по самому длинному
+   * ОДНОМУ предложению уровня вместе с его переводом (показывается только звучащее предложение, Доп-4). Картинка забирает
+   * всё остальное место; рамка и кнопки не двигаются. На маленьком экране поле не отнимает у картинки больше, чем нужно
+   * для её минимальной высоты: тогда оно листается.
    */
   private fitTextField() {
     const wrap = this.body.parentElement;
@@ -290,16 +290,12 @@ export class StoryScreen implements Screen {
     m.append(en, tr);
     wrap.append(m);
     let max = 0;
-    for (const l of this.allLines) {
-      en.textContent = l.sentences.join(' ');
-      const enH = m.scrollHeight - tr.offsetHeight;
-      let trH = 0;
-      for (const t of new Set(l.tr)) {
-        (tr.lastElementChild as HTMLElement).textContent = t;
-        trH = Math.max(trH, tr.offsetHeight);
-      }
-      max = Math.max(max, enH + trH);
-    }
+    for (const l of this.lines)
+      l.sentences.forEach((s, i) => {
+        en.textContent = s;
+        (tr.lastElementChild as HTMLElement).textContent = l.tr[i] ?? '';
+        max = Math.max(max, m.scrollHeight);
+      });
     m.remove();
     const land = this.el.classList.contains('land');
     // портрет: картинке остаётся не меньше её минимальной высоты, иначе поле листается

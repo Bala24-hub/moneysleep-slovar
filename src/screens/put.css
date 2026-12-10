@@ -142,6 +142,25 @@
   border-top: calc(var(--hh) * 0.03) solid #0c62fb;
   border-bottom: 0;
 }
+/* подпись сбоку: хвостик смотрит на зверя */
+.fs-label.tail-left::after,
+.fs-label.tail-right::after {
+  left: auto;
+  bottom: auto;
+  top: var(--tail, 50%);
+  margin: calc(var(--hh) * -0.022) 0 0;
+  border: calc(var(--hh) * 0.022) solid transparent;
+}
+.fs-label.tail-left::after {
+  right: 100%;
+  border-right: calc(var(--hh) * 0.03) solid #0c62fb;
+  border-left: 0;
+}
+.fs-label.tail-right::after {
+  left: 100%;
+  border-left: calc(var(--hh) * 0.03) solid #0c62fb;
+  border-right: 0;
+}
 @keyframes fs-label {
   0% {
     opacity: 0;

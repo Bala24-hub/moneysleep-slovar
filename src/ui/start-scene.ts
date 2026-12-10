@@ -75,6 +75,8 @@ export class StartScene {
   private fig = new MoFigure(MO_POSES, 'fs-mo-fig', MIRRORED);
   private moShadow: HTMLDivElement;
   private labels: HTMLDivElement;
+  /** Подпись, которая сейчас висит: едет вместе со своим зверем. */
+  private label$: { a: Animal; el: HTMLDivElement; flyAt: number } | null = null;
   private raf = 0;
   private t0 = performance.now();
   private W = 0;
@@ -190,6 +192,12 @@ export class StartScene {
         }
       }
       a.img.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+      // подпись едет вместе со зверем (место выбрано в момент нажатия; бабочка — от точки полёта в тот момент)
+      if (this.label$?.a === a) {
+        const f = this.label$.flyAt && m.type === 'fly' ? m : null;
+        const fx = f ? f.dx * W * Math.sin(this.label$.flyAt * 0.9) : 0, fy = f ? f.dy * H * Math.sin(this.label$.flyAt * 1.7) : 0;
+        this.label$.el.style.translate = `${(dx - fx).toFixed(1)}px ${(dy - fy).toFixed(1)}px`;
+      }
       if (a.shadow) a.shadow.style.transform = `scaleX(${sh.toFixed(3)})`;
     }
     this.moFrame(t, still);
@@ -276,24 +284,82 @@ export class StartScene {
     return null;
   }
 
-  /** Синяя подпись над зверем: не перекрывает его, не выходит за края. */
+  /**
+   * Синяя подпись (Доп-4, Герхард 10.12.2026): вплотную над своим зверем и не закрывает других зверей; если сверху места
+   * нет — сбоку. Места пробуются по порядку: сверху по центру, сверху со сдвигом, справа, слева; выбирается первое,
+   * которое не задевает других зверей (Мо — запасное препятствие: его можно закрыть, только если иначе никак).
+   * Подпись едет вместе со зверем (прыжок, полёт бабочки), поэтому остаётся вплотную.
+   */
   private label(a: Animal, now: number) {
     const line = this.app.content.pack.start?.[a.def.word];
     if (!line?.label) return;
     this.labels.replaceChildren();
     const { W, H } = this;
     const fly = a.def.motion.type === 'fly' && !this.still.matches ? a.def.motion : null;
-    const cx = a.def.x * W + (fly ? fly.dx * W * Math.sin(now * 0.9) : 0);
-    const top = a.def.bottom * H - a.def.h * H + (fly ? fly.dy * H * Math.sin(now * 1.7) : 0);
+    const box = (n: Animal, withFly: boolean) => {
+      const hh = n.def.h * H, ww = hh * n.aspect;
+      const f = withFly && n.def.motion.type === 'fly' && !this.still.matches ? n.def.motion : null;
+      const dx = f ? f.dx * W * Math.sin(now * 0.9) : 0, dy = f ? f.dy * H * Math.sin(now * 1.7) : 0;
+      return { l: n.def.x * W - ww / 2 + dx, t: n.def.bottom * H - hh + dy, r: n.def.x * W + ww / 2 + dx, b: n.def.bottom * H + dy };
+    };
+    const me = box(a, true);
+    const cx = (me.l + me.r) / 2, cy = (me.t + me.b) / 2;
+    // соседи — с запасом на их собственное движение (прыжок, клевок, петля бабочки) и по самой фигурке, без прозрачных краёв
+    const reach = (n: Animal) => {
+      const o = box(n, false), w = o.r - o.l, hh = o.b - o.t, mt = n.def.motion;
+      const r = { l: o.l + w * 0.1, t: o.t + hh * 0.06, r: o.r - w * 0.1, b: o.b - hh * 0.02 };
+      if (mt.type === 'hop') r.t -= mt.height * H;
+      if (mt.type === 'peck') { r.l -= w * 0.12; r.r += w * 0.12; }
+      if (mt.type === 'fly' && !this.still.matches) {
+        // бабочка: где она реально пролетит, пока висит подпись (полёт задан формулой — путь известен заранее)
+        const xs: number[] = [], ys: number[] = [];
+        for (let k = 0; k <= 12; k++) {
+          const tt = now + (k / 12) * LABEL_S;
+          xs.push(mt.dx * W * Math.sin(tt * 0.9));
+          ys.push(mt.dy * H * Math.sin(tt * 1.7));
+        }
+        r.l += Math.min(...xs); r.r += Math.max(...xs); r.t += Math.min(...ys); r.b += Math.max(...ys);
+      }
+      return r;
+    };
+    const others = this.animals.filter((n) => n !== a).map(reach);
+    const m = this.def.mo, body = m.height * H;
+    const mo = { l: m.feet[0] * W - body * 0.36, t: m.feet[1] * H - body * 0.95, r: m.feet[0] * W + body * 0.36, b: m.feet[1] * H };
     const pill = h('div', { class: 'fs-label', style: `animation-duration:${LABEL_S}s` }, line.label);
     this.labels.append(pill);
     const pw = pill.offsetWidth, ph = pill.offsetHeight;
-    const pad = 0.02 * Math.min(W, H) + 4;
-    const left = Math.max(pad, Math.min(W - pw - pad, cx - pw / 2));
-    const y = Math.max(pad, top - (a.def.jump + 0.03) * H - ph - 0.03 * H);
-    Object.assign(pill.style, { left: `${left}px`, top: `${y}px` });
-    pill.style.setProperty('--tail', `${Math.max(14, Math.min(pw - 14, cx - left))}px`);
-    window.setTimeout(() => pill.remove(), LABEL_S * 1000 + 50);
+    const gap = 0.012 * H, tail = 0.03 * H, pad = 4, edge = 14;
+    const overlap = (x: number, y: number, o: { l: number; t: number; r: number; b: number }) =>
+      Math.max(0, Math.min(x + pw, o.r) - Math.max(x, o.l)) * Math.max(0, Math.min(y + ph, o.b) - Math.max(y, o.t));
+    type Spot = { x: number; y: number; side: 'down' | 'left' | 'right' };
+    const spots: Spot[] = [];
+    const yAbove = me.t - gap - tail - ph;
+    // сверху: по центру, потом сдвиги вдоль зверя (хвостик остаётся над ним)
+    const span = Math.max(0, pw / 2 - edge);
+    for (const k of [0, 0.35, -0.35, 0.7, -0.7, 1, -1]) spots.push({ x: cx - pw / 2 + k * span, y: yAbove, side: 'down' });
+    // сбоку: справа и слева — на уровне середины, выше и ниже
+    for (const dy of [0, -0.3, 0.3])
+      spots.push({ x: me.r + gap + tail, y: cy - ph / 2 + dy * (me.b - me.t), side: 'left' }, { x: me.l - gap - tail - pw, y: cy - ph / 2 + dy * (me.b - me.t), side: 'right' });
+    let best: Spot | null = null, bestScore = Infinity;
+    spots.forEach((s, i) => {
+      const fits = s.x >= pad && s.x + pw <= W - pad && s.y >= pad && s.y + ph <= H - pad;
+      const animals = others.reduce((n, o) => n + overlap(s.x, s.y, o), 0) + overlap(s.x, s.y, me);
+      const score = (fits ? 0 : 1e7) + animals * 1000 + overlap(s.x, s.y, mo) + i;
+      if (score < bestScore) {
+        bestScore = score;
+        best = s;
+      }
+    });
+    const s = best ?? spots[0];
+    const x = Math.max(pad, Math.min(W - pw - pad, s.x)), y = Math.max(pad, Math.min(H - ph - pad, s.y));
+    pill.classList.add(`tail-${s.side}`);
+    Object.assign(pill.style, { left: `${x}px`, top: `${y}px` });
+    pill.style.setProperty('--tail', `${s.side === 'down' ? Math.max(14, Math.min(pw - 14, cx - x)) : ph / 2}px`);
+    this.label$ = { a, el: pill, flyAt: fly ? now : 0 };
+    window.setTimeout(() => {
+      pill.remove();
+      if (this.label$?.el === pill) this.label$ = null;
+    }, LABEL_S * 1000 + 50);
   }
 
   destroy() {

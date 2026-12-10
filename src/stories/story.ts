@@ -167,13 +167,22 @@ export function frameOf(shots: StoryShots | null | undefined, p: number, name: s
   return shots?.frames[String(p)]?.[name] ?? [0.5, 0.5, 1];
 }
 
+/** Пропорция рамки, под которую размечены кадры shots.json (проба Доп-2: 672×840). */
+export const SHOT_ASPECT = 0.8;
+
 /**
  * Прямоугольник кадра в пикселях картинки (iw×ih) для рамки с пропорцией aspect (ширина/высота):
- * кадр всегда заполняет рамку; не помещается по высоте — уже; вылезает за край — прижать внутрь.
+ * кадр всегда заполняет рамку. Рамка уже разметочной (0,8) — ширина кадра как задана, высота = ширина / пропорция;
+ * рамка шире — высота кадра не меньше размеченной (главный объект не режется сверху и снизу), кадр шире заданного.
+ * Не помещается в картинку — уменьшить; вылезает за край — прижать внутрь.
  */
 export function frameRect(f: Frame, iw: number, ih: number, aspect: number): { x: number; y: number; w: number; h: number } {
   let w = Math.min(1, f[2]) * iw;
   let h = w / aspect;
+  if (aspect > SHOT_ASPECT) {
+    h = Math.min(ih, w / SHOT_ASPECT);
+    w = h * aspect;
+  }
   if (h > ih) {
     h = ih;
     w = h * aspect;
