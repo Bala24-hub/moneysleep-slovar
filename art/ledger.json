@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 5.4367,
+  "totalUsd": 5.7648,
   "items": [
     {
       "id": "test-01-beaver",
@@ -1107,6 +1107,76 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/s1-44.png"
+    },
+    {
+      "id": "cp-01-sticks",
+      "at": "2026-12-10T21:10:38.116Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0656,
+      "cost": "usage: текст 122, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 5.5023,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/cp-01-sticks.png"
+    },
+    {
+      "id": "cp-02-bark",
+      "at": "2026-12-10T21:11:07.738Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0656,
+      "cost": "usage: текст 125, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 5.5679,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/cp-02-bark.png"
+    },
+    {
+      "id": "cp-03-mud",
+      "at": "2026-12-10T21:11:39.709Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0656,
+      "cost": "usage: текст 125, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 5.6335,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/cp-03-mud.png"
+    },
+    {
+      "id": "cp-04-cap",
+      "at": "2026-12-10T21:12:06.528Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0657,
+      "cost": "usage: текст 147, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 5.6992,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/cp-04-cap.png"
+    },
+    {
+      "id": "cp-05-coin",
+      "at": "2026-12-10T21:12:35.894Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0656,
+      "cost": "usage: текст 127, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 5.7648,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/cp-05-coin.png"
     }
   ]
 }
