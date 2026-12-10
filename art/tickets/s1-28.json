@@ -1,0 +1,13 @@
+{
+  "id": "s1-28",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. The owl is the same small round owl character as in the owl reference picture. Scene: Mo carries the white knitted hat with the owl sitting inside it and walks toward a tall tree with a nest high up in its branches. The rain is getting lighter.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "art/out/story1-t01-walk.png",
+    "art/out/game-02-owl.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/s1-28.png"
+}

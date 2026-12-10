@@ -1,0 +1,10 @@
+{
+  "id": "s1-13",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: close-up of a broken beaver dam made of sticks across a river. There is a big gap in the middle and the water rushes through it, carrying a few sticks away. No characters.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/s1-13.png"
+}
