@@ -1,0 +1,10 @@
+{
+  "id": "game-01-bg-forest",
+  "prompt": "A portrait background scene for a children's game, in the same soft glossy 3D clay-like children's app style, colours and lighting as the reference picture (the forest and river backgrounds of the third and fourth panels): a sunny green forest clearing beside a calm blue river, round friendly trees and bushes on the left and right, soft blue sky with a few small clouds in the upper part, a wooden beaver dam far away on the river. The lower third of the picture is calm, simple grass with very few details, because game cards will be placed on top of it. No characters, no animals, no people, no text, no frames, no interface elements.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "assets/games/storm/bg_forest.png"
+}

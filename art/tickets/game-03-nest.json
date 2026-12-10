@@ -1,0 +1,10 @@
+{
+  "id": "game-03-nest",
+  "prompt": "One game item picture: a cosy round bird nest made of brown twigs and straw with three small light blue eggs inside, in the same soft glossy 3D clay-like children's app style, colours and lighting as the reference picture (like the item pictures on the cards in the third panel). Single object, centered, seen slightly from above, with an empty margin of at least 8 percent on every side, nothing touches the edges. Soft light from the upper left. Transparent background, no tree, no card, no frame, no shadow, no text.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/games/storm/item_nest.png"
+}

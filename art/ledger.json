@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 0.1311,
+  "totalUsd": 0.3824,
   "items": [
     {
       "id": "test-01-beaver",
@@ -29,6 +29,62 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/test-02-berries.png"
+    },
+    {
+      "id": "game-01-bg-forest",
+      "at": "2026-12-10T16:33:45.469Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0542,
+      "cost": "usage: текст 151, картинки на входе 1536, на выходе 1372 токенов",
+      "totalUsd": 0.1853,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/game-01-bg-forest.png"
+    },
+    {
+      "id": "game-02-owl",
+      "at": "2026-12-10T16:34:18.235Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0658,
+      "cost": "usage: текст 157, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 0.2511,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/game-02-owl.png"
+    },
+    {
+      "id": "game-03-nest",
+      "at": "2026-12-10T16:34:50.893Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0656,
+      "cost": "usage: текст 129, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 0.3167,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/game-03-nest.png"
+    },
+    {
+      "id": "game-04-river",
+      "at": "2026-12-10T16:35:25.041Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0657,
+      "cost": "usage: текст 139, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 0.3824,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/game-04-river.png"
     }
   ]
 }

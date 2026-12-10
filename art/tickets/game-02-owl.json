@@ -1,0 +1,10 @@
+{
+  "id": "game-02-owl",
+  "prompt": "One happy little owl character, in the same soft glossy 3D clay-like children's app style, colours and lighting as the reference picture, with the same owl design as the owl in the second panel: round fluffy brown body, cream belly with small feather marks, big round friendly eyes, small orange beak, small wings folded at the sides. Smiling, standing upright and facing the viewer. Full body, centered, the whole character fits inside the picture with an empty margin of at least 8 percent on every side, nothing touches the edges, nothing cropped. Soft studio light from the upper left. Transparent background, no branch, no ground, no shadow, no text, no other objects.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/games/storm/owl_happy.png"
+}

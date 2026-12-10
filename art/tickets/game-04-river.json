@@ -1,0 +1,10 @@
+{
+  "id": "game-04-river",
+  "prompt": "One game item picture: a small piece of landscape with a winding bright blue river flowing between two green grassy banks, a few round stones and reeds at the water, shaped like a compact rounded island tile, in the same soft glossy 3D clay-like children's app style, colours and lighting as the reference picture (like the river in the fourth panel). Single object, centered, with an empty margin of at least 8 percent on every side, nothing touches the edges. Soft light from the upper left. Transparent background, no characters, no animals, no card, no frame, no shadow, no text.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/games/storm/item_river.png"
+}
