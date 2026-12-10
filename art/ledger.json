@@ -1,0 +1,34 @@
+{
+  "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
+  "totalUsd": 0.1311,
+  "items": [
+    {
+      "id": "test-01-beaver",
+      "at": "2026-12-10T16:26:36.247Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0656,
+      "cost": "usage: текст 133, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 0.0656,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/test-01-beaver.png"
+    },
+    {
+      "id": "test-02-berries",
+      "at": "2026-12-10T16:27:08.326Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0655,
+      "cost": "usage: текст 102, картинки на входе 1536, на выходе 1756 токенов",
+      "totalUsd": 0.1311,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/test-02-berries.png"
+    }
+  ]
+}
