@@ -1,0 +1,10 @@
+{
+  "id": "tile-01-one",
+  "prompt": "One big chunky number 1 for a children's game level button, in the soft 3D clay-like children's app style of the reference picture (rich colours, slightly felt-like surface, warm soft light from the upper left). The digit is thick, rounded and friendly, bright grass green, with a soft lighter highlight on its upper left side and a thin creamy white outline around it. Two tiny glossy yellow stars float next to the digit. Only the digit 1 and the two stars, no other digits, no letters, no words. Centered, the digit fills about 70 percent of the picture height, with an empty margin of at least 10 percent on every side, nothing touches the edges. Transparent background, no ground, no shadow, no frame.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/home/v2/tile-01-one.png"
+}
