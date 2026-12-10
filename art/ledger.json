@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 5.0661,
+  "totalUsd": 5.3617,
   "items": [
     {
       "id": "test-01-beaver",
@@ -1037,6 +1037,62 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/s1-05a-lu.png"
+    },
+    {
+      "id": "s1-27",
+      "at": "2026-12-10T20:18:25.796Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0628,
+      "cost": "usage: текст 237, картинки на входе 2560, на выходе 1372 токенов",
+      "totalUsd": 5.1289,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-27.png"
+    },
+    {
+      "id": "s1-28",
+      "at": "2026-12-10T20:18:59.171Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0832,
+      "cost": "usage: текст 416, картинки на входе 4992, на выходе 1372 токенов",
+      "totalUsd": 5.2121,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-28.png"
+    },
+    {
+      "id": "s1-45",
+      "at": "2026-12-10T20:19:32.498Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0748,
+      "cost": "usage: текст 386, картинки на входе 3968, на выходе 1372 токенов",
+      "totalUsd": 5.2869,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-45.png"
+    },
+    {
+      "id": "s1-46",
+      "at": "2026-12-10T20:20:03.510Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0748,
+      "cost": "usage: текст 380, картинки на входе 3968, на выходе 1372 токенов",
+      "totalUsd": 5.3617,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-46.png"
     }
   ]
 }
