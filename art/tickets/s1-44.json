@@ -1,8 +1,10 @@
 {
   "id": "s1-44",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: inside a cosy train car. A soft seat next to a big window. Outside the window there are dark storm clouds and rain, inside there is warm yellow light. No characters.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; the red pompom on his hat is small, about one quarter of the width of the hat. When he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: inside a cosy train car. Mo sits calm and content on a soft blue train seat next to a big window, he leans back comfortably with a small relaxed smile and looks at the viewer; his bag lies next to him on the seat. Mo is in the middle of the picture, the big window is in the upper right part behind him. Outside the train window it is dark and stormy: heavy dark grey-blue clouds, rain streaks running down the glass, no sun and no blue sky. Inside the car there is warm yellow lamp light, it feels warm and quiet. ",
   "refs": [
-    "art/refs/style-chatgpt-five-panels.png"
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "art/out/s1-45.png"
   ],
   "size": "1024x1536",
   "background": "opaque",
