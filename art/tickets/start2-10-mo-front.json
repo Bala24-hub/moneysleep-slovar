@@ -1,0 +1,11 @@
+{
+  "id": "start2-10-mo-front",
+  "prompt": "One character on a transparent background: Mo standing and facing the viewer. It is exactly the same character as in the two Mo reference pictures, with the same glossy 3D look, the same proportions and colours. One change only: his head and body are turned straight to the front and both eyes look directly at the viewer, straight into the camera, as if he is talking to a child who is looking at the screen. Friendly closed-mouth smile. His right arm (on the left side of the picture) is stretched out to the side and points to the left with one finger, the other arm hangs relaxed. Full body from the pompom to the feet, centered, with an empty margin of at least 8 percent on every side, nothing touches the edges, nothing cropped. No ground, no shadow, no text, no other objects.",
+  "refs": [
+    "assets/myhome/mo_gest_point.webp",
+    "assets/myhome/mo_stand.webp"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/start2-10-mo-front.png"
+}

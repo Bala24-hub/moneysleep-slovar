@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 1.7554,
+  "totalUsd": 1.8244,
   "items": [
     {
       "id": "test-01-beaver",
@@ -365,6 +365,20 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/story1-t03-hurry.png"
+    },
+    {
+      "id": "start2-10-mo-front",
+      "at": "2026-12-10T17:05:29.136Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.069,
+      "cost": "usage: текст 250, картинки на входе 1888, на выходе 1756 токенов",
+      "totalUsd": 1.8244,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start2-10-mo-front.png"
     }
   ]
 }
