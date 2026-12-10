@@ -1,0 +1,10 @@
+{
+  "id": "start2-04-tree",
+  "prompt": "One object: a round friendly tree with a thick short brown trunk and a big bushy green crown made of soft round puffs, like the trees in the reference picture, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). Whole tree visible from the roots to the top. Transparent background, no ground, no shadow, no text, no frame. Centered, with an empty margin of at least 10 percent on every side, nothing touches the edges.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/start2-04-tree.png"
+}

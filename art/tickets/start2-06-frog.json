@@ -1,0 +1,11 @@
+{
+  "id": "start2-06-frog",
+  "prompt": "Redraw the character from the second reference picture: exactly the same character, the same style, colours, proportions and pose. One change only: the head is turned straight to the front and both eyes look directly at the viewer, straight into the camera, with a warm happy smile, as if greeting a child who is looking at the screen. Style: the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). Full body, nothing cropped. Transparent background, no ground, no shadow, no text, no frame. Centered, with an empty margin of at least 10 percent on every side, nothing touches the edges.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "art/out/start-03-frog.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/start2-06-frog.png"
+}

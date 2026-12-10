@@ -1,0 +1,11 @@
+{
+  "id": "start2-01-bg",
+  "prompt": "Redraw the second reference picture (a portrait meadow background) in exactly the same style and with the same composition: green rolling hills, small round trees far away on the horizon, the blue pond with lily pads at the left edge, the sandy path, the small flowers, calm grass in the lower third. Three changes: the sky is completely empty and clear light blue, with no sun and no clouds at all; the big tree at the right edge is removed and replaced by grass and distant hills; everything else stays. Style: the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). No characters, no animals, no text, no frames.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "art/out/start-01-bg.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/start2-01-bg.png"
+}

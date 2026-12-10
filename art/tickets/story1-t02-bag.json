@@ -1,0 +1,10 @@
+{
+  "id": "story1-t02-bag",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). The lower 25 percent of the picture is calm and simple with no important details, because a text card will be placed there. No text, no letters, no frames, no interface elements. Scene: a close-up of a small brown cloth shoulder bag standing open on the forest path, full of shiny red berries and brown nuts, a few berries and nuts lying next to it. Soft sunny forest blurred in the background. No characters.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/story1-t02-bag.png"
+}

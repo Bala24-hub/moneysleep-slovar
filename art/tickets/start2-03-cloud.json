@@ -1,0 +1,10 @@
+{
+  "id": "start2-03-cloud",
+  "prompt": "One object: a single fluffy white cloud made of soft round puffs, with a very light blue shade on its underside, no face, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). Transparent background, no ground, no shadow, no text, no frame. Centered, with an empty margin of at least 10 percent on every side, nothing touches the edges.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/start2-03-cloud.png"
+}

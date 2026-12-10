@@ -1,0 +1,12 @@
+{
+  "id": "story1-t03-hurry",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). The lower 25 percent of the picture is calm and simple with no important details, because a text card will be placed there. No text, no letters, no frames, no interface elements. Scene: a windy, rainy forest, grey-blue clouds, light rain, a few leaves flying through the air. Close view of Mo from the waist up in the middle of the picture: he looks a little worried, with wide eyes, and raises one blue arm to look at a small round wristwatch on it. Next to him in the air floats a big red old-fashioned alarm clock with two bells, shaking as if ringing, as a symbol that he has to hurry. Gentle and not scary.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_think.webp",
+    "assets/myhome/mo_stand.webp"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/story1-t03-hurry.png"
+}

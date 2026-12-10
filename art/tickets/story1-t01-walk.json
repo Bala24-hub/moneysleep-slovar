@@ -1,0 +1,12 @@
+{
+  "id": "story1-t01-walk",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). The lower 25 percent of the picture is calm and simple with no important details, because a text card will be placed there. No text, no letters, no frames, no interface elements. Scene: Mo is walking happily along a path in a sunny green forest. Warm sunbeams are peeking through the trees. He carries a small brown cloth shoulder bag. Mo is in the middle of the picture, seen from the front and slightly from the side, about one third of the picture height, in mid-step, smiling.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "assets/myhome/mo_happy.webp"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/story1-t01-walk.png"
+}
