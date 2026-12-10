@@ -1,0 +1,11 @@
+{
+  "id": "start-03-frog",
+  "prompt": "One character: a happy green frog sitting, light yellow-green belly, big round eyes on top of the head, wide open smiling mouth. It is the same character as in the second reference picture, with the same pose, the same proportions and the same colours, re-rendered in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left), so that it looks like it belongs to the same world as the beaver and the owl of the first reference. Friendly open eyes, happy face. Full body, centered, the whole character fits inside the picture with an empty margin of at least 8 percent on every side, nothing touches the edges, nothing cropped. Transparent background, no ground, no shadow, no text, no other objects.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/start/frog.webp"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "assets/start/v2/start-03-frog.png"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "start-01-bg",
+  "prompt": "A portrait full-screen background for the first screen of a children's app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light from the upper left). It shows the same sunny meadow world as the second reference picture: green rolling hills, a few round friendly trees far away, a small blue pond with lily pads at the left edge in the middle of the picture, a light sandy path winding to the hills, small white and pink flowers, a simple yellow sun without a face and two fluffy white clouds near the top right corner. The upper 35 percent of the picture is calm clear light-blue sky with no objects except the sun and clouds in the right corner, because a logo and a headline will be placed there. The horizon is at about 40 percent from the top. The lower 30 percent is calm simple grass with very few details, because interface cards will be placed there. No characters, no animals, no people, no text, no frames, no interface elements.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/start/start_bg.webp"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "assets/start/v2/start-01-bg.png"
+}

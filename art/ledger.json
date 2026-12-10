@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 0.3824,
+  "totalUsd": 0.7985,
   "items": [
     {
       "id": "test-01-beaver",
@@ -85,6 +85,90 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/game-04-river.png"
+    },
+    {
+      "id": "start-01-bg",
+      "at": "2026-12-10T16:42:14.181Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0669,
+      "cost": "usage: текст 241, картинки на входе 3072, на выходе 1372 токенов",
+      "totalUsd": 0.4493,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start-01-bg.png"
+    },
+    {
+      "id": "start-02-bird",
+      "at": "2026-12-10T16:42:47.117Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0698,
+      "cost": "usage: текст 196, картинки на входе 2019, на выходе 1756 токенов",
+      "totalUsd": 0.5191,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start-02-bird.png"
+    },
+    {
+      "id": "start-03-frog",
+      "at": "2026-12-10T16:43:22.302Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0696,
+      "cost": "usage: текст 196, картинки на входе 1996, на выходе 1756 токенов",
+      "totalUsd": 0.5887,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start-03-frog.png"
+    },
+    {
+      "id": "start-04-rabbit",
+      "at": "2026-12-10T16:43:58.396Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0689,
+      "cost": "usage: текст 194, картинки на входе 1904, на выходе 1756 токенов",
+      "totalUsd": 0.6576,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start-04-rabbit.png"
+    },
+    {
+      "id": "start-05-hedgehog",
+      "at": "2026-12-10T16:44:31.118Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0698,
+      "cost": "usage: текст 198, картинки на входе 2019, на выходе 1756 токенов",
+      "totalUsd": 0.7274,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start-05-hedgehog.png"
+    },
+    {
+      "id": "start-06-butterfly",
+      "at": "2026-12-10T16:45:05.989Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.0711,
+      "cost": "usage: текст 197, картинки на входе 2180, на выходе 1756 токенов",
+      "totalUsd": 0.7985,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/start-06-butterfly.png"
     }
   ]
 }
