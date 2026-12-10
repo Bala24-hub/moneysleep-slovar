@@ -10,6 +10,7 @@
 //   VOICE_PYTHON=.venv-voice/bin/python npm run voice -- --lang en-US,myhome --retake --below 150 --takes 3 --max-credits 300 --yes
 //                                                   дубли для строк ниже 150 Гц (замер Praat), остаётся дубль ближе к медиане набора
 //   npm run voice -- --lang hints                   подсказки экранов (content/hints.json, en-US) → assets/audio/en-US/hint.*.mp3
+//   npm run voice -- --lang story-ru                русский перевод сказок по предложениям (content/stories/ru-RU) → assets/stories/<id>/ru-RU/
 //   npm run voice -- --story mo-and-the-storm --level 1 --yes
 //                                                   рассказчик сказки: реплики уровня + тайминги слов (/with-timestamps)
 //   npm run voice -- --story mo-and-the-storm --level 1 --rate 0.85 --yes
@@ -20,7 +21,7 @@
 // Ключа в коде нет: прокси среды подставляет заголовок xi-api-key для api.elevenlabs.io (сетевой секрет).
 // NODE_USE_ENV_PROXY=1 (в npm-скрипте) — чтобы fetch в Node ходил через HTTPS_PROXY.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative } from 'node:path';
 import { formId } from '../../src/content/keys.ts';
@@ -95,10 +96,15 @@ const HINTS = 'hints';
 const HINTS_LANG = 'en-US';
 /** Подсказки на языке родителя (ru): свой голос из parentVoices, без дорожки рта (это не голос Мо), assets/parent/ru/. */
 const HINTS_RU = 'hints-ru';
-const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME, HINTS, HINTS_RU];
-/** Голос и модель источника: подсказки на языке родителя — свой голос, всё остальное — Мо. */
+/** Русский перевод сказок по предложениям (Доп-14): content/stories/ru-RU/<сказка>.l<уровень>.json ([{id, text}]) →
+ *  assets/stories/<сказка>/ru-RU/<id>.mp3; голос родителя (parentVoices.ru), без дорожки рта. */
+const STORY_RU = 'story-ru';
+/** Голос родителя (не Мо): свой голос из parentVoices.ru, без дорожки рта, без прослушки по комнатам. */
+const PARENT = new Set([HINTS_RU, STORY_RU]);
+const LANGS = list('--lang') ?? [...loadCatalog().languages.map((l) => l.lang), MYHOME, HINTS, HINTS_RU, STORY_RU];
+/** Голос и модель источника: подсказки и перевод сказки на языке родителя — свой голос, всё остальное — Мо. */
 function voiceFor(lang: string): { voiceId: string; modelId: string } {
-  if (lang !== HINTS_RU) return { voiceId: CFG.voiceId, modelId: CFG.modelId };
+  if (!PARENT.has(lang)) return { voiceId: CFG.voiceId, modelId: CFG.modelId };
   const v = CFG.parentVoices?.ru;
   if (!v) throw new Error('нет parentVoices.ru в config.json');
   return v;
@@ -158,6 +164,18 @@ function source(lang: string): Src[] {
     const f = JSON.parse(readFileSync(join(ROOT, 'content/hints.json'), 'utf8')) as { hints: Record<string, Record<string, { text: string }>> };
     return Object.entries(f.hints).map(([id, h]) => ({ id, text: h.ru?.text?.trim() ?? '', file: `assets/parent/ru/${id}.mp3` }));
   }
+  if (lang === STORY_RU) {
+    const dir = join(ROOT, 'content/stories/ru-RU');
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir)
+      .filter((f) => /\.l\d\.json$/.test(f))
+      .sort()
+      .flatMap((f) => {
+        const story = f.replace(/\.l\d\.json$/, '');
+        const lines = JSON.parse(readFileSync(join(dir, f), 'utf8')) as { id: string; text: string }[];
+        return lines.map(({ id, text }) => ({ id, text: text.trim(), file: `assets/stories/${story}/ru-RU/${id}.mp3` }));
+      });
+  }
   const pack = loadPack(lang);
   if (!pack) throw new Error(`нет пакета content/packs/${lang}/pack.json`);
   return entries(pack).map(([id, line]) => ({ id, text: line?.text?.trim() ?? '', file: join(pack.audioDir, line?.audio || `${id}.mp3`) }));
@@ -172,7 +190,7 @@ function needed(lang: string, x: Src, log: Log): boolean {
   if (!existsSync(join(ROOT, x.file)) || FORCE.has(x.id)) return true;
   const e = log[x.id];
   // файл без записи в журнале: в пакетах — готовые ассеты (без --force не трогаем); во дворе и в подсказках — перезаписать
-  if (!e) return lang === MYHOME || lang === HINTS || lang === HINTS_RU;
+  if (!e) return lang === MYHOME || lang === HINTS || PARENT.has(lang);
   const v = voiceFor(lang);
   return e.voiceId !== v.voiceId || e.modelId !== v.modelId || e.text !== x.text;
 }
@@ -306,7 +324,7 @@ const writeLog = (lang: string, log: Log) => {
 
 /** docs/audio-preview/<lang>-<комната>.mp3 — всё, что озвучено скриптом, в порядке pack.json. */
 async function buildPreviews(lang: string): Promise<string[]> {
-  if (lang === HINTS || lang === HINTS_RU) return [];
+  if (lang === HINTS || PARENT.has(lang)) return [];
   if (lang === MYHOME) {
     const log = readLog(lang);
     const files = source(lang)
@@ -869,7 +887,7 @@ async function main() {
   if (BATCH_TEST) return batchTest(BATCH_TEST);
   if (BATCH_FIX) return batchFix();
   if (RESHAPE) return reshapeExisting(RESHAPE);
-  console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}${LANGS.includes(HINTS_RU) ? ` · подсказки ru: ${voiceFor(HINTS_RU).voiceId} · ${voiceFor(HINTS_RU).modelId}` : ''}`);
+  console.log(`Голос Mo: ${CFG.voiceId} · ${CFG.modelId} · ${CFG.outputFormat}${LANGS.some((l) => PARENT.has(l)) ? ` · голос родителя ru: ${voiceFor(HINTS_RU).voiceId} · ${voiceFor(HINTS_RU).modelId}` : ''}`);
   const all: Item[] = [];
   for (const lang of LANGS) {
     const { items, noText } = plan(lang);
@@ -913,7 +931,7 @@ async function main() {
       mkdirSync(dirname(final), { recursive: true });
       const lufs = await shape(raw, part, shapeFor(x.id));
       renameSync(part, final);
-      if (x.lang !== HINTS_RU) writeMouthTrack(final); // дорожка рта рядом с mp3 (не у голоса родителя: рот Мо под него не двигается)
+      if (!PARENT.has(x.lang)) writeMouthTrack(final); // дорожка рта рядом с mp3 (не у голоса родителя: рот Мо под него не двигается)
       const log = readLog(x.lang);
       log[x.id] = { text: x.text, chars: x.chars, voiceId: v.voiceId, modelId: v.modelId, lufs, at: new Date().toISOString() };
       writeLog(x.lang, log);
@@ -929,7 +947,7 @@ async function main() {
     rmSync(tmp, { recursive: true, force: true });
     console.log(`\nСгенерировано файлов: ${done} из ${all.length}; знаков отправлено: ${spent}; по ответу API списано: ${apiCost}.`);
     for (const lang of touched) for (const p of await buildPreviews(lang)) console.log(`Прослушка: ${p}`);
-    const packs = [...touched].filter((l) => l !== MYHOME && l !== HINTS && l !== HINTS_RU);
+    const packs = [...touched].filter((l) => l !== MYHOME && l !== HINTS && !PARENT.has(l));
     if (packs.length) {
       console.log('\nВалидатор:');
       try {

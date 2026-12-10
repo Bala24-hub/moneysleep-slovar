@@ -1,0 +1,386 @@
+{
+  "l1_s01": {
+    "text": "Мо идёт по лесу.",
+    "chars": 16,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:01:35.168Z"
+  },
+  "l1_s02": {
+    "text": "Солнце выглядывает сквозь деревья.",
+    "chars": 34,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:36.454Z"
+  },
+  "l1_s03": {
+    "text": "У него в сумке ягоды и орехи.",
+    "chars": 29,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:37.963Z"
+  },
+  "l1_s04": {
+    "text": "Они для его лучшей подруги Лу.",
+    "chars": 30,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:39.357Z"
+  },
+  "l1_s05": {
+    "text": "Лу живёт далеко, поэтому Мо хочет поехать к ней на поезде.",
+    "chars": 58,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:41.458Z"
+  },
+  "l1_s06": {
+    "text": "Вдруг начинает дуть сильный ветер, и начинается дождь.",
+    "chars": 54,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:43.338Z"
+  },
+  "l1_s07": {
+    "text": "Похоже, надвигается буря!",
+    "chars": 25,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:44.734Z"
+  },
+  "l1_s08": {
+    "text": "Становится холодно.",
+    "chars": 19,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:45.923Z"
+  },
+  "l1_s09": {
+    "text": "Листья летят по воздуху.",
+    "chars": 24,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:01:47.220Z"
+  },
+  "l1_s10": {
+    "text": "Мо надо спешить, пока он не промок.",
+    "chars": 35,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:48.758Z"
+  },
+  "l1_s11": {
+    "text": "Но у реки Мо видит бобра.",
+    "chars": 25,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:50.210Z"
+  },
+  "l1_s12": {
+    "text": "Бобр плачет.",
+    "chars": 12,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:51.353Z"
+  },
+  "l1_s13": {
+    "text": "«Моя плотина сломалась!»",
+    "chars": 24,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:52.733Z"
+  },
+  "l1_s14": {
+    "text": "Мо останавливается.",
+    "chars": 19,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:01:54.007Z"
+  },
+  "l1_s15": {
+    "text": "«Я могу помочь», — говорит он.",
+    "chars": 30,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-10T20:01:55.491Z"
+  },
+  "l1_s16": {
+    "text": "Теперь Мо и бобр снова строят плотину.",
+    "chars": 38,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:57.292Z"
+  },
+  "l1_s17": {
+    "text": "Они используют палочки, кору и грязь.",
+    "chars": 37,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:58.743Z"
+  },
+  "l1_s18": {
+    "text": "Вскоре плотина готова.",
+    "chars": 22,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:01:59.826Z"
+  },
+  "l1_s19": {
+    "text": "Семья бобра рада.",
+    "chars": 17,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:01.255Z"
+  },
+  "l1_s20": {
+    "text": "Их дом в безопасности, и теперь они могут спрятаться от бури.",
+    "chars": 61,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:03.151Z"
+  },
+  "l1_s21": {
+    "text": "Потом Мо видит сову.",
+    "chars": 20,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:04.433Z"
+  },
+  "l1_s22": {
+    "text": "Она сидит под дождём.",
+    "chars": 21,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:05.692Z"
+  },
+  "l1_s23": {
+    "text": "Её перья промокли, поэтому она не может лететь.",
+    "chars": 47,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:07.604Z"
+  },
+  "l1_s24": {
+    "text": "«Иди сюда», — говорит Мо.",
+    "chars": 25,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:08.839Z"
+  },
+  "l1_s25": {
+    "text": "У него в сумке запасной колпак.",
+    "chars": 31,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:10.206Z"
+  },
+  "l1_s26": {
+    "text": "«Залезай!»",
+    "chars": 10,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:11.297Z"
+  },
+  "l1_s27": {
+    "text": "«Здесь тепло», — говорит сова.",
+    "chars": 30,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:12.868Z"
+  },
+  "l1_s28": {
+    "text": "Мо несёт сову к её гнезду на дереве, чтобы она могла обсохнуть.",
+    "chars": 63,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:14.852Z"
+  },
+  "l1_s29": {
+    "text": "Теперь дождь стал слабее, и перья совы высохли.",
+    "chars": 47,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:16.767Z"
+  },
+  "l1_s30": {
+    "text": "Но помощь отнимает время, и Мо опаздывает!",
+    "chars": 42,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:18.306Z"
+  },
+  "l1_s31": {
+    "text": "«Мой поезд!» — говорит Мо.",
+    "chars": 26,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.2,
+    "at": "2026-12-10T20:02:19.636Z"
+  },
+  "l1_s32": {
+    "text": "«Я могу опоздать на него, ведь станция на том берегу реки!»",
+    "chars": 59,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:21.752Z"
+  },
+  "l1_s33": {
+    "text": "«Ты помог нам.",
+    "chars": 14,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:23.034Z"
+  },
+  "l1_s34": {
+    "text": "Теперь мы можем помочь тебе!» — говорят бобр и сова.",
+    "chars": 52,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:24.962Z"
+  },
+  "l1_s35": {
+    "text": "Бобр плывёт через реку.",
+    "chars": 23,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:26.224Z"
+  },
+  "l1_s36": {
+    "text": "Мо сидит у него на спине.",
+    "chars": 25,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:27.424Z"
+  },
+  "l1_s37": {
+    "text": "Он видит рыб в воде.",
+    "chars": 20,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:28.960Z"
+  },
+  "l1_s38": {
+    "text": "«Держись!» — говорит бобр.",
+    "chars": 26,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:30.383Z"
+  },
+  "l1_s39": {
+    "text": "Сова летит к станции, чтобы остановить поезд.",
+    "chars": 45,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:31.989Z"
+  },
+  "l1_s40": {
+    "text": "«Подождите Мо!» — громко кричит она.",
+    "chars": 36,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:33.519Z"
+  },
+  "l1_s41": {
+    "text": "Мо садится в поезд как раз вовремя.",
+    "chars": 35,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:35.026Z"
+  },
+  "l1_s42": {
+    "text": "Он машет бобру и сове.",
+    "chars": 22,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:36.680Z"
+  },
+  "l1_s43": {
+    "text": "«Спасибо, друзья!»",
+    "chars": 18,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:37.808Z"
+  },
+  "l1_s44": {
+    "text": "Снаружи бушует буря, а внутри тепло и тихо.",
+    "chars": 43,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:39.856Z"
+  },
+  "l1_s45": {
+    "text": "Мо хочет пить, поэтому он достаёт из сумки бутылку и пьёт воду.",
+    "chars": 63,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:42.133Z"
+  },
+  "l1_s46": {
+    "text": "Теперь он ещё и голоден, поэтому он достаёт сэндвич и ест его.",
+    "chars": 62,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16,
+    "at": "2026-12-10T20:02:44.387Z"
+  },
+  "l1_s47": {
+    "text": "А ягоды и орехи?",
+    "chars": 16,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:45.684Z"
+  },
+  "l1_s48": {
+    "text": "Мо поделится ими со своей лучшей подругой.",
+    "chars": 42,
+    "voiceId": "jwbGuHZdunguar9gN9cY",
+    "modelId": "eleven_v4",
+    "lufs": -16.1,
+    "at": "2026-12-10T20:02:47.309Z"
+  }
+}
