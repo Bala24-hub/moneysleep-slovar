@@ -74,6 +74,12 @@ async function boot() {
     dev.install(app);
   }
 
+  // скрытая проба распознавания речи (тикет 08, этап 0): адрес с ?stt=1, только для взрослых
+  if (new URLSearchParams(location.search).has('stt')) {
+    const { SttProbeScreen } = await import('./screens/stt-probe.ts');
+    app.show(new SttProbeScreen(app));
+    return;
+  }
   // скрытая диагностика звука: адрес с ?diag=1 (ребёнку не видна, ссылки на неё в приложении нет)
   if (new URLSearchParams(location.search).has('diag')) {
     const { DiagScreen } = await import('./screens/diag.ts');
