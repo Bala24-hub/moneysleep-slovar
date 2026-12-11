@@ -1,0 +1,12 @@
+{
+  "id": "cp-07-swim",
+  "prompt": "One game item picture: a beaver swimming away from the viewer, seen from behind and slightly from above, and on his back sits Mo, the round blue character from the Mo reference picture, also seen from behind. We see the back of the beaver's brown head with two small round ears and the top of his brown back; the back of Mo's round blue body, the back of his white knitted hat with one small red pompom on top, and a thin brown bag strap across his back. No faces are visible. Only the parts above the water are drawn: the bottom of the group ends in a soft flat horizontal line, as if the water starts there. No water, no splashes, no waves. In the same soft glossy 3D clay-like children's app style, colours and lighting as the first reference picture. Single group, centered, with an empty margin of at least 8 percent on every side, nothing touches the edges. Soft light from the upper left. Transparent background, no card, no frame, no shadow, no text, no letters.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "art/out/test-01-beaver.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/cp-07-swim.png"
+}

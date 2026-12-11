@@ -1,9 +1,10 @@
 {
   "id": "s1-33",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. The beaver is the same little beaver character as in the beaver reference picture. Scene: the beaver stands upright with one paw on his chest, smiling warmly and proudly, ready to help. The river behind him.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: a close-up of the beaver from the last reference picture. It is the same moment and the same place: the same beaver in the same pose, with one paw on his chest and a big kind smile, standing on the same grassy river bank; the camera has only moved closer to him. He is big in the upper and middle part of the picture and looks to the right, at his friends, who are outside the picture. Behind him is the same wide blue river and the same far bank as in the reference. Only the beaver is in this picture, no other characters. After the rain: wet green grass, light clouds, soft sunlight.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
-    "art/out/test-01-beaver.png"
+    "art/out/test-01-beaver.png",
+    "art/out/s1-34.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

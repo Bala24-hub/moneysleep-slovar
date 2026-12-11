@@ -1,0 +1,13 @@
+{
+  "id": "s1-35b",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: recreate the last reference picture as closely as possible: the same wide blue river, the same far bank with the same small train station and the same red train, the same trees, the same near green bank, the same camera. One addition only: in the middle of the river the beaver is swimming away from the viewer, straight toward the station, seen from behind, and Mo sits on his back, also seen from behind. We see the back of the beaver's brown head with two small round ears, the back of Mo's round blue body, the back of his white knitted hat with the small red pompom on top, and the strap of his brown bag across his back. We do not see their faces. A small V-shaped wake and a few little splashes in the water behind them. They are small, in the middle of the picture, together about one sixth of the picture height.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "art/out/test-01-beaver.png",
+    "art/out/s1-32.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/s1-35b.png"
+}

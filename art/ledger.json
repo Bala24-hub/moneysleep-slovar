@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 8.0406,
+  "totalUsd": 8.4651,
   "items": [
     {
       "id": "test-01-beaver",
@@ -1611,6 +1611,76 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/s1-43.png"
+    },
+    {
+      "id": "cp-07-swim",
+      "at": "2026-12-11T09:26:46.596Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1024",
+      "quality": "high",
+      "background": "transparent",
+      "costUsd": 0.082,
+      "cost": "usage: текст 332, картинки на входе 3456, на выходе 1756 токенов",
+      "totalUsd": 8.1226,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/cp-07-swim.png"
+    },
+    {
+      "id": "s1-34",
+      "at": "2026-12-11T09:27:26.296Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0918,
+      "cost": "usage: текст 503, картинки на входе 6016, на выходе 1372 токенов",
+      "totalUsd": 8.2144,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-34.png"
+    },
+    {
+      "id": "s1-35b",
+      "at": "2026-12-11T09:27:58.515Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0835,
+      "cost": "usage: текст 476, картинки на входе 4992, на выходе 1372 токенов",
+      "totalUsd": 8.2979,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-35b.png"
+    },
+    {
+      "id": "s1-34",
+      "at": "2026-12-11T09:29:04.592Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0918,
+      "cost": "usage: текст 503, картинки на входе 6016, на выходе 1372 токенов",
+      "totalUsd": 8.3897,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-34.png"
+    },
+    {
+      "id": "s1-33",
+      "at": "2026-12-11T09:29:46.510Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0754,
+      "cost": "usage: текст 302, картинки на входе 4096, на выходе 1372 токенов",
+      "totalUsd": 8.4651,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/s1-33.png"
     }
   ]
 }
