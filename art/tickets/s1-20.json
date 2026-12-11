@@ -1,8 +1,10 @@
 {
   "id": "s1-20",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: the beaver lodge in the rain in the evening. Warm yellow light glows from its round entrance, dark storm clouds hang above, the dam next to it is safe. Cosy mood. No characters.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: recreate the last reference picture as closely as possible, with the same camera, the same composition and the same poses: the round beaver lodge made of sticks, built right into the beaver dam across the river, with its round entrance glowing with warm yellow light; the dam next to it is whole and safe. Changes: there is no clock anywhere, not on the lodge and not inside it; inside the glowing entrance the beaver family, the father, the mother and two tiny babies, sits cosy and safe together. Weather: a rainy, stormy evening, dark grey-blue storm clouds, no sun; everything outside looks wet and shiny. Important: do not draw any falling rain streaks and no raindrops hanging in the air, because the rain is added later as an animation.",
   "refs": [
-    "art/refs/style-chatgpt-five-panels.png"
+    "art/refs/style-chatgpt-five-panels.png",
+    "art/out/test-01-beaver.png",
+    "art/out/s1-20.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

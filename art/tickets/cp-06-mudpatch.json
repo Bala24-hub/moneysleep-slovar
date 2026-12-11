@@ -1,0 +1,10 @@
+{
+  "id": "cp-06-mudpatch",
+  "prompt": "One game item picture: a flat round splat of smooth wet grey-brown mud, like a thick pancake, in the same soft glossy 3D clay-like children's app style, colours and lighting as the reference picture (like the item pictures on the cards in the third panel). Single object, centered, seen slightly from above, with an empty margin of at least 8 percent on every side, nothing touches the edges. Soft light from the upper left. Transparent background, no card, no frame, no shadow, no text, no letters.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png"
+  ],
+  "size": "1024x1024",
+  "background": "transparent",
+  "out": "art/out/cp-06-mudpatch.png"
+}

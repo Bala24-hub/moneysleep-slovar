@@ -1,11 +1,10 @@
 {
   "id": "s1-15",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. The beaver is the same little beaver character as in the beaver reference picture. Scene: Mo bends down to the crying beaver, holds out his hand and smiles kindly. The beaver looks up at him with hope. Light rain.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: recreate the last reference picture as closely as possible, with the same camera, the same composition and the same poses: Mo bends down to the crying little beaver, holds out his hand and smiles kindly; the beaver looks up at him with hope. Change only the weather. Weather: a rainy storm day, grey-blue overcast sky with dark clouds, no sun, no sunbeams, no blue sky; the ground, leaves and stones look wet and shiny, with small puddles. Important: do not draw any falling rain streaks and no raindrops hanging in the air, because the rain is added later as an animation.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
     "assets/myhome/mo_stand.webp",
-    "art/out/story1-t01-walk.png",
-    "art/out/test-01-beaver.png"
+    "art/out/s1-15.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

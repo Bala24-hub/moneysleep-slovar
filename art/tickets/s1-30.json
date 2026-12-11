@@ -1,10 +1,9 @@
 {
   "id": "s1-30",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: close-up of a round wristwatch on Mo's blue arm in the foreground, its hands showing that it is late. Behind it Mo's shocked face with wide eyes. A red alarm clock rings in the air above.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: a big red old-fashioned alarm clock with two bells, the same clock as in the last reference picture, floats in the upper middle of the picture, shaking and ringing loudly, with small yellow ringing lines around it, as a sign that it is late. Below it a brown forest path winds away from the viewer through wet green grass and trees toward a wide blue river far in the distance. The rain is over: light clouds with the first blue sky, wet shiny grass. No characters at all, nobody is in the picture, no wristwatch.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
-    "assets/myhome/mo_stand.webp",
-    "art/out/story1-t01-walk.png"
+    "art/out/story1-t03-hurry.png"
   ],
   "size": "1024x1536",
   "background": "opaque",
