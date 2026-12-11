@@ -1,9 +1,10 @@
 {
   "id": "s1-40",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. The owl is the same small round owl character as in the owl reference picture. Scene: the owl hovers in front of a red train at a station platform. Her beak is wide open as she shouts, one wing raised like a stop sign. The train waits.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: recreate the last reference picture as closely as possible: the small owl hovers in front of a red train at the station platform, her beak wide open as she shouts, one wing raised like a stop sign; the wooden platform canopy with the round hanging clock is above. One change: the red train stands at the platform directly under the wooden canopy, so that the canopy roof reaches over the front of the train; the canopy does not end before the train. Weather: it is not raining, but grey-blue storm clouds are coming closer again in the sky behind; do not draw any falling rain streaks.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
-    "art/out/game-02-owl.png"
+    "art/out/game-02-owl.png",
+    "art/out/s1-40.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

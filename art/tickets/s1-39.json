@@ -1,9 +1,10 @@
 {
   "id": "s1-39",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. The owl is the same small round owl character as in the owl reference picture. Scene: the owl flies fast over the river toward a small train station with a red train, her wings wide open.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: the small owl flies fast with her wings wide open, seen from the side and a little from behind, high over the same wide blue river as in the last reference picture. She flies toward the same small train station with the red train on the far bank, which is still far away in the upper right-middle part. The wide river fills the middle of the picture from the left edge to the right edge; it is a big river, not a small stream. After the rain: light clouds.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
-    "art/out/game-02-owl.png"
+    "art/out/game-02-owl.png",
+    "art/out/s1-32.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

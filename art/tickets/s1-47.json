@@ -1,10 +1,10 @@
 {
   "id": "s1-47",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: close view of Mo's hands gently closing the brown bag full of red berries and nuts on the train seat. Mo smiles above it.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: inside the same cosy train car as in the last reference picture, a close view of the soft blue train seat next to the window. On the seat stands the small brown cloth shoulder bag, big in the middle of the picture, wide open, full of shiny red berries and brown nuts, so that the berries and nuts are clearly visible; two berries and one nut lie next to it on the seat. Nobody is in the picture, no characters. Outside the train window it is still dark and stormy, exactly as in the reference: heavy dark grey-blue clouds and rain running down the glass. Inside there is warm yellow lamp light.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
-    "assets/myhome/mo_stand.webp",
-    "art/out/story1-t01-walk.png"
+    "art/out/story1-t02-bag.png",
+    "art/out/s1-46.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

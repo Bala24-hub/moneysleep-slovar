@@ -1,11 +1,11 @@
 {
   "id": "s1-35",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. The beaver is the same little beaver character as in the beaver reference picture. Scene: the beaver is swimming across the wide river with Mo sitting on his back, seen from the side. Small splashes. The train station is tiny and far away on the other bank.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: a side view of the wide blue river from the last reference picture. The beaver is swimming across the river from the left to the right, toward the far bank, and Mo sits on his back, both seen from the side and both looking ahead to the right. Small splashes around them. They are in the left-middle part of the picture. Far ahead of them, on the right in the distance on the other bank, stands the small train station with the red train from the last reference picture: that is where they are going. The station is never behind them. After the rain: wet green banks, light clouds.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
     "assets/myhome/mo_stand.webp",
-    "art/out/story1-t01-walk.png",
-    "art/out/test-01-beaver.png"
+    "art/out/test-01-beaver.png",
+    "art/out/s1-32.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

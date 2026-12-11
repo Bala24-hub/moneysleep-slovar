@@ -1,12 +1,12 @@
 {
   "id": "s1-42",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. The beaver is the same little beaver character as in the beaver reference picture. The owl is the same small round owl character as in the owl reference picture. Scene: Mo leans out of the window of the red train and waves. On the platform below, the beaver and the owl wave back at him.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: at the small train station from the last reference picture: the same wooden platform canopy with the round hanging clock, and the red train stands at the platform directly under this canopy, so that the canopy roof reaches over the train. Mo leans out of an open window of the red train car and waves. On the platform below, the beaver and the small owl stand next to each other and wave back at him. Mo is in the upper right-middle part, the two friends in the lower left-middle part. Weather: it is not raining, but grey-blue storm clouds are coming closer again in the sky behind; do not draw any falling rain streaks.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
     "assets/myhome/mo_stand.webp",
-    "art/out/story1-t01-walk.png",
     "art/out/test-01-beaver.png",
-    "art/out/game-02-owl.png"
+    "art/out/game-02-owl.png",
+    "art/out/s1-40.png"
   ],
   "size": "1024x1536",
   "background": "opaque",
