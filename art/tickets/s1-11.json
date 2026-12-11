@@ -1,11 +1,11 @@
 {
   "id": "s1-11",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. The beaver is the same little beaver character as in the beaver reference picture. Scene: a riverbank at the edge of the forest in light rain. Mo, on the left, comes out of the forest and sees the little beaver sitting sadly next to a broken dam of sticks on the right. Both are in the middle part of the picture.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; when he has his bag, it is the small brown cloth shoulder bag from the reference. Scene: recreate the last reference picture as closely as possible, with the same camera, the same composition and the same poses: a riverbank at the edge of the forest; Mo, on the left, comes out of the forest and sees the little beaver sitting sadly next to a broken dam of sticks on the right; both are in the middle part of the picture. Changes: Do not draw any falling rain streaks and no raindrops hanging in the air, because the rain is added later as an animation; the sky is grey-blue and overcast with dark clouds, and the ground, leaves and stones look wet. The red pompom on his hat is smaller than in the reference picture: only about one quarter of the width of the hat.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
     "assets/myhome/mo_stand.webp",
-    "art/out/story1-t01-walk.png",
-    "art/out/test-01-beaver.png"
+    "art/out/test-01-beaver.png",
+    "art/out/s1-11.png"
   ],
   "size": "1024x1536",
   "background": "opaque",

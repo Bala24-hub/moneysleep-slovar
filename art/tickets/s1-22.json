@@ -1,9 +1,10 @@
 {
   "id": "s1-22",
-  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. The owl is the same small round owl character as in the owl reference picture. Scene: the small owl is sitting on a tree branch in the rain. Raindrops fall on her head and she looks a little sad.",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: recreate the last reference picture as closely as possible, with the same camera, the same composition and the same poses: the small owl sits on a tree branch, wet and a little sad, with a few water drops on the feathers of her head. Changes: Do not draw any falling rain streaks and no raindrops hanging in the air, because the rain is added later as an animation; the sky is grey-blue and overcast with dark clouds, and the ground, leaves and stones look wet. No drops fall from the branch or from the leaves.",
   "refs": [
     "art/refs/style-chatgpt-five-panels.png",
-    "art/out/game-02-owl.png"
+    "art/out/game-02-owl.png",
+    "art/out/s1-22.png"
   ],
   "size": "1024x1536",
   "background": "opaque",
