@@ -52,9 +52,9 @@ describe('станок картинок (scripts/draw.mjs)', () => {
     expect(ok.errs).toEqual([]);
     expect(ok.prompt).toContain('yellow letter M');
     expect(ok.prompt).toContain('red pompom');
-    const own = checkTicket({ ...base, refs: ['assets/myhome/mo_stand.webp'], moRule: 'Our Mo, hat on his foot.' });
-    expect(own.prompt).toContain('hat on his foot');
-    expect(own.prompt).not.toContain('always wearing the hat');
+    expect(ok.prompt).toContain('always wearing the hat');
+    // своей строки про Мо в задании нет: общая строка дописывается всегда
+    expect(checkTicket({ ...base, refs: ['assets/myhome/mo_stand.webp'], moRule: 'x' }).prompt).toContain('always wearing the hat');
   });
   it('ключ в тексте ошибки маскируется', () => {
     expect(scrub('Incorrect API key provided: sk-proj-abc123****wxyz.')).not.toMatch(/abc123|wxyz/);
