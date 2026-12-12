@@ -1,0 +1,13 @@
+{
+  "id": "br-22",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures. In this one picture his white knitted hat is not on his head: it is on his foot, as described below; the red pom-pom on the hat is small. Scene: morning in the same bedroom as in the last reference picture: the same wooden bed with the green blanket, now pushed aside, the same round window, now with a bright morning sky and a yellow sun, the same bedside table and the same red alarm clock, now showing seven o'clock. Mo stands on the rug next to the bed, very sleepy, with half-closed eyes and a big yawn. A funny mistake: his white knitted hat is pulled onto his left foot like a big sock, and his round blue head is bare and smooth. He looks down at his foot in sleepy surprise. Mo is in the middle of the picture, about one third of the picture height, and his feet are at about 62 percent of the picture height from the top.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "art/out/br-15.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/br-22.png",
+  "moRule": "Mo is our character exactly as in the Mo reference images: a round blue character with pink cheeks; his white knitted hat has a yellow letter M on the front and a red pompom. The red pompom is small, about one quarter of the width of the hat. Do not use the Mo from the style reference."
+}

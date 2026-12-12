@@ -63,7 +63,9 @@ export function checkTicket(t) {
   let prompt = t.prompt ?? '';
   if (/\bMo\b/.test(prompt)) {
     if (!(t.refs ?? []).some((r) => r.startsWith(CFG.moRefPrefix))) errs.push(`в задании с Мо нужен наш Мо в refs (${CFG.moRefPrefix}*.webp)`);
-    if (!prompt.includes(CFG.moRule)) prompt = `${prompt} ${CFG.moRule}`;
+    // своя строка про Мо в задании (moRule) — только для кадров-исключений, например колпак не на голове (br-22)
+    const rule = typeof t.moRule === 'string' && t.moRule.trim() ? t.moRule.trim() : CFG.moRule;
+    if (!prompt.includes(rule)) prompt = `${prompt} ${rule}`;
   }
   return { errs, prompt };
 }

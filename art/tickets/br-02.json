@@ -1,0 +1,15 @@
+{
+  "id": "br-02",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; the red pom-pom on his hat is small. Scene: the same sunny meadow as in the last reference picture, with the same little house with the red roof, the same start with the string of colourful triangle flags and the same small pond, seen a little closer. Four friends stand together on the grass near the white start line, as one group in the middle of the picture: Mo in his white knitted hat, the white rabbit with long ears from the rabbit reference picture, the green frog from the frog reference picture and the brown hedgehog from the hedgehog reference picture. They are happy and excited, getting ready for a race: the rabbit points up at the flags, the frog holds a small water bottle, the hedgehog holds a pair of little red sneakers by the laces, and Mo raises one arm. All four are about the same height, each about one fifth of the picture height, and clearly smaller than the house. They look toward the viewer. Their feet are at about 60 percent of the picture height from the top, and below them is only green grass.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "assets/start/v2/rabbit.webp",
+    "assets/start/v2/frog.webp",
+    "assets/start/v2/hedgehog.webp",
+    "art/out/br-01.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/br-02.png"
+}

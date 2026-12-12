@@ -1,0 +1,11 @@
+{
+  "id": "br-01",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Scene: a wide, calm view of a sunny green meadow at the edge of a forest on a clear day, with a blue sky and two small white clouds. In the upper middle, a little in the distance, stands the little cream-coloured house with the red roof and the orange door from the last reference picture. A soft sandy footpath makes a loop around the house. In the middle of the picture, in front of the house, is the start of a race: two short wooden poles with a string of small colourful triangle flags between them, and a white start line across the path. A little to the left of the start, still inside the central area, there is a small round blue pond with a few reeds. Tall trees with full green leaves frame the top left and the top right. No characters, no animals and no people in this picture. No rain and no drawn wind lines; the leaves are still.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/house_done.webp"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/br-01.png"
+}

@@ -1,6 +1,6 @@
 {
   "note": "Учёт трат станка картинок (scripts/draw.mjs). totalUsd — нарастающим итогом.",
-  "totalUsd": 9.3248,
+  "totalUsd": 9.7164,
   "items": [
     {
       "id": "test-01-beaver",
@@ -1835,6 +1835,76 @@
       "status": "ok",
       "reason": "",
       "file": "art/out/s1-34.png"
+    },
+    {
+      "id": "br-01",
+      "at": "2026-12-12T18:20:37.585Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0631,
+      "cost": "usage: текст 344, картинки на входе 2528, на выходе 1372 токенов",
+      "totalUsd": 9.3879,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/br-01.png"
+    },
+    {
+      "id": "br-15",
+      "at": "2026-12-12T18:21:10.862Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0752,
+      "cost": "usage: текст 465, картинки на входе 3968, на выходе 1372 токенов",
+      "totalUsd": 9.4631,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/br-15.png"
+    },
+    {
+      "id": "br-02",
+      "at": "2026-12-12T18:22:06.097Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0891,
+      "cost": "usage: текст 515, картинки на входе 5669, на выходе 1372 токенов",
+      "totalUsd": 9.5522,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/br-02.png"
+    },
+    {
+      "id": "br-22",
+      "at": "2026-12-12T18:22:36.531Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0751,
+      "cost": "usage: текст 435, картинки на входе 3968, на выходе 1372 токенов",
+      "totalUsd": 9.6273,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/br-22.png"
+    },
+    {
+      "id": "br-02",
+      "at": "2026-12-12T18:23:51.608Z",
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1024x1536",
+      "quality": "high",
+      "background": "opaque",
+      "costUsd": 0.0891,
+      "cost": "usage: текст 515, картинки на входе 5669, на выходе 1372 токенов",
+      "totalUsd": 9.7164,
+      "status": "ok",
+      "reason": "",
+      "file": "art/out/br-02.png"
     }
   ]
 }

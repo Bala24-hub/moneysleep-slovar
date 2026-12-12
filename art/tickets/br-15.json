@@ -1,0 +1,12 @@
+{
+  "id": "br-15",
+  "prompt": "Portrait full-screen illustration for a children's story app, in the soft 3D clay-like children's app style of the first reference picture (rich colours, slightly felt-like textured surfaces, warm soft light). Composition rules: everything important is inside the central 60 percent of the picture width, because the left and right edges are cropped on a phone; the lower 25 percent of the picture is calm and simple with no important details, because a text card covers it; keep the main subject in the upper and middle part. No text, no letters, no numbers except on a clock face, no frames, no interface elements. Gentle and never scary. Mo is the round blue character from the Mo reference pictures, always wearing his white knitted hat; the red pom-pom on his hat is small. Scene: night in a small cosy bedroom inside the little house. A wooden bed with a soft green blanket and a white pillow stands in the middle of the picture. Mo lies in the bed on his back under the blanket, wearing his white knitted hat, with his eyes wide open, looking up at the ceiling; he cannot fall asleep. Behind the bed there is a round window with a dark blue night sky, small stars and a big bright moon. Next to the bed, on the right, stands a small wooden bedside table with a red alarm clock and a small lamp that is switched off. The red alarm clock looks like the red alarm clock in the last reference picture; take only the clock from that picture and nothing else from it. The clock hands show eleven o'clock. The room is lit only by soft blue moonlight. The bed and Mo are in the upper and middle part of the picture; below them is only a plain soft rug.",
+  "refs": [
+    "art/refs/style-chatgpt-five-panels.png",
+    "assets/myhome/mo_stand.webp",
+    "art/out/s1-48.png"
+  ],
+  "size": "1024x1536",
+  "background": "opaque",
+  "out": "art/out/br-15.png"
+}
